@@ -107,7 +107,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
 
   <div class="proj-card">
     <div class="proj-top">
-      <a class="proj-name" href="https://github.com/chicogong/aimake" target="_blank" rel="noopener">aimake</a>
+      <a class="proj-name" href="https://github.com/chicogong/aimake-voice" target="_blank" rel="noopener">aimake-voice</a>
     </div>
     <p class="proj-desc">AI 语音内容生成平台 —— 用文本转语音做播客、有声书、配音。</p>
     <div class="proj-tags"><span>TTS</span><span>内容生成</span></div>
