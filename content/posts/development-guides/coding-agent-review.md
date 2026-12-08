@@ -5,7 +5,7 @@ description: "AI 能批量产出代码后,工程瓶颈从「写」挪到了「�
 date: 2026-05-09T11:00:00+08:00
 draft: false
 tags: ["AI编程", "代码审查", "Code Review", "工程实践"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "一个用 AI 的开发者一天能开五六个 PR,可审你 PR 的那个人,一天还是只能审五六个。瓶颈早就不在写了。"
 ---
 

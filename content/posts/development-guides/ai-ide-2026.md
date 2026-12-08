@@ -5,7 +5,7 @@ description: "复盘 2026 上半年 AI 编程工具的演变:从代码补全到�
 date: 2026-05-18T11:00:00+08:00
 draft: false
 tags: ["AI编程", "Cursor", "Claude Code", "Windsurf", "AI IDE"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "半年前我每天盯着一个编辑器写代码,现在我每天盯着三四个 agent 干活,然后审它们交上来的 diff。工具没换皮肤,换的是我这份工作本身。"
 ---
 

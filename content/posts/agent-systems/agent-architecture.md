@@ -1,192 +1,69 @@
 ---
 title: "AI Agent架构：想清楚再动手"
 slug: agent-architecture
-description: "AI Agent 架构设计入门:感知—思考—行动—反馈的核心循环,先想清楚架构再动手,避开常见设计陷阱。"
+description: "从控制流、状态边界、工具契约、评测与熔断五个维度拆解生产级 AI Agent 架构，避开 Demo 好跑但线上失控的常见陷阱。"
 date: 2026-01-08T10:00:00+08:00
+lastmod: 2026-12-07T19:30:00+08:00
 draft: false
-tags: ["AI Agent", "架构设计", "LLM"]
+tags: ["AI Agent", "架构设计", "LLM", "工程实践"]
 categories: ["AI Agent"]
-excerpt: "Agent不是简单的Prompt调用。想做好一个Agent，得想清楚几件事：怎么思考、怎么记忆、怎么用工具。这篇讲讲Agent的核心架构。"
+excerpt: "Agent 不是套一层 while 循环加几个工具函数。真正上线前，需要想清楚控制流归谁、状态怎么落盘、工具出错怎么恢复，以及在哪里必须停下来问人。"
 ---
 
-## Agent的核心循环
+很多人第一次写 Agent，都是在脚本里套一个 `while not done` 循环，把几个 Python 函数塞进 `tools` 列表，跑通一个“查天气 + 算算术”的 Demo 就觉得差不多了。但真放到业务环境里，这种玩具循环通常撑不过三天：工具偶尔超时导致模型反复重试、对话进行到第八轮上下文塞满开始胡言乱语、或者模型顺手调了一个不可逆写接口酿成事故。
 
-一个Agent本质上在做这件事：
+动笔写代码之前，先把下面五个架构边界想清楚，能省掉后面八成的返工。
 
-```
-感知 → 思考 → 行动 → 反馈 → 继续思考...
-```
+## 一、先定控制流：别一上来就做全自主循环
 
-用代码表示：
+Agent 的本质是“用语言模型驱动动态决策”，但自主性越高，延迟、成本和失败面越难控。落地前先判断你的任务属于哪一档：
+
+| 模式 | 适用场景 | 控制权归属 |
+|---|---|---|
+| **确定性流水线** | 固定步骤抽取、翻译、审核、报表汇总 | 代码写死每一步，模型只负责单点语义处理 |
+| **路由 + 受控工具** | 客服问答、工单分类、多数据源查询 | 规则或轻量模型分发意图，分支内部逻辑确定 |
+| **有状态循环 Agent** | 开放式代码排障、跨系统信息检索与整理 | 模型根据上一步环境反馈决定下一步动作，代码负责预算熔断 |
+
+如果业务分支只有三五种，用确定性编排比开放式 Agent 循环便宜得多，也稳得多。只有当“下一步做什么必须看上一步工具返回的真实结果”时，才值得进入循环架构。
+
+## 二、把状态拆成四层，别把聊天记录当唯一内存
+
+把所有历史消息和工具原始返回无脑往 `messages` 数组里追加，是线上 Agent 退化最快的原因。生产架构里至少把状态拆成四类：
+
+1. **会话上下文（Conversation）**：当前这一轮的意图、澄清结果和约束，随任务推进做摘要压缩。
+2. **任务工作态（Task State）**：结构化 JSON，记录当前计划、已完成步骤、已确认参数、待审批凭证。任务中断重启时靠它恢复，而不是靠重读 50 轮聊天记录。
+3. **长期记忆（Long-term Memory）**：跨会话的稳定用户偏好和项目规则，必须允许用户查看、编辑和删除。
+4. **外部事实源（External Store）**：文档库、数据库和文件，永远按需检索引用，不要常驻上下文。
+
+## 三、工具层决定下限，而不是 Prompt
+
+模型选错工具、传错参数，九成不是因为 Prompt 写得不够诚恳，而是工具接口本身对模型不友好：
+
+- **按任务语义聚合**：不要把底层几十个微服务接口直接暴露给模型，单个执行阶段把可见工具控制在 8–15 个以内。
+- **收紧参数 Schema**：能用枚举 `enum` 的绝不用自由 `string`，把 `user_id`、`tenant_id` 等鉴权字段留给后端网关自动注入，绝不让模型传。
+- **返回可自我修复的错误**：工具报错不要只吐一个 `400 Bad Request`，而要返回明确的错因和合法候选值，让模型下一轮能自动修正。
+- **写操作必须幂等并分级**：只读查询直接放行；发消息、删数据、退款等不可逆外部动作由工具网关硬拦截，强制进入人工确认（Human-in-the-loop）。
+
+## 四、给循环加上硬护栏与可观测 Trace
+
+只要系统里存在工具循环，必须在运行时框架层写死熔断预算：
 
 ```python
-while not done:
-    # 1. 理解用户要什么
-    intent = understand(user_input)
-    
-    # 2. 想想怎么做
-    plan = think(intent, memory)
-    
-    # 3. 动手执行
-    result = act(plan, tools)
-    
-    # 4. 看看结果对不对
-    if verify(result):
-        done = True
-    else:
-        memory.add(result)  # 记住失败，下次改进
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class AgentRunBudget:
+    max_steps: int = 10
+    max_wall_time_sec: int = 60
+    max_total_tokens: int = 40_000
+    max_consecutive_tool_errors: int = 2
 ```
 
----
+同时，每次运行都要记录完整的 **Trace 树**：每一轮模型版本、Prompt 版本、输入/缓存/输出 Token、工具入参和脱敏后的返回值、触发停止的原因（正常完成 / 超步数 / 工具熔断 / 护栏拦截）。没有 Trace，上线后出现“接口返回 200 但答案离谱”的问题根本无从排查。
 
-## 三个关键模块
+## 五、框架选型：先跑通最小内核，再决定要不要重框架
 
-### 1. 记忆系统
+- **轻量自写内核**：如果你的流程清晰、只是 1–2 个 Agent 调十来个工具，自己用 300–500 行代码写状态机 + 工具网关 + Trace 往往最容易调试，也不会被框架的隐式魔法坑住。
+- **图状态引擎（如 LangGraph）**：当任务需要跨小时/跨天持久化暂停（人工审批恢复）、复杂分支回退和检查点重放时，成熟的图状态机能省掉大量基础设施代码。
 
-Agent和普通LLM调用的区别：**Agent会记东西**。
-
-```python
-class Memory:
-    short_term = []  # 当前对话历史
-    long_term = {}   # 跨对话的知识
-    
-    def remember(self, key, value):
-        self.long_term[key] = value
-    
-    def recall(self, query):
-        return search(self.long_term, query)
-```
-
-**实际应用：**
-- 记住用户的偏好
-- 记住之前失败的尝试
-- 记住成功的模式
-
-### 2. 工具调用
-
-Agent靠工具干活，不是靠瞎编。
-
-```python
-tools = {
-    "search": lambda q: google_search(q),
-    "calculate": lambda expr: eval(expr),
-    "send_email": lambda to, content: send_email(to, content),
-}
-
-def use_tool(name, args):
-    return tools[name](**args)
-```
-
-**关键点：**
-- 工具描述要写清楚，LLM才知道什么时候用
-- 工具要有错误处理
-- 危险操作要二次确认
-
-### 3. 任务规划
-
-复杂任务要分解。
-
-```python
-def plan(task):
-    if is_simple(task):
-        return [task]
-    else:
-        return decompose(task)  # 拆成子任务
-
-# 例如："写一篇技术博客"
-# 拆成：
-# 1. 确定主题
-# 2. 列大纲
-# 3. 写每一节
-# 4. 润色
-# 5. 发布
-```
-
----
-
-## ReAct模式
-
-最常用的Agent思考模式：**边想边做**。
-
-```
-用户：北京明天天气怎么样？
-
-Agent思考：需要查天气，我有天气工具
-Agent行动：调用天气API
-Agent观察：返回"晴，15-25度"
-Agent思考：拿到结果了，可以回复
-Agent输出：北京明天晴天，气温15-25度，适合出门。
-```
-
-代码实现：
-
-```python
-def react(query):
-    thoughts = []
-    for _ in range(max_steps):
-        thought = llm.think(query, thoughts)
-        thoughts.append(thought)
-        
-        if thought.type == "action":
-            result = execute(thought.action)
-            thoughts.append(f"观察: {result}")
-        
-        elif thought.type == "answer":
-            return thought.content
-    
-    return "想不出来..."
-```
-
----
-
-## 常见坑
-
-### 坑1：无限循环
-
-Agent卡住了，一直在做同样的事。
-
-**解决：** 设置最大步数，加入"放弃"逻辑
-
-### 坑2：工具乱用
-
-LLM选错了工具。
-
-**解决：** 工具描述写清楚，提供使用示例
-
-### 坑3：幻觉
-
-Agent编造不存在的信息。
-
-**解决：** 强制要求查证，不确定时说"不知道"
-
-### 坑4：上下文超长
-
-对话太长，超出token限制。
-
-**解决：** 压缩历史记忆，只保留关键信息
-
----
-
-## 实战建议
-
-1. **从简单开始**。先做一个只有1个工具的Agent，跑通再加功能。
-
-2. **日志要详细**。Agent做了什么、为什么做，都要记下来方便调试。
-
-3. **人在环路**。关键操作需要人工确认，别让Agent自作主张。
-
-4. **持续迭代**。根据实际使用反馈不断优化。
-
----
-
-## 框架推荐
-
-| 场景 | 推荐 |
-|------|------|
-| 快速原型 | LangChain |
-| 生产级 | LangGraph |
-| 轻量级 | 自己写（就几百行） |
-
----
-
-有问题留言，下篇讲多Agent协作。
+无论用不用框架，核心都一样：先把**控制流边界、状态落盘、工具契约和预算熔断**立住，Agent 才能从能演示的玩具变成敢上生产的系统。

@@ -6,7 +6,7 @@ date: 2025-12-26T10:00:00+08:00
 draft: false
 weight: 1
 tags: ["Claude Code", "MCP", "Hooks", "SubAgent", "AI编程", "高级配置"]
-categories: ["开发工具", "AI"]
+categories: ["开发指南"]
 summary: "深入探索 Claude Code 的高级功能：MCP 协议扩展外部工具、Hooks 自动化工作流、SubAgent 多智能体并发、CLAUDE.md 项目规范配置。从原理到实战，让你真正掌握这个强大的 AI 编程工具。"
 ---
 

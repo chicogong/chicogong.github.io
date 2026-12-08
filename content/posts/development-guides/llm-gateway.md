@@ -5,7 +5,7 @@ description: "应用接入第二个模型那天起,就该有一层 LLM 网关。
 date: 2026-05-03T11:00:00+08:00
 draft: false
 tags: ["LLM网关", "模型路由", "AI Gateway", "工程实践"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "你只接了一个模型时,网关是多余的。可一旦接了第二个,你就已经在写一个网关了——只是写得很烂。"
 ---
 

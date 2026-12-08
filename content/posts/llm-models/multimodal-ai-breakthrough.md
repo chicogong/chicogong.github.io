@@ -5,7 +5,7 @@ slug: multimodal-ai-breakthrough
 date: 2025-12-12T10:00:00+08:00
 draft: false
 tags: ["多模态AI", "GPT-4V", "Gemini", "视觉语言模型", "CLIP"]
-categories: ["AI Agent", "深度学习"]
+categories: ["LLM"]
 excerpt: "AI不再只会「读文字」了！从看懂图片到理解视频，从听懂语音到生成音乐，多模态AI正在打破感官的边界。GPT-4V、Gemini 2.0、Claude 3.5如何让AI拥有「人类般的感知」？"
 ---
 

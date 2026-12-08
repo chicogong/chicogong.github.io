@@ -5,7 +5,7 @@ description: "LLM 应用上线前,护栏决定它会不会闯祸。这篇拆解�
 date: 2026-04-20T11:00:00+08:00
 draft: false
 tags: ["Guardrails", "内容安全", "LLM", "工程实践", "AI安全"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "模型本身不闯祸,是你没给它护栏才闯祸。这篇讲清 LLM 应用的输入输出怎么管,以及为什么「管得越多越安全」是错的。"
 ---
 

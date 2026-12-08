@@ -5,7 +5,7 @@ description: "A method card for AI-native delivery: Discovery → Release → Op
 date: 2026-11-02T12:00:00+08:00
 draft: false
 tags: ["AI-native", "Engineering Method", "SDLC", "Change Ops", "AI Coding"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "A short method card, not an essay: agents draft, humans hold merge and release. Discovery → Release → Ops, with Change Ops on every band."
 toc: true
 cover:

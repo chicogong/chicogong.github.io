@@ -5,7 +5,7 @@ slug: claude-code-deep-dive
 date: 2026-01-13T10:00:00+08:00
 draft: false
 tags: ["Claude Code", "AI编程", "终端工具", "Anthropic", "编程效率"]
-categories: ["开发工具", "AI"]
+categories: ["开发指南"]
 excerpt: "Anthropic推出的Claude Code不是又一个Copilot，而是一个能接管你整个终端的AI编程Agent。它能自主读写文件、执行命令、修Bug、跑测试。这才是AI编程该有的样子。"
 ---
 

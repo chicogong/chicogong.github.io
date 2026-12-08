@@ -6,7 +6,7 @@ date: 2026-01-14T10:00:00+08:00
 draft: false
 weight: 4
 tags: ["Vibe Coding", "AI编程", "Cursor", "程序员转型", "未来趋势"]
-categories: ["行业观察", "AI"]
+categories: ["开发指南"]
 summary: "Andrej Karpathy提出的Vibe Coding正在成为现实：你不再写代码，而是用自然语言描述需求，AI来实现。这不是未来，这是现在。问题是：你准备好了吗？"
 ---
 

@@ -1,137 +1,57 @@
 ---
 title: "RAG实战：让AI不再胡说八道"
 slug: rag-practical-guide
-description: "RAG 实战指南:用检索增强生成让大模型「先查资料再回答」,有效减少幻觉,附向量数据库落地要点。"
+description: "拆解生产级 RAG 的真实链路：文档切块、混合检索、元数据权限过滤、重排、引用锚定与离线回归评测，避开 Naive RAG 的常见坑。"
 date: 2026-01-12T10:00:00+08:00
+lastmod: 2026-12-07T19:30:00+08:00
 draft: false
-tags: ["RAG", "向量数据库", "LLM"]
+tags: ["RAG", "向量数据库", "混合检索", "LLM", "工程实践"]
 categories: ["AI Agent"]
-excerpt: "大模型最大的问题是会编造答案。RAG（检索增强生成）通过先搜索再回答的方式解决这个问题。这篇讲讲RAG怎么做、有什么坑。"
+excerpt: "把文档切段塞进向量库再拼进 Prompt，只能叫 Naive RAG，上线后照样答非所问。这篇讲清楚生产可用 RAG 的完整链路和最容易踩的五个坑。"
 ---
 
-## RAG是什么
+很多人对 RAG（Retrieval-Augmented Generation）的第一印象非常简单：把文档切成 500 字一段，算个 Embedding 存进向量库，用户提问时搜出 Top 5 塞进 Prompt 让模型总结。
 
-一句话：**先查资料，再回答问题**。
+这套 Naive RAG 在十几篇干净的 Markdown 上效果不错，但只要搬进真实企业知识库——里面混着扫描 PDF、跨页表格、过期的旧版制度、大量专有名词和缩写——效果会立刻断崖式下跌。要把 RAG 做到敢给真实用户用，必须把**摄取、检索、排序、生成、评测**五个环节全部工程化。
 
-大模型直接回答问题容易编造内容。RAG让它先从你的知识库里找到相关内容，再基于这些内容回答。
+## 一、Naive RAG 最常见的四个死因
 
-```
-用户问题 → 搜索知识库 → 找到相关文档 → 喂给LLM → 生成答案
-```
+1. **文档切碎了上下文**：固定按 500 字符硬切，把表格表头和数值切开、把“适用条件”和“例外条款”切进两段，模型拿到半截话必然断章取义。
+2. **纯向量检索不认专有名词**：查报错码 `ERR_4092`、产品型号 `V3.2-Pro` 或特定人名时，语义向量经常匹配出一堆“意思沾边但型号完全不对”的段落。
+3. **没有权限和版本过滤**：员工问报销政策，系统把 2023 年已作废的旧文件排在了第一条；或者跨租户召回了不该看的私有文档。
+4. **检索不到时硬编**：候选片段里明明没有答案，Prompt 又没给明确的拒答规则，模型只能靠预训练记忆自由发挥。
 
----
+## 二、生产级 RAG 的标准链路
 
-## 最简实现
-
-```python
-from langchain.vectorstores import Chroma
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.chat_models import ChatOpenAI
-
-# 1. 把文档切块并存入向量数据库
-docs = load_and_split_documents("./docs")
-vectorstore = Chroma.from_documents(docs, OpenAIEmbeddings())
-
-# 2. 检索相关内容
-retriever = vectorstore.as_retriever(k=3)
-relevant_docs = retriever.get_relevant_documents("什么是RAG？")
-
-# 3. 生成答案
-llm = ChatOpenAI()
-answer = llm.invoke(f"""
-根据以下内容回答问题：
-{relevant_docs}
-
-问题：什么是RAG？
-""")
+```text
+[离线摄取] 文档解析(保留标题/表格) -> 结构化切块 -> 写入 BM25 + 向量索引 + Metadata
+                                                                   │
+[在线问答] 用户提问 -> Query 改写 -> Metadata 硬过滤(权限/有效状态) ─┤
+                    -> BM25 + 向量混合召回(Top 50) -> RRF 融合     │
+                    -> Cross-Encoder 精排(Top 6) -> 去重与引用锚定 -> LLM 生成(带溯源/拒答)
 ```
 
-就这么简单。30行代码就能跑起来。
+### 1. 切块先看结构，再看长度
+优先按文档自带的标题层级（`H1/H2/H3`）、段落和完整表格边界切分，并给每个 chunk 头部拼接上它的路径面包屑（例如 `[文档名 > 报销制度 > 差旅标准]`）。哪怕这一段正文里没重复出现“差旅”二字，检索时依然能准确命中。
 
----
+### 2. 混合检索（BM25 + Dense）+ RRF 融合
+生产环境几乎不要只用纯向量检索。用 **BM25 关键词检索** 兜住精确术语、编号、函数名，用 **Dense 向量检索** 兜住同义改写和口语表达，两路各自召回 Top 30–50，再用 **RRF（Reciprocal Rank Fusion）** 合并排序，不用费劲去调两套完全不同量纲的分数权重。
 
-## 常见的坑
+### 3. Metadata 过滤必须是“先过滤，再检索”
+把 `tenant_id`、`acl_groups`、`status = active`、`version` 作为硬过滤条件放进检索引擎的 Pre-filtering（例如 Elasticsearch `knn.filter` 或 Qdrant Payload Index）。绝不要先全库搜 Top 10 再在业务代码里过滤权限——否则过滤完可能一条不剩。
 
-### 坑1：切块太大或太小
+### 4. 加一层 Reranker，把进 Prompt 的噪音砍掉一半
+粗排拿回的 Top 30–50 段落里依然混着不少似是而非的片段。用轻量的 Cross-Encoder Reranker 做精排，挑出真正回答问题的 Top 5–8 段喂给 LLM。既省了大量输入 Token，又能明显减少模型被无关段落带偏的概率。
 
-- **太大**：一块里混了好几个主题，检索不准
-- **太小**：上下文断了，回答不完整
+### 5. 强制引用锚定与证据不足拒答
+给进入上下文的每段证据编号 `[1]`、`[2]`，要求模型在关键事实后标出对应来源编号；如果精排最高分低于阈值或证据之间相互矛盾，宁可明确回答“当前知识库未查到确切依据”并列出相关文档入口，也不要让模型硬猜。
 
-**建议**：500-1000字一块，重叠100-200字
+## 三、没有离线评测集，优化就是盲人摸象
 
-### 坑2：只用向量检索
+RAG 调优最忌讳“改完参数自己问三个问题觉得变好了”。上线前至少攒 **100 条真实业务问答的 Golden Set**，把检索和生成拆开看：
 
-向量检索找语义相似的，但有时候用户就是要精确匹配。
+- **先看检索 `Recall@20`**：正确答案所在段落到底有没有进粗排？如果没进，换再强的 LLM 都没用，应该回头查切块、改写和 Embedding。
+- **再看精排 `MRR@5` / `nDCG@5`**：进粗排之后，正确证据有没有排进前五？
+- **最后看生成忠实度（Faithfulness）**：答案里的每条关键结论，是不是都能在喂进去的上下文里找到依据？
 
-**解决**：混合检索（向量 + 关键词BM25）
-
-```python
-# 向量检索 + 关键词检索，结果融合
-vector_results = vector_search(query)
-keyword_results = bm25_search(query)
-final_results = fuse_results(vector_results, keyword_results)
-```
-
-### 坑3：检索结果不重排
-
-检索出来的top5不一定按相关性排序。
-
-**解决**：用CrossEncoder重排
-
-```python
-from sentence_transformers import CrossEncoder
-reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')
-scores = reranker.predict([[query, doc] for doc in docs])
-```
-
-### 坑4：塞太多上下文
-
-上下文太长LLM反而会忽略关键信息。
-
-**解决**：压缩上下文，只保留关键句子
-
----
-
-## 评估RAG效果
-
-两个维度：
-
-1. **检索质量**：找到的内容对不对？（用Recall@K、MRR评估）
-2. **生成质量**：回答是否忠实于检索内容？（人工评估或用LLM评判）
-
-简单方法：准备100个问答对，跑一遍看效果。
-
----
-
-## 什么时候用RAG
-
-**适合：**
-- 企业知识库问答
-- 文档对话
-- 客服系统
-- 任何需要"查资料再回答"的场景
-
-**不适合：**
-- 通用聊天
-- 创意写作
-- 不需要外部知识的任务
-
----
-
-## 工具推荐
-
-| 场景 | 推荐 |
-|------|------|
-| 快速原型 | LangChain + ChromaDB |
-| 生产部署 | LlamaIndex + Pinecone |
-| 私有化部署 | Milvus / Qdrant |
-
----
-
-## 最后
-
-RAG不难，难的是调到好用。
-
-建议：先跑起来，再一点点优化。别一开始就追求完美架构。
-
-有问题留言。
+每次动切块策略、换 Embedding 模型或改 Prompt，都先在离线集上跑完对比再放量，RAG 才能真正稳下来。

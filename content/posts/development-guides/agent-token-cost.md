@@ -5,7 +5,7 @@ description: "Agent 上线后 token 成本最容易失控:多轮、长上下文�
 date: 2026-04-30T11:00:00+08:00
 draft: false
 tags: ["成本优化", "Token", "AI Agent", "工程实践", "LLM"]
-categories: ["开发实践"]
+categories: ["开发指南"]
 excerpt: "一个 Agent 跑一个任务,可能比一次普通对话烧掉 50 倍的 token。账单为什么这么吓人,又该从哪里下刀,这篇一条一条讲。"
 ---
 
