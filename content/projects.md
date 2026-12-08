@@ -11,7 +11,48 @@ comments: false
 description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI 编程工作流、开发者效率工具。"
 ---
 
-<p class="proj-intro">我做的一些工具与项目,大多围绕<strong>实时语音 AI</strong>、<strong>AI 编程工作流</strong>和<strong>开发者效率</strong>。每个都可以点开看代码,部分有在线体验。</p>
+<p class="proj-intro">这里按重要程度整理了我仍在持续打磨的核心产品与开源工具，围绕<strong>AI 多模态创作</strong>、<strong>实时语音 AI</strong>、<strong>Agent 系统</strong>与<strong>开发者效率</strong>。完整公开产品索引见 <a href="https://products.aimake.cc" target="_blank" rel="noopener">products.aimake.cc ↗</a>。</p>
+
+<h2 class="proj-section">⭐ 核心旗舰作品</h2>
+<div class="proj-grid">
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://aimake.cc" target="_blank" rel="noopener">Aimake Studio</a>
+      <a class="proj-demo" href="https://aimake.cc" target="_blank" rel="noopener">访问 ↗</a>
+    </div>
+    <p class="proj-desc">本地优先的多模态创作工作区 —— 用一份结构化 Markdown 驱动图文、演示文稿、PDF 与视频渲染。</p>
+    <div class="proj-tags"><span>旗舰产品</span><span>Local-First</span><span>多模态</span></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://books.aimake.cc" target="_blank" rel="noopener">《图解 Agent 系统》</a>
+      <a class="proj-demo" href="https://books.aimake.cc" target="_blank" rel="noopener">在线阅读 ↗</a>
+    </div>
+    <p class="proj-desc">免费开源中文图解技术书 —— 40 组 Excalidraw 矢量图、固定 Commit 源码锚定与 6 组零依赖交互实验台。</p>
+    <div class="proj-tags"><span>开源书</span><span>Agent</span><span>图解</span></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://blog.aimake.cc" target="_blank" rel="noopener">Chico Notes</a>
+      <a class="proj-demo" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">进入知识库 ↗</a>
+    </div>
+    <p class="proj-desc">持续维护的 AI 工程知识库 —— 80+ 篇覆盖 Voice AI、RAG、Agent Engineering 与独立产品的长文笔记。</p>
+    <div class="proj-tags"><span>主博客</span><span>工程笔记</span><span>RAG</span></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://products.aimake.cc" target="_blank" rel="noopener">Aimake Products</a>
+      <a class="proj-demo" href="https://products.aimake.cc" target="_blank" rel="noopener">查看合集 ↗</a>
+    </div>
+    <p class="proj-desc">持续维护的双语公开产品总览页，收录 Aimake 生态与独立小工具的最新入口。</p>
+    <div class="proj-tags"><span>产品合集</span><span>双语</span></div>
+  </div>
+
+</div>
 
 <h2 class="proj-section">🛠 开发者工具</h2>
 <div class="proj-grid">
@@ -62,15 +103,6 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
 
 <h2 class="proj-section">🎙 语音 · AI</h2>
 <div class="proj-grid">
-
-  <div class="proj-card">
-    <div class="proj-top">
-      <a class="proj-name" href="https://www.voxflow.studio/" target="_blank" rel="noopener">VoxFlow Studio</a>
-      <a class="proj-demo" href="https://www.voxflow.studio/" target="_blank" rel="noopener">访问 ↗</a>
-    </div>
-    <p class="proj-desc">AI 语音生成与克隆平台 —— 200+ 音色,文本转语音、配音视频、AI 播客一站搞定。</p>
-    <div class="proj-tags"><span>语音克隆</span><span>TTS</span><span>产品</span></div>
-  </div>
 
   <div class="proj-card">
     <div class="proj-top">

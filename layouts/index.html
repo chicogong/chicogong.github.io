@@ -6,8 +6,8 @@
     <img class="home-avatar" src="{{ site.Params.profileMode.imageUrl }}" width="104" height="104" alt="Chico" />
     <div class="home-id">
       <h1 class="home-name">Chico</h1>
-      <p class="home-role">对话式 AI 工程师 · 实时语音系统构建者</p>
-      <p class="home-bio">专注构建下一代智能交互系统 —— Voice AI · AI Agent · LLM Applications</p>
+      <p class="home-role">Voice AI · Knowledge Agent · 独立产品开发</p>
+      <p class="home-bio">这里是早期技术博客归档；持续维护的新工程笔记已迁至 <a href="https://blog.aimake.cc" target="_blank" rel="noopener"><strong>Chico Notes (blog.aimake.cc)</strong></a>，完整作品见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener"><strong>chico.aimake.cc</strong></a>。</p>
       <div class="home-social">
         {{- partial "social_icons.html" (dict "align" "left" "Site" site) -}}
       </div>
@@ -16,8 +16,66 @@
 
   <section class="home-block">
     <div class="home-block-head">
-      <h2>最新文章</h2>
-      <a class="home-more" href="/posts/">全部文章 →</a>
+      <h2>精选必读（主博客旗舰笔记）</h2>
+      <a class="home-more" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">去主博客阅读全部 80+ 篇 →</a>
+    </div>
+    <div class="home-posts">
+      <a class="home-post" href="https://blog.aimake.cc/docs/voice-ai/voice-agent-500ms" target="_blank" rel="noopener">
+        <div class="home-post-meta">Voice AI · 必读</div>
+        <div class="home-post-title">Voice Agent 500ms 延迟工程：从端点检测到首段语音</div>
+        <div class="home-post-desc">拆解实时语音的端到端延迟预算，说明真正影响交互体感的卡点在哪里。</div>
+      </a>
+      <a class="home-post" href="https://blog.aimake.cc/docs/ai-engineering/ai-native-pipeline-2026" target="_blank" rel="noopener">
+        <div class="home-post-meta">AI Engineering · 必读</div>
+        <div class="home-post-title">AI-native 工程全链路：门禁、契约与人机卡点</div>
+        <div class="home-post-desc">工具会换，但从 Discovery 到 Ops 的验证顺序与产物契约长期稳定。</div>
+      </a>
+      <a class="home-post" href="https://blog.aimake.cc/docs/llm-wiki-rag/hybrid-retrieval" target="_blank" rel="noopener">
+        <div class="home-post-meta">Knowledge Systems · 必读</div>
+        <div class="home-post-title">Elasticsearch Hybrid Search 生产实战</div>
+        <div class="home-post-desc">把 BM25、kNN、RRF、Rerank 与降级策略组合成可回归的生产检索链路。</div>
+      </a>
+      <a class="home-post" href="https://blog.aimake.cc/docs/local-first-ai/interactive-tech-book-pipeline" target="_blank" rel="noopener">
+        <div class="home-post-meta">Indie &amp; Creation · 必读</div>
+        <div class="home-post-title">用代码写图解技术书与实验台</div>
+        <div class="home-post-desc">复盘《图解 Agent 系统》的单一源稿多端派生、矢量图源与零依赖实验台设计。</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-block">
+    <div class="home-block-head">
+      <h2>旗舰作品</h2>
+      <a class="home-more" href="/projects/">全部作品 →</a>
+    </div>
+    <div class="home-projects">
+      <a class="home-proj" href="https://aimake.cc/" target="_blank" rel="noopener">
+        <div class="home-proj-name">Aimake Studio</div>
+        <div class="home-proj-desc">本地优先多模态创作工坊：一份 Markdown 驱动图文、演示、PDF 与视频</div>
+        <div class="home-proj-tags"><span>旗舰产品</span><span>Local-First</span></div>
+      </a>
+      <a class="home-proj" href="https://books.aimake.cc/" target="_blank" rel="noopener">
+        <div class="home-proj-name">《图解 Agent 系统》</div>
+        <div class="home-proj-desc">免费开源中文图解技术书：40 组矢量图与 6 组零依赖交互实验台</div>
+        <div class="home-proj-tags"><span>开源书</span><span>Agent</span></div>
+      </a>
+      <a class="home-proj" href="https://tools.realtime-ai.chat/" target="_blank" rel="noopener">
+        <div class="home-proj-name">WebUtils</div>
+        <div class="home-proj-desc">1000+ 纯前端在线小工具集，零构建、可离线、用完即走</div>
+        <div class="home-proj-tags"><span>工具集</span><span>离线</span></div>
+      </a>
+      <a class="home-proj" href="https://products.aimake.cc/" target="_blank" rel="noopener">
+        <div class="home-proj-name">Aimake Products</div>
+        <div class="home-proj-desc">持续维护的公开产品合集与独立小工具入口</div>
+        <div class="home-proj-tags"><span>产品合集</span><span>导航</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-block">
+    <div class="home-block-head">
+      <h2>本站归档文章</h2>
+      <a class="home-more" href="/posts/">全部归档 →</a>
     </div>
     <div class="home-posts">
       {{- range first 6 (where site.RegularPages "Section" "posts") }}
@@ -27,35 +85,6 @@
         <div class="home-post-desc">{{ .Description | default .Summary }}</div>
       </a>
       {{- end }}
-    </div>
-  </section>
-
-  <section class="home-block">
-    <div class="home-block-head">
-      <h2>作品精选</h2>
-      <a class="home-more" href="/projects/">全部作品 →</a>
-    </div>
-    <div class="home-projects">
-      <a class="home-proj" href="https://www.voxflow.studio/" target="_blank" rel="noopener">
-        <div class="home-proj-name">VoxFlow Studio</div>
-        <div class="home-proj-desc">AI 语音生成与克隆平台,200+ 音色</div>
-        <div class="home-proj-tags"><span>语音</span><span>产品</span></div>
-      </a>
-      <a class="home-proj" href="https://github.com/chicogong/html-tools" target="_blank" rel="noopener">
-        <div class="home-proj-name">html-tools</div>
-        <div class="home-proj-desc">1086+ 纯前端在线工具集</div>
-        <div class="home-proj-tags"><span>前端</span><span>工具集</span></div>
-      </a>
-      <a class="home-proj" href="/envseal/">
-        <div class="home-proj-name">envseal</div>
-        <div class="home-proj-desc">多仓库 .env 加密管理 CLI</div>
-        <div class="home-proj-tags"><span>CLI</span><span>DevOps</span></div>
-      </a>
-      <a class="home-proj" href="https://github.com/chicogong/obsidian-claude-code" target="_blank" rel="noopener">
-        <div class="home-proj-name">obsidian-claude-code</div>
-        <div class="home-proj-desc">Obsidian 里的 AI CLI 终端</div>
-        <div class="home-proj-tags"><span>Obsidian</span><span>插件</span></div>
-      </a>
     </div>
   </section>
 

@@ -75,8 +75,8 @@ AI Agent · Voice Technology · LLM Applications
     name = "github"
     url = "https://github.com/chicogong"
   [[params.socialIcons]]
-    name = "email"
-    url = "mailto:chicogong@tencent.com"
+    name = "x"
+    url = "https://x.com/chicogong"
   [[params.socialIcons]]
     name = "linkedin"
     url = "https://linkedin.com/in/chicogong"
@@ -106,8 +106,13 @@ AI Agent · Voice Technology · LLM Applications
     url = "/"
     weight = 5
   [[menu.main]]
+    identifier = "new-blog"
+    name = "新博客 ↗"
+    url = "https://blog.aimake.cc"
+    weight = 8
+  [[menu.main]]
     identifier = "posts"
-    name = "文章"
+    name = "归档文章"
     url = "/posts/"
     weight = 10
   [[menu.main]]
