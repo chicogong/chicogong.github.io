@@ -107,7 +107,7 @@ AI Agent · Voice Technology · LLM Applications
     weight = 5
   [[menu.main]]
     identifier = "new-blog"
-    name = "新博客 ↗"
+    name = "新博客"
     url = "https://blog.aimake.cc"
     weight = 8
   [[menu.main]]
