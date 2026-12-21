@@ -5,8 +5,8 @@
   <section class="home-hero">
     <img class="home-avatar" src="{{ site.Params.profileMode.imageUrl }}" width="104" height="104" alt="Chico" />
     <div class="home-id">
-      <h1 class="home-name">Chico</h1>
-      <p class="home-role">Voice AI · Knowledge Agent · 独立产品开发</p>
+      <h1 class="home-name">Chico Gong</h1>
+      <p class="home-role">Voice AI · 实时语音系统 · 独立开发</p>
       <p class="home-bio">这里是早期技术博客归档；持续维护的新工程笔记已迁至 <a href="https://blog.aimake.cc" target="_blank" rel="noopener"><strong>Chico Notes (blog.aimake.cc)</strong></a>，完整作品见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener"><strong>chico.aimake.cc</strong></a>。</p>
       <div class="home-social">
         {{- partial "social_icons.html" (dict "align" "left" "Site" site) -}}
@@ -16,14 +16,14 @@
 
   <section class="home-block">
     <div class="home-block-head">
-      <h2>精选必读（主博客旗舰笔记）</h2>
-      <a class="home-more" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">去主博客阅读全部 80+ 篇 →</a>
+      <h2>Voice AI 与系统工程笔记</h2>
+      <a class="home-more" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">去主博客阅读全部 130+ 篇 →</a>
     </div>
     <div class="home-posts">
       <a class="home-post" href="https://blog.aimake.cc/docs/voice-ai/voice-agent-500ms" target="_blank" rel="noopener">
         <div class="home-post-meta">Voice AI · 必读</div>
         <div class="home-post-title">Voice Agent 500ms 延迟工程：从端点检测到首段语音</div>
-        <div class="home-post-desc">拆解实时语音的端到端延迟预算，说明真正影响交互体感的卡点在哪里。</div>
+        <div class="home-post-desc">拆解实时语音的端到端延迟预算，定位真正拖慢首字响应的卡点。</div>
       </a>
       <a class="home-post" href="https://blog.aimake.cc/docs/ai-engineering/ai-native-pipeline-2026" target="_blank" rel="noopener">
         <div class="home-post-meta">AI Engineering · 必读</div>
@@ -45,13 +45,13 @@
 
   <section class="home-block">
     <div class="home-block-head">
-      <h2>旗舰作品</h2>
+      <h2>开源与独立项目</h2>
       <a class="home-more" href="/projects/">全部作品 →</a>
     </div>
     <div class="home-projects">
       <a class="home-proj" href="https://aimake.cc/" target="_blank" rel="noopener">
         <div class="home-proj-name">Aimake Studio</div>
-        <div class="home-proj-desc">本地优先多模态创作工坊：一份 Markdown 驱动图文、演示、PDF 与视频</div>
+        <div class="home-proj-desc">本地优先 Markdown 创作工具，一份文稿导出图文、演示文稿、PDF 与视频</div>
         <div class="home-proj-tags"><span>旗舰产品</span><span>Local-First</span></div>
       </a>
       <a class="home-proj" href="https://books.aimake.cc/" target="_blank" rel="noopener">
@@ -61,7 +61,7 @@
       </a>
       <a class="home-proj" href="https://tools.realtime-ai.chat/" target="_blank" rel="noopener">
         <div class="home-proj-name">WebUtils</div>
-        <div class="home-proj-desc">1000+ 纯前端在线小工具集，零构建、可离线、用完即走</div>
+        <div class="home-proj-desc">纯前端常用小工具集，浏览器本地运行、可离线使用</div>
         <div class="home-proj-tags"><span>工具集</span><span>离线</span></div>
       </a>
       <a class="home-proj" href="https://products.aimake.cc/" target="_blank" rel="noopener">
@@ -74,11 +74,12 @@
 
   <section class="home-block">
     <div class="home-block-head">
-      <h2>本站归档文章</h2>
+      <h2>语音技术归档</h2>
       <a class="home-more" href="/posts/">全部归档 →</a>
     </div>
     <div class="home-posts">
-      {{- range first 6 (where site.RegularPages "Section" "posts") }}
+      {{- $voicePosts := where (where site.RegularPages "Section" "posts") "File.Dir" "posts/voice-technology/" }}
+      {{- range first 4 $voicePosts }}
       <a class="home-post" href="{{ .Permalink }}">
         <div class="home-post-meta">{{ .Date.Format "2006-01-02" }}{{ if .ReadingTime }} · {{ .ReadingTime }} min{{ end }}</div>
         <div class="home-post-title">{{ .Title }}</div>
