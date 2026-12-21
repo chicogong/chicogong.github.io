@@ -1,13 +1,14 @@
 ---
 title: "关于我"
 date: 2025-01-01T10:00:00+08:00
-lastmod: 2026-12-08T00:00:00+08:00
+lastmod: 2026-12-21T00:00:00+08:00
 draft: false
+canonicalURL: "https://chico.aimake.cc/about"
 ---
 
 你好，我是 **Chico Gong**，长期专注 **Voice AI（实时语音交互）**、**Knowledge Agent（生产级知识系统）** 与 **Local-First 独立产品开发**。
 
-这个站点（`realtime-ai.chat`）是我早期的技术博客归档；持续更新的工程笔记与体系化知识库已经迁移到主博客 **[Chico Notes (blog.aimake.cc)](https://blog.aimake.cc)**。
+这个站点（`realtime-ai.chat`）是我早期的技术博客归档；持续更新的工程笔记与体系化知识库已经迁移到主博客 **[Chico Gong · 宫浩然 (blog.aimake.cc)](https://blog.aimake.cc)**。
 
 ### 核心入口
 
