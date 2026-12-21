@@ -121,11 +121,6 @@ AI Agent · Voice Technology · LLM Applications
     url = "/projects/"
     weight = 12
   [[menu.main]]
-    identifier = "categories"
-    name = "分类"
-    url = "/posts/"
-    weight = 15
-  [[menu.main]]
     identifier = "tags"
     name = "标签"
     url = "/tags/"
