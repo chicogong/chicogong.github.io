@@ -11,24 +11,33 @@ comments: false
 description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI 编程工作流、开发者效率工具。"
 ---
 
-<p class="proj-intro">这里按重要程度整理了我仍在持续打磨的核心产品与开源工具，围绕<strong>AI 多模态创作</strong>、<strong>实时语音 AI</strong>、<strong>Agent 系统</strong>与<strong>开发者效率</strong>。完整公开产品索引见 <a href="https://products.aimake.cc" target="_blank" rel="noopener">products.aimake.cc ↗</a>。</p>
+<p class="proj-intro">这里整理了我持续维护的产品与开源工具，集中在 <strong>多 Agent 协作</strong>、<strong>本地创作工具</strong>、<strong>实时语音 AI</strong> 与 <strong>开发者工具</strong>。完整公开索引见 <a href="https://products.aimake.cc" target="_blank" rel="noopener">products.aimake.cc ↗</a>。</p>
 
-<h2 class="proj-section">⭐ 核心旗舰作品</h2>
+<h2 class="proj-section">核心产品与内容</h2>
 <div class="proj-grid">
 
   <div class="proj-card">
     <div class="proj-top">
-      <a class="proj-name" href="https://aimake.cc" target="_blank" rel="noopener">Aimake Studio</a>
-      <a class="proj-demo" href="https://aimake.cc" target="_blank" rel="noopener">访问 ↗</a>
+      <a class="proj-name" href="https://aidone.cc" target="_blank" rel="noopener">WorkDeck</a>
+      <a class="proj-demo" href="https://aidone.cc" target="_blank" rel="noopener">aidone.cc ↗</a>
     </div>
-    <p class="proj-desc">本地优先的多模态创作工作区 —— 用一份结构化 Markdown 驱动图文、演示文稿、PDF 与视频渲染。</p>
-    <div class="proj-tags"><span>旗舰产品</span><span>Local-First</span><span>多模态</span></div>
+    <p class="proj-desc">多 Agent 协作任务工作台与 CLI —— 统一管理研发 TODO、定时巡检、任务认领与跨 Agent 交接。</p>
+    <div class="proj-tags"><span>多 Agent</span><span>工作台</span><span>CLI</span></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://aimake.cc" target="_blank" rel="noopener">Aimake Studio</a>
+      <a class="proj-demo" href="https://aimake.cc" target="_blank" rel="noopener">aimake.cc ↗</a>
+    </div>
+    <p class="proj-desc">本地优先的多模态创作工作区 —— 用一份结构化 Markdown 导出图文、演示文稿、PDF 与视频。</p>
+    <div class="proj-tags"><span>Local-First</span><span>Markdown</span><span>多模态</span></div>
   </div>
 
   <div class="proj-card">
     <div class="proj-top">
       <a class="proj-name" href="https://books.aimake.cc" target="_blank" rel="noopener">《图解 Agent 系统》</a>
-      <a class="proj-demo" href="https://books.aimake.cc" target="_blank" rel="noopener">在线阅读 ↗</a>
+      <a class="proj-demo" href="https://books.aimake.cc" target="_blank" rel="noopener">books.aimake.cc ↗</a>
     </div>
     <p class="proj-desc">免费开源中文图解技术书 —— 40 组 Excalidraw 矢量图、固定 Commit 源码锚定与 6 组零依赖交互实验台。</p>
     <div class="proj-tags"><span>开源书</span><span>Agent</span><span>图解</span></div>
@@ -37,32 +46,32 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
   <div class="proj-card">
     <div class="proj-top">
       <a class="proj-name" href="https://blog.aimake.cc" target="_blank" rel="noopener">Chico Notes</a>
-      <a class="proj-demo" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">进入知识库 ↗</a>
+      <a class="proj-demo" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">blog.aimake.cc ↗</a>
     </div>
-    <p class="proj-desc">持续维护的 AI 工程知识库 —— 80+ 篇覆盖 Voice AI、RAG、Agent Engineering 与独立产品的长文笔记。</p>
+    <p class="proj-desc">持续维护的 AI 工程知识库 —— 130+ 篇覆盖 Voice AI、RAG、Agent 工程与独立产品的长文笔记。</p>
     <div class="proj-tags"><span>主博客</span><span>工程笔记</span><span>RAG</span></div>
   </div>
 
   <div class="proj-card">
     <div class="proj-top">
       <a class="proj-name" href="https://products.aimake.cc" target="_blank" rel="noopener">Aimake Products</a>
-      <a class="proj-demo" href="https://products.aimake.cc" target="_blank" rel="noopener">查看合集 ↗</a>
+      <a class="proj-demo" href="https://products.aimake.cc" target="_blank" rel="noopener">products.aimake.cc ↗</a>
     </div>
-    <p class="proj-desc">持续维护的双语公开产品总览页，收录 Aimake 生态与独立小工具的最新入口。</p>
+    <p class="proj-desc">持续维护的双语公开产品索引，集中收录 Aimake 系列工具与独立项目的最新入口。</p>
     <div class="proj-tags"><span>产品合集</span><span>双语</span></div>
   </div>
 
 </div>
 
-<h2 class="proj-section">🛠 开发者工具</h2>
+<h2 class="proj-section">开发者工具</h2>
 <div class="proj-grid">
 
   <div class="proj-card">
     <div class="proj-top">
       <a class="proj-name" href="https://github.com/chicogong/html-tools" target="_blank" rel="noopener">html-tools</a>
-      <a class="proj-demo" href="https://tools.realtime-ai.chat" target="_blank" rel="noopener">在线体验 ↗</a>
+      <a class="proj-demo" href="https://tools.realtime-ai.chat" target="_blank" rel="noopener">tools.realtime-ai.chat ↗</a>
     </div>
-    <p class="proj-desc">1086+ 纯前端在线工具集 —— 单文件、零构建、可离线、隐私优先。</p>
+    <p class="proj-desc">纯前端在线工具集 —— 单文件、零构建、可离线、数据不离浏览器。</p>
     <div class="proj-tags"><span>前端</span><span>工具集</span><span>离线</span></div>
   </div>
 
@@ -78,7 +87,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
     <div class="proj-top">
       <a class="proj-name" href="https://github.com/chicogong/codepod" target="_blank" rel="noopener">codepod</a>
     </div>
-    <p class="proj-desc">现代化的 Claude Code 桌面客户端,基于 Tauri 2.0 + Vue 3 构建。</p>
+    <p class="proj-desc">基于 Tauri 2.0 + Vue 3 构建的 Claude Code 桌面客户端。</p>
     <div class="proj-tags"><span>Tauri</span><span>Vue</span><span>桌面应用</span></div>
   </div>
 
@@ -87,7 +96,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
       <a class="proj-name" href="https://github.com/chicogong/envseal" target="_blank" rel="noopener">envseal</a>
       <a class="proj-demo" href="/envseal/">介绍页 ↗</a>
     </div>
-    <p class="proj-desc">扫描多仓库的 .env,用 SOPS + age 加密同步进一个 Git vault 的 CLI。</p>
+    <p class="proj-desc">扫描多仓库的 .env，用 SOPS + age 加密同步进一个 Git vault 的 CLI。</p>
     <div class="proj-tags"><span>CLI</span><span>加密</span><span>DevOps</span></div>
   </div>
 
@@ -95,13 +104,13 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
     <div class="proj-top">
       <a class="proj-name" href="https://github.com/chicogong/startpage" target="_blank" rel="noopener">startpage</a>
     </div>
-    <p class="proj-desc">隐私优先的浏览器起始页 —— 玻璃拟态设计,快捷链接 / 待办 / 倒计时,单文件 HTML。</p>
+    <p class="proj-desc">本地运行的浏览器起始页 —— 快捷链接 / 待办 / 倒计时，单文件 HTML。</p>
     <div class="proj-tags"><span>前端</span><span>单文件</span></div>
   </div>
 
 </div>
 
-<h2 class="proj-section">🎙 语音 · AI</h2>
+<h2 class="proj-section">语音 · AI</h2>
 <div class="proj-grid">
 
   <div class="proj-card">
@@ -116,7 +125,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
     <div class="proj-top">
       <a class="proj-name" href="https://github.com/chicogong/ffvoice-engine" target="_blank" rel="noopener">ffvoice-engine</a>
     </div>
-    <p class="proj-desc">离线语音识别 + 说话人分离 —— Whisper ASR + MCP server,纯本地、不上云。</p>
+    <p class="proj-desc">离线语音识别 + 说话人分离 —— Whisper ASR + MCP server，纯本地运行。</p>
     <div class="proj-tags"><span>ASR</span><span>MCP</span><span>离线</span></div>
   </div>
 
@@ -124,7 +133,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
     <div class="proj-top">
       <a class="proj-name" href="https://github.com/chicogong/cosyvoice-lite" target="_blank" rel="noopener">cosyvoice-lite</a>
     </div>
-    <p class="proj-desc">CosyVoice 的生产级异步 TTS 接口 —— 简化封装,开箱即用。</p>
+    <p class="proj-desc">CosyVoice 的异步 TTS 接口封装，便于直接接入服务。</p>
     <div class="proj-tags"><span>TTS</span><span>Python</span></div>
   </div>
 
@@ -133,7 +142,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
       <a class="proj-name" href="https://github.com/chicogong/flow-tts" target="_blank" rel="noopener">flow-tts</a>
       <a class="proj-demo" href="https://huggingface.co/spaces/gonghaoran/flow-tts" target="_blank" rel="noopener">在线体验 ↗</a>
     </div>
-    <p class="proj-desc">腾讯云的 OpenAI 风格 TTS SDK —— 简洁、优雅、多语言。</p>
+    <p class="proj-desc">OpenAI 风格的 TTS Python / 多语言 SDK 封装。</p>
     <div class="proj-tags"><span>TTS</span><span>SDK</span></div>
   </div>
 
@@ -147,7 +156,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
 
 </div>
 
-<h2 class="proj-section">⚙️ 基础设施</h2>
+<h2 class="proj-section">基础设施</h2>
 <div class="proj-grid">
 
   <div class="proj-card">

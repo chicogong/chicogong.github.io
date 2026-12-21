@@ -8,14 +8,17 @@ canonicalURL: "https://chico.aimake.cc/about"
 
 你好，我是 **Chico Gong**，长期专注 **Voice AI（实时语音交互）**、**Knowledge Agent（生产级知识系统）** 与 **Local-First 独立产品开发**。
 
-这个站点（`realtime-ai.chat`）是我早期的技术博客归档；持续更新的工程笔记与体系化知识库已经迁移到主博客 **[Chico Gong · 宫浩然 (blog.aimake.cc)](https://blog.aimake.cc)**。
+这个站点（[realtime-ai.chat](https://realtime-ai.chat)）是我早期的技术博客归档；持续更新的工程笔记与体系化知识库已经迁移到主博客 **[Chico Notes (blog.aimake.cc)](https://blog.aimake.cc)**。
 
 ### 核心入口
 
 - **主博客（持续更新）**：[blog.aimake.cc](https://blog.aimake.cc)
 - **个人主页**：[chico.aimake.cc](https://chico.aimake.cc)
+- **多 Agent 工作台**：[WorkDeck (aidone.cc)](https://aidone.cc)
+- **本地创作工具**：[Aimake Studio (aimake.cc)](https://aimake.cc)
 - **开源图解书**：[《图解 Agent 系统》(books.aimake.cc)](https://books.aimake.cc)
-- **旗舰产品**：[Aimake Studio (aimake.cc)](https://aimake.cc) · [产品合集 (products.aimake.cc)](https://products.aimake.cc)
+- **产品合集**：[products.aimake.cc](https://products.aimake.cc)
+- **在线小工具**：[tools.realtime-ai.chat](https://tools.realtime-ai.chat)
 - **GitHub**：[github.com/chicogong](https://github.com/chicogong)
 - **X (Twitter)**：[x.com/chicogong](https://x.com/chicogong)
 - **LinkedIn**：[linkedin.com/in/chicogong](https://www.linkedin.com/in/chicogong/)

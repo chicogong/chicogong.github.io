@@ -13,9 +13,12 @@
 .home-avatar {
   width: 96px;
   height: 96px;
-  border-radius: 22px;
+  border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  object-fit: cover;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
 }
 .home-name {
   font-size: 30px;

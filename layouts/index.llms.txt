@@ -1,9 +1,9 @@
 # Chico's Tech Blog
 
-> 实时语音 AI、AI Agent、LLM 工程方向的中文技术博客。作者 Chico,对话式 AI 工程师 / 实时语音系统构建者。文章偏工程实战与技术判断,主题覆盖语音 AI、Agent 系统、大模型应用、AI 编程。
+> Voice AI、实时语音交互与 AI 工程归档博客。作者 Chico Gong。持续更新的主博客在 https://blog.aimake.cc 。
 
-站点:{{ site.BaseURL }}
-{{ with site.Params.description }}定位:{{ . }}{{ end }}
+站点: {{ site.BaseURL }}
+{{ with site.Params.description }}定位: {{ . }}{{ end }}
 
 ## 技术文章
 {{ range (sort (where site.RegularPages "Section" "posts") "Date" "desc") }}
@@ -15,5 +15,12 @@
 - [关于]({{ "about/" | absURL }})
 - [全部文章]({{ "posts/" | absURL }})
 
-## 站外
+## 主站点与产品入口
+- 主博客 (Chico Notes): https://blog.aimake.cc
+- 个人主页: https://chico.aimake.cc
+- WorkDeck: https://aidone.cc
+- Aimake Studio: https://aimake.cc
+- 《图解 Agent 系统》: https://books.aimake.cc
+- 产品合集: https://products.aimake.cc
+- 在线工具集: https://tools.realtime-ai.chat
 - GitHub: https://github.com/chicogong

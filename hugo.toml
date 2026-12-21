@@ -12,11 +12,11 @@ enableEmoji = true
 [params]
   env = "production"
   title = "Chico's Tech Blog"
-  description = "探索AI前沿技术 | Agent系统 | 语音AI | LLM应用"
-  keywords = ["AI Agent", "LLM", "Voice", "WebRTC", "TTS", "微调"]
+  description = "Voice AI、实时语音系统与 AI 工程归档博客"
+  keywords = ["Voice AI", "实时语音", "AI Agent", "LLM", "WebRTC", "TTS"]
   author = "Chico"
   # Default og:image / twitter:image when a page has no cover of its own
-  images = ["https://github.com/chicogong.png"]
+  images = ["/avatar.png"]
   DateFormat = "2006-01-02"
   
   defaultTheme = "light" # dark, light, auto
@@ -42,13 +42,11 @@ enableEmoji = true
     enabled = true
     title = "Chico"
     subtitle = """
-对话式 AI 工程师 | 实时语音系统构建者
+Voice AI · 实时语音系统 · 独立开发
 
-专注于构建下一代智能交互系统
-
-AI Agent · Voice Technology · LLM Applications
+早期技术博客归档，持续更新的工程笔记见 blog.aimake.cc
     """
-    imageUrl = "/apple-touch-icon.png"
+    imageUrl = "/avatar.png"
     imageWidth = 150
     imageHeight = 150
     imageTitle = "Chico"
@@ -64,11 +62,9 @@ AI Agent · Voice Technology · LLM Applications
       url = "/search"
       
   [params.homeInfoParams]
-    Title = "欢迎来到我的技术博客"
+    Title = "Chico's Tech Blog"
     Content = """
-分享关于 AI Agent、语音技术、LLM 微调等领域的深度技术文章。
-
-探索人工智能的前沿技术，构建下一代智能系统。
+Voice AI、实时语音交互与 AI 工程的早期归档笔记；新文章持续更新在 blog.aimake.cc。
     """
     
   [[params.socialIcons]]
