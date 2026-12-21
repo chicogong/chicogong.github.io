@@ -48,7 +48,7 @@ enableEmoji = true
 
 AI Agent · Voice Technology · LLM Applications
     """
-    imageUrl = "https://github.com/chicogong.png"
+    imageUrl = "/apple-touch-icon.png"
     imageWidth = 150
     imageHeight = 150
     imageTitle = "Chico"

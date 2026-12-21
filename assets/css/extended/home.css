@@ -11,11 +11,11 @@
   border-bottom: 1px solid var(--border);
 }
 .home-avatar {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
   flex-shrink: 0;
-  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
 }
 .home-name {
   font-size: 30px;
