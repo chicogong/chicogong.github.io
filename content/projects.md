@@ -18,8 +18,8 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
 
   <div class="proj-card">
     <div class="proj-top">
-      <a class="proj-name" href="https://aidone.cc" target="_blank" rel="noopener">WorkDeck</a>
-      <a class="proj-demo" href="https://aidone.cc" target="_blank" rel="noopener">aidone.cc ↗</a>
+      <a class="proj-name" href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">WorkDeck</a>
+      <a class="proj-demo" href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">products.aimake.cc/workdeck ↗</a>
     </div>
     <p class="proj-desc">多 Agent 协作任务工作台与 CLI —— 统一管理研发 TODO、定时巡检、任务认领与跨 Agent 交接。</p>
     <div class="proj-tags"><span>多 Agent</span><span>工作台</span><span>CLI</span></div>
@@ -39,7 +39,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
       <a class="proj-name" href="https://books.aimake.cc" target="_blank" rel="noopener">《图解 Agent 系统》</a>
       <a class="proj-demo" href="https://books.aimake.cc" target="_blank" rel="noopener">books.aimake.cc ↗</a>
     </div>
-    <p class="proj-desc">免费开源中文图解技术书 —— 40 组 Excalidraw 矢量图、固定 Commit 源码锚定与 6 组零依赖交互实验台。</p>
+    <p class="proj-desc">免费开源中文图解技术书 —— 52 组 Excalidraw 矢量图、固定 Commit 源码锚定与 7 组零依赖交互实验台。</p>
     <div class="proj-tags"><span>开源书</span><span>Agent</span><span>图解</span></div>
   </div>
 
@@ -59,6 +59,15 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
     </div>
     <p class="proj-desc">持续维护的双语公开产品索引，集中收录 Aimake 系列工具与独立项目的最新入口。</p>
     <div class="proj-tags"><span>产品合集</span><span>双语</span></div>
+  </div>
+
+  <div class="proj-card">
+    <div class="proj-top">
+      <a class="proj-name" href="https://media.aimake.cc" target="_blank" rel="noopener">Aimake Media Showcase</a>
+      <a class="proj-demo" href="https://media.aimake.cc" target="_blank" rel="noopener">media.aimake.cc ↗</a>
+    </div>
+    <p class="proj-desc">全系列产品演示片、30 秒技术拆解与个人介绍集锦的视频画廊。</p>
+    <div class="proj-tags"><span>视频画廊</span><span>产品演示</span></div>
   </div>
 
 </div>

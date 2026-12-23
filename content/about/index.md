@@ -14,10 +14,11 @@ canonicalURL: "https://chico.aimake.cc/about"
 
 - **主博客（持续更新）**：[blog.aimake.cc](https://blog.aimake.cc)
 - **个人主页**：[chico.aimake.cc](https://chico.aimake.cc)
-- **多 Agent 工作台**：[WorkDeck (aidone.cc)](https://aidone.cc)
+- **多 Agent 工作台**：[WorkDeck (products.aimake.cc/workdeck)](https://products.aimake.cc/workdeck/)
 - **本地创作工具**：[Aimake Studio (aimake.cc)](https://aimake.cc)
 - **开源图解书**：[《图解 Agent 系统》(books.aimake.cc)](https://books.aimake.cc)
 - **产品合集**：[products.aimake.cc](https://products.aimake.cc)
+- **视频画廊**：[media.aimake.cc](https://media.aimake.cc)
 - **在线小工具**：[tools.realtime-ai.chat](https://tools.realtime-ai.chat)
 - **GitHub**：[github.com/chicogong](https://github.com/chicogong)
 - **X (Twitter)**：[x.com/chicogong](https://x.com/chicogong)

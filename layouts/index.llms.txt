@@ -18,9 +18,10 @@
 ## 主站点与产品入口
 - 主博客 (Chico Notes): https://blog.aimake.cc
 - 个人主页: https://chico.aimake.cc
-- WorkDeck: https://aidone.cc
+- WorkDeck: https://products.aimake.cc/workdeck/
 - Aimake Studio: https://aimake.cc
 - 《图解 Agent 系统》: https://books.aimake.cc
 - 产品合集: https://products.aimake.cc
+- 视频画廊: https://media.aimake.cc
 - 在线工具集: https://tools.realtime-ai.chat
 - GitHub: https://github.com/chicogong
