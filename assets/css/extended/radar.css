@@ -65,50 +65,114 @@ body:has(.rt-radar-page) {
   background: rgba(11, 17, 19, 0.82);
 }
 
+.header-nav,
 .nav {
   max-width: 1120px !important;
   margin: 0 auto !important;
   padding: 0 24px !important;
+  height: 64px !important;
+  line-height: 1 !important;
   display: flex !important;
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: space-between !important;
-  min-height: 62px;
+  gap: 20px !important;
 }
 
+.header-nav .logo,
 .nav .logo {
   margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
   flex-shrink: 0;
+  line-height: 1 !important;
 }
 
+.header-nav .logo a,
 .nav .logo a {
   display: inline-flex !important;
-  align-items: center;
-  gap: 10px;
+  align-items: center !important;
+  gap: 9px !important;
   font-size: 17px !important;
   font-weight: 700 !important;
+  line-height: 1 !important;
   color: var(--ink) !important;
   letter-spacing: -0.02em;
 }
 
-#menu {
-  margin: 0 !important;
-  gap: 18px !important;
-  flex-wrap: nowrap !important;
+.header-nav .logo a img,
+.header-nav .logo a svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
 }
 
-#menu li { margin: 0 !important; }
+.header-nav .logo-switches {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+.header-nav #theme-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px;
+  height: 30px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px;
+  color: var(--ink-soft) !important;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.header-nav #theme-toggle:hover {
+  background: var(--brand-soft);
+  color: var(--brand) !important;
+}
+
+.header-nav #theme-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+#menu {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  flex-wrap: nowrap !important;
+  line-height: 1 !important;
+}
+
+#menu li {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
 
 #menu a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px;
+  padding: 6px 2px !important;
   font-size: 13.5px !important;
+  line-height: 1 !important;
   color: var(--ink-soft) !important;
   font-weight: 500;
+  text-decoration: none !important;
+  transition: color 0.16s ease;
 }
 
 #menu a:hover,
-#menu .active {
+#menu .active,
+#menu a.active {
   color: var(--brand) !important;
-  border-bottom-color: var(--brand) !important;
+  font-weight: 600;
+  text-decoration: none !important;
 }
 
 /* ---------- Luminous Glass Hero with Real Studio Photography ---------- */
