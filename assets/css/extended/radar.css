@@ -755,3 +755,20 @@ body:has(.rt-radar-page) {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 900px) {
+  .header-nav,
+  .nav {
+    padding: 0 16px !important;
+    gap: 12px !important;
+  }
+  #menu {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px !important;
+  }
+  #menu::-webkit-scrollbar {
+    display: none;
+  }
+}

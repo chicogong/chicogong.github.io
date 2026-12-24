@@ -16,7 +16,7 @@ enableEmoji = true
   keywords = ["Voice AI", "实时语音", "AI Agent", "LLM", "WebRTC", "TTS"]
   author = "Chico"
   # Default og:image / twitter:image when a page has no cover of its own
-  images = ["/avatar.png"]
+  images = ["/images/voice-radar-hero.webp"]
   DateFormat = "2006-01-02"
   
   defaultTheme = "light" # dark, light, auto
