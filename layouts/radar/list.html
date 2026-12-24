@@ -1,60 +1,64 @@
 {{- define "main" }}
 {{- $radar := hugo.Data.voice_radar }}
-<div class="ed-radar-page">
+<div class="rt-radar-page">
 
-  <header class="ed-masthead">
-    <div class="ed-masthead-meta">
-      <span>VOICE DISPATCH · {{ $radar.maintainer }}</span>
-      <span>更新于 {{ $radar.updated_at }}</span>
+  <section class="rt-hero">
+    <div class="rt-hero-copy">
+      <div>
+        <div class="rt-kicker">VOICE AI DISPATCH · {{ $radar.maintainer }} · {{ $radar.updated_at }}</div>
+        <h1 class="rt-title">实时语音动态与模型对照</h1>
+        <p class="rt-lead">
+          只收录有实测延迟、开源协议或架构变化的实时语音进展，每条保留关键数字、原始链接与一句工程判断。
+        </p>
+        <div class="rt-actions">
+          <a class="rt-btn-primary" href="#matrix">跳到模型延迟对照表 ↓</a>
+          <a class="rt-btn-secondary" href="/posts/">返回历史博客归档</a>
+        </div>
+      </div>
     </div>
-    <h1 class="ed-masthead-title">实时语音动态与选型速查</h1>
-    <p class="ed-masthead-lead">
-      只收录有实测延迟、开源协议或架构变化的实时语音更新——每条保留关键数字、原始链接和一句工程判断。
-    </p>
-  </header>
+    <div class="rt-hero-visual">
+      <img src="/images/voice-radar-hero.jpg" alt="Realtime Voice AI" />
+    </div>
+  </section>
 
-  <section class="ed-band">
-    <div class="ed-section-head">
+  <section class="rt-band">
+    <div class="rt-section-head">
       <h2>全部动态（{{ len $radar.items }}）</h2>
-      <a class="ed-more" href="/posts/">← 返回历史博客归档</a>
     </div>
-
-    <div class="ed-filter-bar" role="tablist" aria-label="按类别筛选">
-      <button class="ed-filter-btn is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
+    <div class="rt-pills" role="tablist">
+      <button class="rt-pill is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
       {{- range $radar.categories }}
-      <button class="ed-filter-btn" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
+      <button class="rt-pill" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
       {{- end }}
     </div>
-
-    <div class="ed-dispatch-list" id="radar-list">
+    <div class="rt-feed" id="radar-list">
       {{- range $radar.items }}
-      <article class="ed-item" data-category="{{ .category }}">
-        <div class="ed-item-meta">
-          <span class="ed-cat">{{ .category }}</span>
-          <span>·</span>
-          <time>{{ .date }}</time>
+      <article class="rt-card" data-category="{{ .category }}">
+        <div class="rt-card-top">
+          <span class="rt-tag">{{ .category }}</span>
+          <time class="rt-date">{{ .date }}</time>
         </div>
-        <h2 class="ed-item-title">
+        <h2 class="rt-card-title">
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
         </h2>
-        <p class="ed-item-verdict">{{ .verdict }}</p>
-        <div class="ed-item-facts">
+        <p class="rt-card-verdict">{{ .verdict }}</p>
+        <div class="rt-card-foot">
           {{- range .metrics }}
-          <span class="ed-fact-chip">{{ . }}</span>
+          <span class="rt-chip">{{ . }}</span>
           {{- end }}
-          <a class="ed-source-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">来源：{{ .source_name }} ↗</a>
+          <a class="rt-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer">来源：{{ .source_name }} ↗</a>
         </div>
       </article>
       {{- end }}
     </div>
   </section>
 
-  <section class="ed-band" id="matrix">
-    <div class="ed-section-head">
+  <section class="rt-band" id="matrix">
+    <div class="rt-section-head">
       <h2>主流模型与框架选型对照</h2>
     </div>
-    <div class="ed-table-wrap">
-      <table class="ed-table">
+    <div class="rt-table-wrap">
+      <table class="rt-table">
         <thead>
           <tr>
             <th>模型 / 框架</th>
@@ -84,15 +88,15 @@
 <script>
 (function () {
   var buttons = document.querySelectorAll('[data-radar-filter]');
-  var items = document.querySelectorAll('#radar-list .ed-item');
+  var cards = document.querySelectorAll('#radar-list .rt-card');
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.getAttribute('data-radar-filter');
       buttons.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
-      items.forEach(function (el) {
-        var match = cat === 'all' || el.getAttribute('data-category') === cat;
-        el.style.display = match ? 'block' : 'none';
+      cards.forEach(function (card) {
+        var match = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.style.display = match ? 'block' : 'none';
       });
     });
   });

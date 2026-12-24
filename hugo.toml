@@ -182,3 +182,8 @@ Voice AI、实时语音交互与 AI 工程的早期归档笔记；新文章持�
 [minify]
   minifyOutput = true
 
+
+[params.label]
+  text = "Realtime AI"
+  icon = "/logo-realtime.svg"
+  iconHeight = 26

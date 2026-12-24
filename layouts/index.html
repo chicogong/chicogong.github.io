@@ -1,163 +1,155 @@
 {{- define "main" }}
 {{- $radar := hugo.Data.voice_radar }}
 
-<div class="ed-home">
+<div class="rt-home">
 
-  <header class="ed-masthead">
-    <div class="ed-masthead-meta">
-      <span>REALTIME-AI.CHAT · 实时语音动态与工程归档</span>
-      <span>最近更新：{{ $radar.updated_at }}</span>
-    </div>
-    <h1 class="ed-masthead-title">实时语音动态与工程笔记</h1>
-    <p class="ed-masthead-lead">
-      记录实时语音模型、低延迟管线与开源工具的真实进展，并完整保留早期技术博客归档。持续维护的 130+ 篇长文在 <a href="https://blog.aimake.cc" target="_blank" rel="noopener">Chico Notes</a>，个人作品集见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener">chico.aimake.cc</a>。
-    </p>
-  </header>
-
-  <div class="ed-columns">
-    <section>
-      <div class="ed-section-head">
-        <h2>近期语音动态</h2>
-        <a class="ed-more" href="/radar/">查看全部 {{ len $radar.items }} 条与完整对照表 →</a>
+  <section class="rt-hero">
+    <div class="rt-hero-copy">
+      <div>
+        <div class="rt-kicker">VOICE AI DISPATCH · 更新于 {{ $radar.updated_at }}</div>
+        <h1 class="rt-title">实时语音动态与工程笔记</h1>
+        <p class="rt-lead">
+          持续追踪端到端语音模型、超低延迟 TTS/ASR 与开源语音框架的真实进展，同时保留全部早期技术博客。长文主站在 <a href="https://blog.aimake.cc" target="_blank" rel="noopener">Chico Notes</a>，作品集见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener">chico.aimake.cc</a>。
+        </p>
+        <div class="rt-actions">
+          <a class="rt-btn-primary" href="/radar/">查看全部动态与模型对照 →</a>
+          <a class="rt-btn-secondary" href="/posts/">历史博客归档</a>
+        </div>
       </div>
 
-      <div class="ed-filter-bar" role="tablist" aria-label="按方向筛选">
-        <button class="ed-filter-btn is-active" type="button" data-home-radar-filter="all">全部精选</button>
+      <div class="rt-author-strip">
+        <div class="rt-author-left">
+          <img class="rt-avatar" src="{{ site.Params.profileMode.imageUrl }}" width="34" height="34" alt="Chico Gong" />
+          <div>
+            <div class="rt-author-name">Chico Gong</div>
+            <div class="rt-author-role">Voice AI 与系统工程师 · 每周更新</div>
+          </div>
+        </div>
+        {{- partial "social_icons.html" (dict "align" "right" "Site" site) -}}
+      </div>
+    </div>
+
+    <div class="rt-hero-visual">
+      <img src="/images/voice-radar-hero.jpg" alt="Realtime Voice AI 声学玻璃雕塑与旋钮" />
+      <div class="rt-hero-overlay">
+        <div>
+          <div class="rt-stat-val">390ms</div>
+          <div class="rt-stat-lbl">Gemini 4 Live 首包</div>
+        </div>
+        <div>
+          <div class="rt-stat-val">97ms</div>
+          <div class="rt-stat-lbl">Qwen3-TTS 首帧</div>
+        </div>
+        <div>
+          <div class="rt-stat-val">{{ len $radar.items }} 条</div>
+          <div class="rt-stat-lbl">本期实测追踪</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rt-columns">
+    <section>
+      <div class="rt-section-head">
+        <h2>近期语音动态</h2>
+        <a class="rt-more" href="/radar/">全部 {{ len $radar.items }} 条 →</a>
+      </div>
+
+      <div class="rt-pills" role="tablist" aria-label="按方向筛选">
+        <button class="rt-pill is-active" type="button" data-home-radar-filter="all">全部精选</button>
         {{- range $radar.categories }}
-        <button class="ed-filter-btn" type="button" data-home-radar-filter="{{ . }}">{{ . }}</button>
+        <button class="rt-pill" type="button" data-home-radar-filter="{{ . }}">{{ . }}</button>
         {{- end }}
       </div>
 
-      <div class="ed-dispatch-list" id="home-radar-list">
+      <div class="rt-feed" id="home-radar-list">
         {{- range $idx, $item := $radar.items }}
-        <article class="ed-item{{ if ge $idx 5 }} is-extra{{ end }}" data-category="{{ $item.category }}">
-          <div class="ed-item-meta">
-            <span class="ed-cat">{{ $item.category }}</span>
-            <span>·</span>
-            <time>{{ $item.date }}</time>
+        <article class="rt-card{{ if ge $idx 4 }} is-extra{{ end }}" data-category="{{ $item.category }}">
+          <div class="rt-card-top">
+            <span class="rt-tag">{{ $item.category }}</span>
+            <time class="rt-date">{{ $item.date }}</time>
           </div>
-          <h3 class="ed-item-title">
+          <h3 class="rt-card-title">
             <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">{{ $item.title }}</a>
           </h3>
-          <p class="ed-item-verdict">{{ $item.verdict }}</p>
-          <div class="ed-item-facts">
+          <p class="rt-card-verdict">{{ $item.verdict }}</p>
+          <div class="rt-card-foot">
             {{- range $item.metrics }}
-            <span class="ed-fact-chip">{{ . }}</span>
+            <span class="rt-chip">{{ . }}</span>
             {{- end }}
-            <a class="ed-source-link" href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">{{ $item.source_name }} ↗</a>
+            <a class="rt-source" href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">{{ $item.source_name }} ↗</a>
           </div>
         </article>
         {{- end }}
       </div>
     </section>
 
-    <aside class="ed-rail">
-      <div class="ed-rail-box">
-        <div class="ed-rail-title">
-          <span>常用模型延迟速查</span>
-          <a class="ed-more" href="/radar/#matrix">完整表 →</a>
-        </div>
-        <div class="ed-mini-matrix">
-          {{- range first 6 $radar.stack_matrix }}
-          <div class="ed-mini-row">
-            <div>
-              <div class="ed-mini-name">{{ .name }}</div>
-              <div class="ed-mini-sub">{{ .category }} · {{ .license }}</div>
-            </div>
-            <div class="ed-mini-lat">{{ .latency }}</div>
-          </div>
-          {{- end }}
-        </div>
+    <aside>
+      <div class="rt-section-head">
+        <h2>主流模型延迟速查</h2>
+        <a class="rt-more" href="/radar/#matrix">完整表 →</a>
       </div>
-
-      <div class="ed-rail-box">
-        <div class="ed-colophon">
-          <img class="ed-avatar" src="{{ site.Params.profileMode.imageUrl }}" width="44" height="44" alt="Chico Gong" />
+      <div class="rt-rail-card">
+        {{- range first 7 $radar.stack_matrix }}
+        <div class="rt-mini-row">
           <div>
-            <div class="ed-colophon-name">Chico Gong</div>
-            <div class="ed-colophon-role">Voice AI 与系统工程师</div>
+            <div class="rt-mini-name">{{ .name }}</div>
+            <div class="rt-mini-sub">{{ .category }} · {{ .license }}</div>
           </div>
+          <div class="rt-mini-lat">{{ .latency }}</div>
         </div>
-        <p class="ed-colophon-bio">
-          关注实时语音链路、低延迟推理与本地优先工具。本站动态每周定期整理，历史博客文章长期保留。
-        </p>
-        {{- partial "social_icons.html" (dict "align" "left" "Site" site) -}}
+        {{- end }}
       </div>
     </aside>
   </div>
 
-  <section class="ed-band">
-    <div class="ed-section-head">
-      <h2>语音与系统工程精选</h2>
-      <a class="ed-more" href="https://blog.aimake.cc/docs" target="_blank" rel="noopener">去主博客阅读全部 130+ 篇 →</a>
+  <section class="rt-band">
+    <div class="rt-section-head">
+      <h2>开源项目与产品</h2>
+      <a class="rt-more" href="/projects/">全部作品 →</a>
     </div>
-    <div class="ed-archive-grid">
-      <a class="ed-archive-row" href="https://blog.aimake.cc/docs/voice-ai/voice-agent-500ms" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">VOICE AI · blog.aimake.cc</div>
-        <div class="ed-archive-title">Voice Agent 500ms 延迟工程：从端点检测到首段语音</div>
-        <div class="ed-archive-desc">拆解实时语音的端到端延迟预算，定位真正拖慢首字响应的卡点。</div>
+    <div class="rt-visual-grid">
+      <a class="rt-visual-card" href="https://aimake.cc/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/aimake.webp" alt="Aimake Studio 产品界面" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">aimake.cc</div>
+          <div class="rt-visual-title">Aimake Studio</div>
+          <div class="rt-visual-desc">本地优先 Markdown 创作工具，一份文稿导出图文、演示文稿、PDF 与视频。</div>
+        </div>
       </a>
-      <a class="ed-archive-row" href="https://blog.aimake.cc/docs/ai-engineering/ai-native-pipeline-2026" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">AI ENGINEERING · blog.aimake.cc</div>
-        <div class="ed-archive-title">AI-native 工程全链路：门禁、契约与人机卡点</div>
-        <div class="ed-archive-desc">工具会换，但从 Discovery 到 Ops 的验证顺序与产物契约长期稳定。</div>
+      <a class="rt-visual-card" href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/workdeck-cover.webp" alt="WorkDeck 多 Agent 工作台" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">products.aimake.cc/workdeck</div>
+          <div class="rt-visual-title">WorkDeck</div>
+          <div class="rt-visual-desc">纯 Markdown 驱动的多 Agent 协作工作台与 CLI，统一管理任务、排程与验收。</div>
+        </div>
       </a>
-      <a class="ed-archive-row" href="https://blog.aimake.cc/docs/llm-wiki-rag/hybrid-retrieval" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">RETRIEVAL · blog.aimake.cc</div>
-        <div class="ed-archive-title">Elasticsearch Hybrid Search 生产实战</div>
-        <div class="ed-archive-desc">把 BM25、kNN、RRF、Rerank 与降级策略组合成可回归的生产检索链路。</div>
-      </a>
-      <a class="ed-archive-row" href="https://blog.aimake.cc/docs/local-first-ai/interactive-tech-book-pipeline" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">INDIE · blog.aimake.cc</div>
-        <div class="ed-archive-title">用代码写图解技术书与实验台</div>
-        <div class="ed-archive-desc">复盘《图解 Agent 系统》的单一源稿多端派生、矢量图源与零依赖实验台设计。</div>
+      <a class="rt-visual-card" href="https://books.aimake.cc/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/books-cover.webp" alt="图解 Agent 系统" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">books.aimake.cc</div>
+          <div class="rt-visual-title">《图解 Agent 系统》</div>
+          <div class="rt-visual-desc">免费开源中文图解技术书：52 组矢量架构图与 7 组零依赖交互实验台。</div>
+        </div>
       </a>
     </div>
   </section>
 
-  <section class="ed-band">
-    <div class="ed-section-head">
-      <h2>本站历史技术归档</h2>
-      <a class="ed-more" href="/posts/">全部历史文章 →</a>
+  <section class="rt-band">
+    <div class="rt-section-head">
+      <h2>本站历史语音技术归档</h2>
+      <a class="rt-more" href="/posts/">全部历史文章 →</a>
     </div>
-    <div class="ed-archive-grid">
+    <div class="rt-archive-grid">
       {{- $voicePosts := where (where site.RegularPages "Section" "posts") "File.Dir" "posts/voice-technology/" }}
       {{- range first 6 $voicePosts }}
-      <a class="ed-archive-row" href="{{ .Permalink }}">
-        <div class="ed-archive-meta">{{ .Date.Format "2006-01-02" }}{{ if .ReadingTime }} · {{ .ReadingTime }} min{{ end }}</div>
-        <div class="ed-archive-title">{{ .Title }}</div>
-        <div class="ed-archive-desc">{{ .Description | default .Summary }}</div>
+      <a class="rt-archive-card" href="{{ .Permalink }}">
+        <div class="rt-archive-meta">{{ .Date.Format "2006-01-02" }}{{ if .ReadingTime }} · {{ .ReadingTime }} min{{ end }}</div>
+        <div class="rt-archive-title">{{ .Title }}</div>
+        <div class="rt-archive-desc">{{ .Description | default .Summary }}</div>
       </a>
       {{- end }}
-    </div>
-  </section>
-
-  <section class="ed-band">
-    <div class="ed-section-head">
-      <h2>开源项目与小工具</h2>
-      <a class="ed-more" href="/projects/">全部作品 →</a>
-    </div>
-    <div class="ed-archive-grid">
-      <a class="ed-archive-row" href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">products.aimake.cc/workdeck</div>
-        <div class="ed-archive-title">WorkDeck · 多 Agent 协作工作台</div>
-        <div class="ed-archive-desc">纯 Markdown 驱动的多 Agent 任务、排程与交接工作台。</div>
-      </a>
-      <a class="ed-archive-row" href="https://aimake.cc/" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">aimake.cc</div>
-        <div class="ed-archive-title">Aimake Studio · 本地优先创作工具</div>
-        <div class="ed-archive-desc">一份 Markdown 导出图文、演示文稿、PDF 与视频。</div>
-      </a>
-      <a class="ed-archive-row" href="https://books.aimake.cc/" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">books.aimake.cc</div>
-        <div class="ed-archive-title">《图解 Agent 系统》 · 开源图解书</div>
-        <div class="ed-archive-desc">52 组矢量架构图与 7 组零依赖交互实验台，免费在线阅读。</div>
-      </a>
-      <a class="ed-archive-row" href="https://aidone.cc/" target="_blank" rel="noopener">
-        <div class="ed-archive-meta">aidone.cc</div>
-        <div class="ed-archive-title">AI.Done · 本地优先离线小工具</div>
-        <div class="ed-archive-desc">敏感图打码、证件照裁剪与本地加密签证材料，数据不出本机。</div>
-      </a>
     </div>
   </section>
 
@@ -166,17 +158,17 @@
 <script>
 (function () {
   var buttons = document.querySelectorAll('[data-home-radar-filter]');
-  var items = document.querySelectorAll('#home-radar-list .ed-item');
+  var cards = document.querySelectorAll('#home-radar-list .rt-card');
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.getAttribute('data-home-radar-filter');
       buttons.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       var shown = 0;
-      items.forEach(function (el) {
-        var match = cat === 'all' ? shown < 5 : el.getAttribute('data-category') === cat;
+      cards.forEach(function (card) {
+        var match = cat === 'all' ? shown < 4 : card.getAttribute('data-category') === cat;
         if (match) shown++;
-        el.style.display = match ? 'block' : 'none';
+        card.style.display = match ? 'block' : 'none';
       });
     });
   });
