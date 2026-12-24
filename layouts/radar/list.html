@@ -1,157 +1,81 @@
 {{- define "main" }}
 {{- $radar := hugo.Data.voice_radar }}
-<div class="radar-page">
+<div class="ed-radar-page">
 
-  <header class="acoustic-stage">
-    <div class="acoustic-stage-grid">
-      <div>
-        <div class="radar-live-pill">
-          <span class="radar-dot"></span>
-          <span>VOICE AI RADAR · 更新于 {{ $radar.updated_at }} · {{ $radar.maintainer }}</span>
-        </div>
-        <h1 class="acoustic-title">
-          实时语音 AI <span class="acoustic-title-accent">技术雷达</span>
-        </h1>
-        <p class="acoustic-lead">
-          持续追踪 TTS、ASR、端到端语音模型、RTC 打断检测与开源语音框架的一手更新——不搬运水文，每条只留关键数字与一句工程师判断。
-        </p>
-        <div class="acoustic-wave" aria-hidden="true">
-          {{- range seq 28 }}
-          <span class="acoustic-wave-bar"></span>
-          {{- end }}
-          <span class="acoustic-wave-label">WEEKLY SIGNAL FEED · GROK-BOT</span>
-        </div>
-      </div>
-
-      <aside class="acoustic-console-card">
-        <div class="console-head">
-          <span>BENCHMARK SNAPSHOT</span>
-          <span>LATENCY FIRST</span>
-        </div>
-        <div class="console-kpi-row">
-          <div class="console-kpi">
-            <div class="console-kpi-val">390ms</div>
-            <div class="console-kpi-lbl">Gemini 4 Live</div>
-          </div>
-          <div class="console-kpi">
-            <div class="console-kpi-val is-cyan">97ms</div>
-            <div class="console-kpi-lbl">Qwen3-TTS</div>
-          </div>
-          <div class="console-kpi">
-            <div class="console-kpi-val is-violet">12ms</div>
-            <div class="console-kpi-lbl">Smart Turn v3.2</div>
-          </div>
-        </div>
-        <div class="console-lead-signal">
-          <div class="console-lead-signal-kicker">
-            <span>CURATION RULE</span>
-            <span>NO FLUFF</span>
-          </div>
-          <p class="console-lead-signal-desc">
-            只收录实测延迟、吞吐、开源协议或架构有明确突破的一手发布与基准测试；所有历史博客归档保持永久可访问。
-          </p>
-        </div>
-      </aside>
+  <header class="ed-masthead">
+    <div class="ed-masthead-meta">
+      <span>VOICE DISPATCH · {{ $radar.maintainer }}</span>
+      <span>更新于 {{ $radar.updated_at }}</span>
     </div>
+    <h1 class="ed-masthead-title">实时语音动态与选型速查</h1>
+    <p class="ed-masthead-lead">
+      只收录有实测延迟、开源协议或架构变化的实时语音更新——每条保留关键数字、原始链接和一句工程判断。
+    </p>
   </header>
 
-  <section class="studio-section">
-    <div class="studio-section-head">
-      <div class="studio-section-title-group">
-        <h2>最新语音动态流</h2>
-        <span class="studio-section-badge">{{ len $radar.items }} 条信号</span>
-      </div>
+  <section class="ed-band">
+    <div class="ed-section-head">
+      <h2>全部动态（{{ len $radar.items }}）</h2>
+      <a class="ed-more" href="/posts/">← 返回历史博客归档</a>
     </div>
 
-    <div class="radar-nav-pills" role="tablist" aria-label="按类别筛选语音动态">
-      <button class="radar-pill is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
+    <div class="ed-filter-bar" role="tablist" aria-label="按类别筛选">
+      <button class="ed-filter-btn is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
       {{- range $radar.categories }}
-      <button class="radar-pill" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
+      <button class="ed-filter-btn" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
       {{- end }}
     </div>
 
-    <div class="radar-grid" id="radar-list">
+    <div class="ed-dispatch-list" id="radar-list">
       {{- range $radar.items }}
-      <article class="radar-card" data-category="{{ .category }}">
-        <div class="radar-card-top">
-          <span class="radar-tag" data-cat="{{ .category }}">{{ .category }}</span>
-          <time class="radar-date">{{ .date }}</time>
+      <article class="ed-item" data-category="{{ .category }}">
+        <div class="ed-item-meta">
+          <span class="ed-cat">{{ .category }}</span>
+          <span>·</span>
+          <time>{{ .date }}</time>
         </div>
-        <h2 class="radar-card-title">
+        <h2 class="ed-item-title">
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
         </h2>
-        <div class="radar-metrics">
+        <p class="ed-item-verdict">{{ .verdict }}</p>
+        <div class="ed-item-facts">
           {{- range .metrics }}
-          <span class="radar-metric">{{ . }}</span>
+          <span class="ed-fact-chip">{{ . }}</span>
           {{- end }}
-        </div>
-        <p class="radar-verdict">{{ .verdict }}</p>
-        <div class="radar-card-foot">
-          <a class="radar-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer">来源：{{ .source_name }} ↗</a>
+          <a class="ed-source-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">来源：{{ .source_name }} ↗</a>
         </div>
       </article>
       {{- end }}
     </div>
   </section>
 
-  <section class="studio-section">
-    <div class="studio-section-head">
-      <div class="studio-section-title-group">
-        <h2>主流实时语音模型与框架速查表</h2>
-        <span class="studio-section-badge">LATENCY &amp; LICENSE MATRIX</span>
-      </div>
+  <section class="ed-band" id="matrix">
+    <div class="ed-section-head">
+      <h2>主流模型与框架选型对照</h2>
     </div>
-    <div class="radar-matrix-shell">
-      <div class="radar-table-wrap">
-        <table class="radar-table">
-          <thead>
-            <tr>
-              <th>模型 / 框架</th>
-              <th>分类</th>
-              <th>延迟表现</th>
-              <th>协议 / 形态</th>
-              <th>适用场景</th>
-            </tr>
-          </thead>
-          <tbody>
-            {{- range $idx, $row := $radar.stack_matrix }}
-            {{- $pct := 62 }}
-            {{- if in $row.latency "12ms" }}{{ $pct = 12 }}
-            {{- else if in $row.latency "97ms" }}{{ $pct = 24 }}
-            {{- else if in $row.latency "150ms" }}{{ $pct = 36 }}
-            {{- else if in $row.latency "200ms" }}{{ $pct = 48 }}
-            {{- else if in $row.latency "260ms" }}{{ $pct = 58 }}
-            {{- else if in $row.latency "300ms" }}{{ $pct = 66 }}
-            {{- else if in $row.latency "390ms" }}{{ $pct = 82 }}
-            {{- else if in $row.latency "400ms" }}{{ $pct = 86 }}
-            {{- end }}
-            <tr>
-              <td><strong>{{ $row.name }}</strong></td>
-              <td><span class="radar-tag" data-cat="{{ $row.category }}">{{ $row.category }}</span></td>
-              <td>
-                <div class="latency-cell">
-                  <span class="latency-code">{{ $row.latency }}</span>
-                  <div class="latency-bar-track"><div class="latency-bar-fill" style="width: {{ $pct }}%;"></div></div>
-                </div>
-              </td>
-              <td>{{ $row.license }}</td>
-              <td>{{ $row.best_for }}</td>
-            </tr>
-            {{- end }}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="radar-callout">
-    <div>
-      <h3>深入实时语音工程与开源实践</h3>
-      <p>完整 500ms 延迟预算拆解与开源语音运行时持续维护在主站；本站历史博客文章依然全部保留可访问。</p>
-    </div>
-    <div class="radar-callout-actions">
-      <a class="radar-btn radar-btn-primary" href="https://products.aimake.cc/open-voice-agent/" target="_blank" rel="noopener">Open Voice Agent ↗</a>
-      <a class="radar-btn radar-btn-ghost" href="/posts/">浏览本站历史博客</a>
+    <div class="ed-table-wrap">
+      <table class="ed-table">
+        <thead>
+          <tr>
+            <th>模型 / 框架</th>
+            <th>方向</th>
+            <th>延迟表现</th>
+            <th>协议 / 形态</th>
+            <th>适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $radar.stack_matrix }}
+          <tr>
+            <td><strong>{{ .name }}</strong></td>
+            <td>{{ .category }}</td>
+            <td><code>{{ .latency }}</code></td>
+            <td>{{ .license }}</td>
+            <td>{{ .best_for }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -160,15 +84,15 @@
 <script>
 (function () {
   var buttons = document.querySelectorAll('[data-radar-filter]');
-  var cards = document.querySelectorAll('#radar-list .radar-card');
+  var items = document.querySelectorAll('#radar-list .ed-item');
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.getAttribute('data-radar-filter');
       buttons.forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
-      cards.forEach(function (card) {
-        var match = cat === 'all' || card.getAttribute('data-category') === cat;
-        card.style.display = match ? 'flex' : 'none';
+      items.forEach(function (el) {
+        var match = cat === 'all' || el.getAttribute('data-category') === cat;
+        el.style.display = match ? 'block' : 'none';
       });
     });
   });

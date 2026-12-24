@@ -1,6 +1,6 @@
 baseURL = "https://realtime-ai.chat/"
 languageCode = "zh-cn"
-title = "Chico's Tech Blog"
+title = "Realtime AI"
 theme = "PaperMod"
 
 enableRobotsTXT = true
@@ -11,7 +11,7 @@ enableEmoji = true
 
 [params]
   env = "production"
-  title = "Chico's Tech Blog"
+  title = "Realtime AI"
   description = "Voice AI、实时语音系统与 AI 工程归档博客"
   keywords = ["Voice AI", "实时语音", "AI Agent", "LLM", "WebRTC", "TTS"]
   author = "Chico"
@@ -103,7 +103,7 @@ Voice AI、实时语音交互与 AI 工程的早期归档笔记；新文章持�
     weight = 5
   [[menu.main]]
     identifier = "radar"
-    name = "语音雷达"
+    name = "语音动态"
     url = "/radar/"
     weight = 7
   [[menu.main]]
