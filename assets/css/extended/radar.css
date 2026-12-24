@@ -21,7 +21,7 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.dark {
+:root[data-theme="dark"], .dark {
   --bg: #0b1113;
   --ink: #edf5f4;
   --ink-soft: #b4c6c8;
@@ -61,7 +61,7 @@ body:has(.rt-radar-page) {
   border-bottom: 1px solid var(--hairline);
 }
 
-.dark .header {
+[data-theme="dark"] .header , .dark .header {
   background: rgba(11, 17, 19, 0.82);
 }
 
@@ -197,7 +197,7 @@ body:has(.rt-radar-page) {
   transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
-.dark .rt-btn-primary {
+[data-theme="dark"] .rt-btn-primary , .dark .rt-btn-primary {
   background: var(--brand);
   color: #071917 !important;
 }
@@ -302,7 +302,7 @@ body:has(.rt-radar-page) {
   border: 1px solid rgba(255, 255, 255, 0.92);
 }
 
-.dark .rt-hero-overlay {
+[data-theme="dark"] .rt-hero-overlay , .dark .rt-hero-overlay {
   background: rgba(11, 17, 19, 0.82);
   border-color: rgba(255, 255, 255, 0.12);
 }
@@ -390,7 +390,7 @@ body:has(.rt-radar-page) {
   color: #edf1f0;
 }
 
-.dark .rt-pill.is-active {
+[data-theme="dark"] .rt-pill.is-active , .dark .rt-pill.is-active {
   background: var(--brand);
   border-color: var(--brand);
   color: #071917;
