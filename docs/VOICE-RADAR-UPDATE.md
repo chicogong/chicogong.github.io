@@ -22,3 +22,10 @@
 ```bash
 hugo --minify
 ```
+
+## 完整顶层字段说明（供 `grok-bot` 周更核对）
+- `updated_at`: `YYYY-MM-DD` 字符串，每次增量更新必改。
+- `maintainer`: 维护者标识（默认 `"Chico Gong + grok-bot"`）。
+- `categories`: 固定 5 个标签数组 `["端到端语音", "TTS", "ASR", "RTC 与打断", "开源框架"]`，新增 `items[].category` 必须严格命中其一。
+- `items`: 按 `date` 倒序排列的动态数组，每条含 `id / date / category / title / metrics / verdict / source_name / url`。
+- `stack_matrix`: 主流实时语音模型与框架延迟速查表数组，当 OpenAI Realtime / Gemini Live / Qwen3-TTS / CosyVoice / Deepgram / LiveKit / Pipecat 有实测延迟或版本迭代时同步更新。
