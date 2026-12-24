@@ -25,3 +25,7 @@
 - 视频画廊: https://media.aimake.cc
 - 在线工具集: https://tools.realtime-ai.chat
 - GitHub: https://github.com/chicogong
+
+## Voice AI Radar (/radar/)
+- Weekly curated Realtime Voice AI engineering dispatches & latency benchmark matrix: {{ "radar/" | absURL }}
+- Structured data feed (`data/voice_radar.json`) covering End-to-End Voice, TTS, ASR, RTC/Barge-in, and Open-Source Voice Agent frameworks.
