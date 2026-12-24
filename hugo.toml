@@ -102,6 +102,11 @@ Voice AI、实时语音交互与 AI 工程的早期归档笔记；新文章持�
     url = "/"
     weight = 5
   [[menu.main]]
+    identifier = "radar"
+    name = "语音雷达"
+    url = "/radar/"
+    weight = 7
+  [[menu.main]]
     identifier = "new-blog"
     name = "新博客"
     url = "https://blog.aimake.cc"

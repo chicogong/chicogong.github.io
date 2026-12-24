@@ -1,0 +1,107 @@
+{{- define "main" }}
+{{- $radar := hugo.Data.voice_radar }}
+<div class="radar-page">
+  <header class="radar-hero">
+    <div class="radar-kicker">
+      <span class="radar-dot"></span>
+      <span>Voice AI Radar · 更新于 {{ $radar.updated_at }} · {{ $radar.maintainer }}</span>
+    </div>
+    <h1 class="radar-title">实时语音 AI 技术雷达</h1>
+    <p class="radar-lead">
+      持续追踪 TTS、ASR、端到端语音模型、RTC 打断检测与开源语音框架的一手更新——不搬运水文，每条只留关键数字与一句工程师判断。
+    </p>
+    <div class="radar-nav-pills" role="tablist" aria-label="按类别筛选语音动态">
+      <button class="radar-pill is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
+      {{- range $radar.categories }}
+      <button class="radar-pill" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+  </header>
+
+  <section class="radar-section">
+    <div class="radar-grid" id="radar-list">
+      {{- range $radar.items }}
+      <article class="radar-card" data-category="{{ .category }}">
+        <div class="radar-card-top">
+          <span class="radar-tag">{{ .category }}</span>
+          <time class="radar-date">{{ .date }}</time>
+        </div>
+        <h2 class="radar-card-title">
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+        </h2>
+        <div class="radar-metrics">
+          {{- range .metrics }}
+          <span class="radar-metric">{{ . }}</span>
+          {{- end }}
+        </div>
+        <p class="radar-verdict">{{ .verdict }}</p>
+        <div class="radar-card-foot">
+          <a class="radar-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer">来源：{{ .source_name }} ↗</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="radar-section">
+    <div class="radar-section-head">
+      <h2>主流实时语音模型与框架速查表</h2>
+      <span class="radar-hint">按延迟、开源协议与典型场景一屏对照</span>
+    </div>
+    <div class="radar-table-wrap">
+      <table class="radar-table">
+        <thead>
+          <tr>
+            <th>模型 / 框架</th>
+            <th>分类</th>
+            <th>延迟表现</th>
+            <th>协议 / 形态</th>
+            <th>适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $radar.stack_matrix }}
+          <tr>
+            <td><strong>{{ .name }}</strong></td>
+            <td><span class="radar-tag radar-tag-sm">{{ .category }}</span></td>
+            <td><code>{{ .latency }}</code></td>
+            <td>{{ .license }}</td>
+            <td>{{ .best_for }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="radar-callout">
+    <div>
+      <h3>深入实时语音工程与开源实践</h3>
+      <p>完整 500ms 延迟预算拆解与开源语音运行时持续维护在主站；本站历史博客文章依然全部保留可访问。</p>
+    </div>
+    <div class="radar-callout-actions">
+      <a class="radar-btn radar-btn-primary" href="https://products.aimake.cc/open-voice-agent/" target="_blank" rel="noopener noreferrer">Open Voice Agent →</a>
+      <a class="radar-btn" href="https://blog.aimake.cc/docs/voice-ai/voice-agent-500ms" target="_blank" rel="noopener noreferrer">500ms 延迟工程</a>
+      <a class="radar-btn" href="/posts/">浏览归档博客</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-radar-filter]');
+  var cards = document.querySelectorAll('#radar-list .radar-card');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-radar-filter');
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      cards.forEach(function (card) {
+        var match = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{{- end }}

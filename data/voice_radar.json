@@ -1,0 +1,183 @@
+{
+  "updated_at": "2026-12-24",
+  "maintainer": "Chico Gong · Grok Bot 每周巡检",
+  "categories": [
+    "端到端语音",
+    "TTS",
+    "ASR",
+    "RTC 与打断",
+    "开源框架"
+  ],
+  "items": [
+    {
+      "id": "deepgram-flux-v1-5",
+      "date": "2026-12-17",
+      "category": "ASR",
+      "title": "Deepgram Flux STT v1.5 正式上线多区域",
+      "metrics": [
+        "对话专用 ASR",
+        "EU / IN / US",
+        "SDK 同步"
+      ],
+      "verdict": "面向 Voice Agent 实时对话优化的专用识别分支，比通用转写更关注停顿边界与尾延迟。",
+      "source_name": "Deepgram Changelog",
+      "url": "https://developers.deepgram.com/changelog/2026/12/17"
+    },
+    {
+      "id": "livekit-vs-pipecat-2026",
+      "date": "2026-12-13",
+      "category": "开源框架",
+      "title": "LiveKit Agents 1.9.2 与 Pipecat 1.18.0 生产格局定型",
+      "metrics": [
+        "Apache-2.0 / BSD-2",
+        "$0.01/min 云算力",
+        "原生 OTel"
+      ],
+      "verdict": "原生 SIP / 多方音视频房间选 LiveKit；自定义 Python 管线与任意传输层选 Pipecat，两者均已原生输出 OpenTelemetry。",
+      "source_name": "Agnost Engineering",
+      "url": "https://agnost.ai/blog/pipecat-vs-livekit/"
+    },
+    {
+      "id": "assemblyai-stt-3-7",
+      "date": "2026-12-08",
+      "category": "ASR",
+      "title": "AssemblyAI 默认迁移至 STT-3.7 与 Universal-3.6 Pro Realtime",
+      "metrics": [
+        "32 语种",
+        "流式转写",
+        "说话人分离"
+      ],
+      "verdict": "多语种实时转写与说话人标签表现稳健，适合跨境客服、会议同传与实时纪要管线。",
+      "source_name": "AssemblyAI",
+      "url": "https://www.assemblyai.com/blog/assemblyai-vs-deepgram"
+    },
+    {
+      "id": "gemini-4-live",
+      "date": "2026-12-02",
+      "category": "端到端语音",
+      "title": "Gemini 4 Live 与 Gemini 4 Live Translate 发布",
+      "metrics": [
+        "0.39s 首包音频",
+        "原生端到端",
+        "实时同传"
+      ],
+      "verdict": "首包音频延迟从 1s+ 压到 390ms，端到端语音交互正式跨入近似人类停顿的体感区间。",
+      "source_name": "MultiChats Review",
+      "url": "https://www.multichats.ai/blog/gemini-4-live-what-changed-in-gemini-voice"
+    },
+    {
+      "id": "qwen3-tts-streaming",
+      "date": "2026-11-20",
+      "category": "TTS",
+      "title": "Qwen3-TTS（0.6B / 1.7B）开源：97ms 流式首包与 3 秒克隆",
+      "metrics": [
+        "Apache 2.0",
+        "低至 97ms 首包",
+        "3s 零样本克隆"
+      ],
+      "verdict": "Apache 2.0 商用友好 + 100ms 内流式首包，已成为自托管中英双语 Voice Agent 的强有力默认选项。",
+      "source_name": "Open-Source TTS 2026",
+      "url": "https://www.cekura.ai/blogs/open-source-tts"
+    },
+    {
+      "id": "cosyvoice-3",
+      "date": "2026-11-20",
+      "category": "TTS",
+      "title": "CosyVoice 3 开源：150ms 双向流式与 18+ 中文方言",
+      "metrics": [
+        "0.5B 参数",
+        "150ms 首包",
+        "18+ 中文方言"
+      ],
+      "verdict": "中文韵律、粤语/川渝等方言表现与双向流式合成依然稳居第一梯队；商用落地前需核对模型卡条款。",
+      "source_name": "CosyVoice",
+      "url": "https://cosyvoice.org/"
+    },
+    {
+      "id": "smart-turn-v3-2",
+      "date": "2026-11-15",
+      "category": "RTC 与打断",
+      "title": "Pipecat Smart Turn v3.2 与 LiveKit 多模态轮次检测普及",
+      "metrics": [
+        "8MB ONNX CPU",
+        "23 / 14 语种",
+        "声学+语义判停"
+      ],
+      "verdict": "端到端轮次检测模型已全面取代纯静音超时（VAD），8MB 量化版可直接在 CPU 跑，大幅减少误抢话。",
+      "source_name": "Dograh Analysis",
+      "url": "https://www.dograh.com/hub/blogs/livekit-vs-pipecat"
+    },
+    {
+      "id": "openai-gpt-realtime-2-1",
+      "date": "2026-07-06",
+      "category": "端到端语音",
+      "title": "OpenAI 发布 gpt-realtime-2.1 与 2.1-mini",
+      "metrics": [
+        "P95 延迟 -25%",
+        "缓存提速",
+        "SIP + Remote MCP"
+      ],
+      "verdict": "通过改进缓存把 Realtime API 的 P95 延迟再降 25%，适合追求极致拟人表达且预算充足的语音场景。",
+      "source_name": "OpenAI Community",
+      "url": "https://community.openai.com/t/new-realtime-models-on-the-api-gpt-realtime-2-1-and-gpt-realtime-2-1-mini/1385896"
+    }
+  ],
+  "stack_matrix": [
+    {
+      "name": "Gemini 4 Live / 2.5 Flash Native Audio",
+      "category": "端到端语音",
+      "latency": "约 390ms 首包",
+      "license": "闭源 API",
+      "best_for": "低延迟多模态实时对话、多语种实时同传与函数调用"
+    },
+    {
+      "name": "OpenAI gpt-realtime-2.1 / mini",
+      "category": "端到端语音",
+      "latency": "P95 较前代降 25%",
+      "license": "闭源 API",
+      "best_for": "强情绪拟人语音、原生 SIP 电话接入与 Remote MCP 工具调用"
+    },
+    {
+      "name": "Qwen3-TTS (0.6B / 1.7B)",
+      "category": "TTS",
+      "latency": "低至 97ms 首包",
+      "license": "Apache 2.0",
+      "best_for": "自托管低延迟流式语音合成与 3 秒零样本音色克隆"
+    },
+    {
+      "name": "CosyVoice 3 (0.5B)",
+      "category": "TTS",
+      "latency": "约 150ms 首包",
+      "license": "Apache 2.0（核对模型卡）",
+      "best_for": "中文高自然度合成、18+ 方言与跨语种双向流式克隆"
+    },
+    {
+      "name": "Pocket TTS (100M)",
+      "category": "TTS",
+      "latency": "约 200ms（纯 CPU）",
+      "license": "MIT / CC BY 4.0",
+      "best_for": "无 GPU 边缘节点或轻量端侧实时语音合成"
+    },
+    {
+      "name": "Deepgram Flux v1.5 / Nova-3",
+      "category": "ASR",
+      "latency": "对话级低延迟流式",
+      "license": "闭源 API",
+      "best_for": "面向 Voice Agent 实时对话的端到端流式识别"
+    },
+    {
+      "name": "LiveKit Agents 1.9 / Pipecat 1.18",
+      "category": "开源框架",
+      "latency": "取决于模型选型",
+      "license": "Apache 2.0 / BSD-2",
+      "best_for": "房间/SIP/视频选 LiveKit；高度自定义 Python 管线选 Pipecat"
+    },
+    {
+      "name": "Open Voice Agent + TurnPilot",
+      "category": "开源框架",
+      "latency": "692ms 端到端首帧",
+      "license": "MIT（Chico 开源）",
+      "best_for": "零核心依赖的本地优先实时语音运行时、Playout Truth 与可打断实验"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {{- define "main" }}
+{{- $radar := hugo.Data.voice_radar }}
 
 <div class="home">
 
@@ -6,13 +7,51 @@
     <img class="home-avatar" src="{{ site.Params.profileMode.imageUrl }}" width="104" height="104" alt="Chico" />
     <div class="home-id">
       <h1 class="home-name">Chico Gong</h1>
-      <p class="home-role">Voice AI · 实时语音系统 · 独立开发</p>
-      <p class="home-bio">这里是早期技术博客归档；持续维护的新工程笔记已迁至 <a href="https://blog.aimake.cc" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;"><strong>Chico Notes (blog.aimake.cc)</strong></a>，完整作品见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;"><strong>chico.aimake.cc</strong></a>，产品演示视频见 <a href="https://media.aimake.cc" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;"><strong>media.aimake.cc</strong></a>。</p>
+      <p class="home-role">Voice AI Radar · 实时语音系统 · 技术归档</p>
+      <p class="home-bio">这里持续追踪实时语音 AI 最新动态并保留早期技术博客归档；持续维护的 130+ 工程长文见 <a href="https://blog.aimake.cc" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;"><strong>Chico Notes (blog.aimake.cc)</strong></a>，完整作品见 <a href="https://chico.aimake.cc" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;"><strong>chico.aimake.cc</strong></a>。</p>
       <div class="home-social">
         {{- partial "social_icons.html" (dict "align" "left" "Site" site) -}}
       </div>
     </div>
   </section>
+
+  {{- if $radar }}
+  <section class="home-block home-radar-block">
+    <div class="home-block-head">
+      <div class="home-radar-title-wrap">
+        <span class="radar-dot"></span>
+        <h2>Voice AI 最新动态</h2>
+        <span class="home-radar-updated">更新于 {{ $radar.updated_at }}</span>
+      </div>
+      <a class="home-more" href="/radar/">全部动态与模型速查表 →</a>
+    </div>
+    <div class="radar-nav-pills radar-nav-pills-compact" role="tablist" aria-label="首页语音动态筛选">
+      <button class="radar-pill is-active" type="button" data-home-radar-filter="all">最新精选</button>
+      {{- range $radar.categories }}
+      <button class="radar-pill" type="button" data-home-radar-filter="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+    <div class="radar-grid" id="home-radar-list">
+      {{- range $idx, $item := $radar.items }}
+      <article class="radar-card{{ if ge $idx 4 }} is-extra{{ end }}" data-category="{{ $item.category }}">
+        <div class="radar-card-top">
+          <span class="radar-tag">{{ $item.category }}</span>
+          <time class="radar-date">{{ $item.date }}</time>
+        </div>
+        <h3 class="radar-card-title">
+          <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">{{ $item.title }}</a>
+        </h3>
+        <div class="radar-metrics">
+          {{- range $item.metrics }}
+          <span class="radar-metric">{{ . }}</span>
+          {{- end }}
+        </div>
+        <p class="radar-verdict">{{ $item.verdict }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
 
   <section class="home-block">
     <div class="home-block-head">
@@ -90,5 +129,25 @@
   </section>
 
 </div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-home-radar-filter]');
+  var cards = document.querySelectorAll('#home-radar-list .radar-card');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-home-radar-filter');
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = cat === 'all' ? shown < 4 : card.getAttribute('data-category') === cat;
+        if (match) shown++;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
 
 {{- end }}
