@@ -12,8 +12,8 @@ enableEmoji = true
 [params]
   env = "production"
   title = "Realtime AI"
-  description = "Voice AI、实时语音系统与 AI 工程归档博客"
-  keywords = ["Voice AI", "实时语音", "AI Agent", "LLM", "WebRTC", "TTS"]
+  description = "Realtime AI — 每周更新的实时语音 AI 雷达（Voice AI Radar）、端到端语音延迟基准速查表与 Voice AI 工程归档笔记"
+  keywords = ["Voice AI", "Voice AI Radar", "实时语音", "端到端语音", "TTS", "ASR", "WebRTC", "LiveKit", "Pipecat", "AI Agent"]
   author = "Chico"
   # Default og:image / twitter:image when a page has no cover of its own
   images = ["/images/voice-radar-hero.webp"]

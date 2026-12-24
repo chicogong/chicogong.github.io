@@ -1,3 +1,48 @@
+{{- if or .IsHome (eq .RelPermalink "/radar/") -}}
+{{- $radar := site.Data.voice_radar -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Realtime AI — Voice AI Radar",
+      "url": "{{ .Permalink }}",
+      "description": "{{ site.Params.description }}",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Voice AI Radar — Realtime Voice AI Latency Matrix & Weekly Dispatches",
+      "description": "Curated weekly engineering dispatches and latency benchmark matrix covering End-to-End Voice, TTS, ASR, RTC/Barge-in, and Open-Source Voice Agent frameworks.",
+      "url": "{{ "radar/" | absURL }}",
+      "dateModified": "{{ with $radar }}{{ .updated_at }}{{ end }}",
+      "creator": {
+        "@type": "Person",
+        "name": "Chico Gong",
+        "url": "https://chico.aimake.cc"
+      },
+      "keywords": ["Voice AI", "Realtime Voice", "TTS", "ASR", "WebRTC", "End-to-End Speech"]
+    },
+    {
+      "@type": "Person",
+      "name": "Chico Gong",
+      "alternateName": "Chico",
+      "url": "https://chico.aimake.cc",
+      "sameAs": [
+        "https://chico.aimake.cc",
+        "https://blog.aimake.cc",
+        "https://realtime-ai.chat",
+        "https://aidone.cc",
+        "https://github.com/chicogong",
+        "https://x.com/chicogong",
+        "https://linkedin.com/in/chicogong"
+      ]
+    }
+  ]
+}
+</script>
+{{- end -}}
 {{- if eq .RelPermalink "/about/" -}}
 <meta name="robots" content="noindex, follow">
 {{- end -}}

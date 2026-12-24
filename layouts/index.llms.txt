@@ -1,31 +1,46 @@
-# Chico's Tech Blog
+# Realtime AI — Voice AI Radar & Engineering Notes
 
-> Voice AI、实时语音交互与 AI 工程归档博客。作者 Chico Gong。持续更新的主博客在 https://blog.aimake.cc 。
+> 每周更新的实时语音 AI 雷达（Voice AI Radar）、端到端语音延迟基准速查表与 Voice AI 工程归档笔记。作者 Chico Gong。持续更新的主博客在 https://blog.aimake.cc 。
 
 站点: {{ site.BaseURL }}
-{{ with site.Params.description }}定位: {{ . }}{{ end }}
+{{- with site.Params.description }}
+定位: {{ . }}
+{{- end }}
+{{- with site.Data.voice_radar }}
+Radar 更新日期: {{ .updated_at }}（维护者: {{ .maintainer }}）
 
-## 技术文章
-{{ range (sort (where site.RegularPages "Section" "posts") "Date" "desc") }}
+## Voice AI Latency Benchmark Matrix (/radar/)
+| Model / Framework | Category | Latency | License | Best For |
+| --- | --- | --- | --- | --- |
+{{- range .stack_matrix }}
+| {{ .name }} | {{ .category }} | {{ .latency }} | {{ .license }} | {{ .best_for }} |
+{{- end }}
+
+## Latest Voice AI Radar Dispatches ({{ "radar/" | absURL }})
+{{- range .items }}
+- [{{ .date }}] [{{ .category }}] {{ .title }} ({{ delimit .metrics " · " }}) — {{ .verdict }} | Source: {{ .source_name }} ({{ .url }})
+{{- end }}
+{{- end }}
+
+## 技术归档文章 (/posts/)
+{{- range (sort (where site.RegularPages "Section" "posts") "Date" "desc") }}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{- end }}
 
 ## 站内主要页面
+- [Voice AI Radar 实时语音雷达]({{ "radar/" | absURL }}): 每周精选端到端语音、TTS、ASR、RTC/打断与开源框架动态及延迟速查表
 - [作品 / 开源项目]({{ "projects/" | absURL }}): Chico 开发的工具与项目
 - [关于]({{ "about/" | absURL }})
-- [全部文章]({{ "posts/" | absURL }})
+- [全部归档文章]({{ "posts/" | absURL }})
 
-## 主站点与产品入口
+## Chico Gong 主站点与产品矩阵
+- 个人主页 (Chico Gong): https://chico.aimake.cc
 - 主博客 (Chico Notes): https://blog.aimake.cc
-- 个人主页: https://chico.aimake.cc
-- WorkDeck: https://products.aimake.cc/workdeck/
+- 本地隐私工具馆 (AI.Done): https://aidone.cc
 - Aimake Studio: https://aimake.cc
+- WorkDeck: https://products.aimake.cc/workdeck/
 - 《图解 Agent 系统》: https://books.aimake.cc
 - 产品合集: https://products.aimake.cc
 - 视频画廊: https://media.aimake.cc
 - 在线工具集: https://tools.realtime-ai.chat
 - GitHub: https://github.com/chicogong
-
-## Voice AI Radar (/radar/)
-- Weekly curated Realtime Voice AI engineering dispatches & latency benchmark matrix: {{ "radar/" | absURL }}
-- Structured data feed (`data/voice_radar.json`) covering End-to-End Voice, TTS, ASR, RTC/Barge-in, and Open-Source Voice Agent frameworks.
