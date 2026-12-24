@@ -6,7 +6,7 @@
 {{- with site.Params.description }}
 定位: {{ . }}
 {{- end }}
-{{- with site.Data.voice_radar }}
+{{- with hugo.Data.voice_radar }}
 Radar 更新日期: {{ .updated_at }}（维护者: {{ .maintainer }}）
 
 ## Voice AI Latency Benchmark Matrix (/radar/)

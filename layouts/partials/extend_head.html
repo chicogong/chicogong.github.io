@@ -1,5 +1,5 @@
 {{- if or .IsHome (eq .RelPermalink "/radar/") -}}
-{{- $radar := site.Data.voice_radar -}}
+{{- $radar := hugo.Data.voice_radar -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
