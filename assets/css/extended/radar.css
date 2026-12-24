@@ -43,9 +43,56 @@ body:has(.ed-radar-page) {
   padding-right: 24px;
 }
 
+
+/* Single-row crisp editorial header aligned flush to 1100px masthead */
+.header {
+  border-bottom: 1px solid var(--ed-rule);
+  background: var(--ed-bg);
+}
+
 .nav {
   max-width: 1100px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 60px;
 }
+
+.nav .logo {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+.nav .logo a {
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
+}
+
+#menu {
+  margin: 0 !important;
+  gap: 18px !important;
+  flex-wrap: nowrap !important;
+}
+
+#menu li {
+  margin: 0 !important;
+}
+
+#menu a {
+  font-size: 13.5px !important;
+  color: var(--ed-muted);
+}
+
+#menu a:hover,
+#menu .active {
+  color: var(--ed-ink) !important;
+  border-bottom-color: var(--ed-ink) !important;
+}
+
 
 /* ---------- Editorial Masthead ---------- */
 .ed-masthead {
