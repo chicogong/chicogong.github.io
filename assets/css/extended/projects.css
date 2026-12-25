@@ -47,14 +47,14 @@
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   color: var(--primary) !important;
 }
-.proj-name:hover { color: #e8b23c !important; }
+.proj-name:hover { color: var(--brand, #1ea894) !important; }
 
 .proj-demo {
   font-size: 12.5px;
   color: var(--secondary) !important;
   white-space: nowrap;
 }
-.proj-demo:hover { color: #e8b23c !important; }
+.proj-demo:hover { color: var(--brand, #1ea894) !important; }
 
 .proj-desc {
   color: var(--content);
