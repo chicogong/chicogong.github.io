@@ -145,3 +145,61 @@ pre code {
     margin-left: -10px;
   }
 }
+
+/* Hide empty tag containers so static pages have no dead vertical gap */
+.post-tags:empty {
+  display: none;
+  margin: 0;
+}
+
+/* Refined share bar matching jade-teal glass aesthetic (used on /posts/*) */
+.share-buttons {
+  padding: 10px 16px;
+  gap: 14px;
+  align-items: center;
+  background: var(--glass, var(--entry));
+  border: 1px solid var(--hairline, var(--border));
+  border-radius: 14px;
+}
+
+.share-buttons li,
+.share-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share-buttons a {
+  color: var(--ink-soft, var(--secondary));
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.share-buttons a:hover {
+  color: var(--brand, #1ea894);
+  background: var(--brand-soft, rgba(30, 168, 148, 0.11));
+  transform: translateY(-1px);
+}
+
+.share-buttons svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Inline ICP link in footer (light & dark mode safe, no line-break around dots) */
+.footer .icp-link {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 12px;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.footer .icp-link:hover {
+  color: var(--brand, #1ea894);
+  border-color: var(--brand-line, rgba(30, 168, 148, 0.28));
+}

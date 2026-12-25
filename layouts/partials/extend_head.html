@@ -43,9 +43,6 @@
 }
 </script>
 {{- end -}}
-{{- if eq .RelPermalink "/about/" -}}
-<meta name="robots" content="noindex, follow">
-{{- end -}}
 {{- if .Page.Store.Get "hasMermaid" -}}
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script>
@@ -54,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 {{- end -}}
-{{- if .IsPage -}}
+{{- if and .IsPage (eq .Section "posts") -}}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   const article = document.querySelector('.post-content');
