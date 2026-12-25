@@ -9,7 +9,7 @@ categories: ["开发指南"]
 excerpt: "A short method card, not an essay: agents draft, humans hold merge and release. Discovery → Release → Ops, with Change Ops on every band."
 toc: true
 cover:
-  image: "/ai-native-pipeline.png"
+  image: "/ai-native-pipeline.webp"
   alt: "AI-native Engineering Pipeline: Discovery through Release and Ops, with Change Ops across the chain"
   caption: "Canonical pipeline. Intent verifiable. Artifacts auditable. Humans hold merge and release."
   relative: false
@@ -20,7 +20,7 @@ This is a method card, not a tutorial. Same line as the longer pipeline essay: *
 
 The picture below is the whole method. If a change cannot be placed on this chain, it is not ready to ship.
 
-![AI-native Engineering Pipeline: Discovery through PRD, Spec + Rules, Plan, Coding / Test, Security, CR || CI, Preview, Merge, Release, Ops, and Incident, with Change Ops across the whole chain](/ai-native-pipeline.png)
+![AI-native Engineering Pipeline: Discovery through PRD, Spec + Rules, Plan, Coding / Test, Security, CR || CI, Preview, Merge, Release, Ops, and Incident, with Change Ops across the whole chain](/ai-native-pipeline.svg)
 
 *Canonical pipeline. Intent verifiable · Artifacts auditable · Humans hold merge & release.*
 

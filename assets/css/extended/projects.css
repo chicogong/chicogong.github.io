@@ -22,6 +22,8 @@
 }
 
 .proj-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 160px;
   background: var(--entry);
   border: 1px solid var(--border);
   border-radius: 12px;

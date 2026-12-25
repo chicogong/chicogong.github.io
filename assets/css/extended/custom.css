@@ -23,6 +23,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 article.post-entry {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 180px;
   background: var(--entry);
   border-radius: var(--radius);
   border: 1px solid var(--border);

@@ -1,3 +1,6 @@
+{{- if .IsHome -}}
+<link rel="preload" as="image" href="/images/voice-radar-hero.webp" fetchpriority="high">
+{{- end -}}
 {{- if or .IsHome (eq .RelPermalink "/radar/") -}}
 {{- $radar := hugo.Data.voice_radar -}}
 <script type="application/ld+json">

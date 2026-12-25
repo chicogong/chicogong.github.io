@@ -38,37 +38,9 @@ enableEmoji = true
   pygmentsCodeFences = true
   
   [params.assets]
-    disableHLJS = false # 启用highlight.js
+    disableHLJS = true # Hugo Chroma 已在构建期完成代码高亮，无需客户端 HLJS
     
-  [params.profileMode]
-    enabled = true
-    title = "Chico"
-    subtitle = """
-Voice AI · 实时语音系统 · 独立开发
 
-早期技术博客归档，持续更新的工程笔记见 blog.aimake.cc
-    """
-    imageUrl = "/avatar.png"
-    imageWidth = 150
-    imageHeight = 150
-    imageTitle = "Chico"
-    
-    [[params.profileMode.buttons]]
-      name = "文章"
-      url = "/posts"
-    [[params.profileMode.buttons]]
-      name = "标签"
-      url = "/tags"
-    [[params.profileMode.buttons]]
-      name = "搜索"
-      url = "/search"
-      
-  [params.homeInfoParams]
-    Title = "Chico's Tech Blog"
-    Content = """
-Voice AI、实时语音交互与 AI 工程的早期归档笔记；新文章持续更新在 blog.aimake.cc。
-    """
-    
   [[params.socialIcons]]
     name = "github"
     url = "https://github.com/chicogong"
