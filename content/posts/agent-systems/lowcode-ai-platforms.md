@@ -1,5 +1,5 @@
 ---
-title: "Dify vs Coze vs FastGPT：低代码 AI 平台选型对比"
+title: "Dify、Coze 还是 FastGPT：什么阶段用画布，什么时候该改写代码"
 slug: lowcode-ai-platforms
 description: "从部署方式、工作流编排、知识库 RAG 能力与扩展性四个维度对比 Dify、Coze、FastGPT，给出不同团队规模下的选型建议。"
 date: 2026-01-14T10:00:00+08:00

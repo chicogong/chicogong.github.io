@@ -1,5 +1,5 @@
 ---
-title: "AI Agent 典型自动化工作流拆解：从定时巡检到工具调用"
+title: "把 AI Agent 放进日常研发后，真正跑得通的四条自动化链路"
 description: "拆解生产环境中常见的 AI Agent 自动化工作流（邮件分拣、会议纪要、PR 预审、数据巡检），以及任务边界、权限隔离与人工确认的设计原则。"
 slug: ai-agent-daily-workflow
 date: 2026-01-09T10:00:00+08:00

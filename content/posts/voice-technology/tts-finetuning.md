@@ -1,5 +1,5 @@
 ---
-title: "TTS模型微调：用自己的声音训练语音模型"
+title: "微调专属 TTS 音色：30 分钟干声怎么训出不飘的自定义声音"
 slug: tts-finetuning
 description: "梳理开源 TTS 语音微调与零样本克隆的工程选型：CosyVoice、Fish Speech、GPT-SoVITS 与 XTTS v2 的适用边界、数据需求、过拟合排查与评测方法。"
 date: 2026-01-16T10:00:00+08:00

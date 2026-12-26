@@ -55,9 +55,10 @@ body:has(.rt-radar-page) {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(237, 241, 240, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  contain: layout style;
+  background: rgba(237, 241, 240, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -361,8 +362,8 @@ body:has(.rt-radar-page) {
   padding: 12px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.92);
 }
 

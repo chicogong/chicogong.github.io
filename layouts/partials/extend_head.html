@@ -1,6 +1,25 @@
-{{- if .IsHome -}}
+{{- if or .IsHome (eq .RelPermalink "/radar/") -}}
 <link rel="preload" as="image" href="/images/voice-radar-hero.webp" fetchpriority="high">
 {{- end -}}
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/search/*" } },
+          { "not": { "href_matches": "/index.xml" } },
+          { "not": { "href_matches": "/index.json" } },
+          { "not": { "href_matches": "/llms.txt" } },
+          { "not": { "selector_matches": "[download], [target=_blank]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 {{- if or .IsHome (eq .RelPermalink "/radar/") -}}
 {{- $radar := hugo.Data.voice_radar -}}
 <script type="application/ld+json">
@@ -29,6 +48,7 @@
     },
     {
       "@type": "Person",
+      "@id": "https://chico.aimake.cc/#person",
       "name": "Chico Gong",
       "alternateName": "Chico",
       "url": "https://chico.aimake.cc",
@@ -47,13 +67,26 @@
 </script>
 {{- end -}}
 {{- if .Page.Store.Get "hasMermaid" -}}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.mermaid) window.mermaid.initialize({ startOnLoad: true });
+  if (window.mermaid) window.mermaid.initialize({ startOnLoad: true, theme: document.body.classList.contains('dark') ? 'dark' : 'default' });
 });
 </script>
 {{- end -}}
+<script>
+document.addEventListener('keydown', function(e) {
+  const tag = (e.target && e.target.tagName) || '';
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable);
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (!inField && !e.metaKey && !e.ctrlKey && !e.altKey && e.key === '/')) {
+    e.preventDefault();
+    const input = document.getElementById('searchInput');
+    if (input) { input.focus(); input.select(); }
+    else { window.location.href = '/search/'; }
+  }
+});
+</script>
 {{- if and .IsPage (eq .Section "posts") -}}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -88,6 +121,27 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
     headings.forEach(function(h) { observer.observe(h); });
   }
+
+
+  let toastTimer = null;
+  article.querySelectorAll('a.anchor').forEach(function(a) {
+    a.addEventListener('click', function() {
+      if (!navigator.clipboard) return;
+      const url = window.location.origin + window.location.pathname + a.getAttribute('href');
+      navigator.clipboard.writeText(url).then(function() {
+        let t = document.querySelector('.rt-copy-toast');
+        if (!t) {
+          t = document.createElement('div');
+          t.className = 'rt-copy-toast';
+          t.textContent = '已复制章节链接';
+          document.body.appendChild(t);
+        }
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { t.classList.remove('show'); }, 1500);
+      }).catch(function() {});
+    });
+  });
 
   let ticking = false;
   window.addEventListener('scroll', function() {

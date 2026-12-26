@@ -1,4 +1,18 @@
+@view-transition {
+  navigation: auto;
+}
+
 /* Lean PaperMod Typography & Article Enhancements */
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+body.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
@@ -204,4 +218,42 @@ pre code {
 .footer .icp-link:hover {
   color: var(--brand, #1ea894);
   border-color: var(--brand-line, rgba(30, 168, 148, 0.28));
+}
+
+.post-content img {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.rt-copy-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 999;
+}
+.rt-copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }

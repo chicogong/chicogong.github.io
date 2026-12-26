@@ -1,5 +1,5 @@
 ---
-title: "MCP 协议工程实践：架构、最小实现与安全边界"
+title: "MCP 落地避坑：最小可用的接入写法与权限边界"
 description: "梳理 Model Context Protocol (MCP) 的核心架构（Host / Client / Server）、工具暴露方式、Python 最小服务端实现，以及生产接入时的安全与性能注意事项。"
 slug: mcp-protocol-guide
 date: 2026-01-11T10:00:00+08:00

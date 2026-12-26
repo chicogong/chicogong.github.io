@@ -1,5 +1,5 @@
 ---
-title: "Vibe Coding 实践边界：什么适合交给 AI，什么不能放手"
+title: "Vibe Coding 的真实边界：原型可以不看 diff，生产代码不行"
 description: "拆解 Vibe Coding 的适用场景与工程风险：快速原型可以跳过逐行阅读，但一旦进入生产维护，验收测试、架构边界与代码审查依然不可替代。"
 slug: vibe-coding-era
 date: 2026-01-14T10:00:00+08:00
