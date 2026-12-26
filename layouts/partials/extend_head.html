@@ -9,6 +9,9 @@
         "and": [
           { "href_matches": "/*" },
           { "not": { "href_matches": "/search/*" } },
+          { "not": { "href_matches": "/index.xml" } },
+          { "not": { "href_matches": "/index.json" } },
+          { "not": { "href_matches": "/llms.txt" } },
           { "not": { "selector_matches": "[download], [target=_blank]" } }
         ]
       },
@@ -68,7 +71,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  if (window.mermaid) window.mermaid.initialize({ startOnLoad: true });
+  if (window.mermaid) window.mermaid.initialize({ startOnLoad: true, theme: document.body.classList.contains('dark') ? 'dark' : 'default' });
 });
 </script>
 {{- end -}}

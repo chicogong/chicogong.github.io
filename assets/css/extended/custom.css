@@ -3,6 +3,16 @@
 }
 
 /* Lean PaperMod Typography & Article Enhancements */
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+body.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
@@ -215,6 +225,9 @@ pre code {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   html {
     scroll-behavior: auto !important;
   }
