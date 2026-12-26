@@ -81,13 +81,13 @@ enableEmoji = true
     url = "/radar/"
     weight = 7
   [[menu.main]]
-    identifier = "new-blog"
-    name = "新博客"
-    url = "https://blog.aimake.cc"
+    identifier = "calculator"
+    name = "延迟与成本"
+    url = "/calculator/"
     weight = 8
   [[menu.main]]
     identifier = "posts"
-    name = "归档文章"
+    name = "归档"
     url = "/posts/"
     weight = 10
   [[menu.main]]
@@ -96,25 +96,15 @@ enableEmoji = true
     url = "/projects/"
     weight = 12
   [[menu.main]]
-    identifier = "tags"
-    name = "标签"
-    url = "/tags/"
-    weight = 20
-  [[menu.main]]
-    identifier = "tools"
-    name = "工具"
-    url = "https://tools.realtime-ai.chat"
-    weight = 25
-  [[menu.main]]
-    identifier = "search"
-    name = "搜索"
-    url = "/search/"
-    weight = 30
-  [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
     weight = 40
+  [[menu.main]]
+    identifier = "en"
+    name = "EN"
+    url = "/en/"
+    weight = 50
 
 [outputs]
   home = ["HTML", "RSS", "JSON", "llms"]

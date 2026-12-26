@@ -1,5 +1,28 @@
-{{- if or .IsHome (eq .RelPermalink "/radar/") -}}
+{{- if or .IsHome (eq .RelPermalink "/radar/") (eq .RelPermalink "/en/") -}}
 <link rel="preload" as="image" href="/images/voice-radar-hero.webp" fetchpriority="high">
+{{- end -}}
+{{- if or .IsHome (eq .RelPermalink "/en/") -}}
+<link rel="alternate" hreflang="zh-CN" href="{{ "" | absURL }}" />
+<link rel="alternate" hreflang="en" href="{{ "en/" | absURL }}" />
+<link rel="alternate" hreflang="x-default" href="{{ "en/" | absURL }}" />
+{{- end -}}
+{{- if or (eq .RelPermalink "/calculator/") (eq .RelPermalink "/en/calculator/") -}}
+<link rel="alternate" hreflang="zh-CN" href="{{ "calculator/" | absURL }}" />
+<link rel="alternate" hreflang="en" href="{{ "en/calculator/" | absURL }}" />
+<link rel="alternate" hreflang="x-default" href="{{ "en/calculator/" | absURL }}" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Voice Agent Latency & Cost Calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "{{ .Permalink }}",
+  "description": "{{ .Description }}",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "@id": "https://chico.aimake.cc/#person", "name": "Chico Gong" }
+}
+</script>
 {{- end -}}
 <script type="speculationrules">
 {
@@ -20,7 +43,7 @@
   ]
 }
 </script>
-{{- if or .IsHome (eq .RelPermalink "/radar/") -}}
+{{- if or .IsHome (eq .RelPermalink "/radar/") (eq .RelPermalink "/en/") -}}
 {{- $radar := hugo.Data.voice_radar -}}
 <script type="application/ld+json">
 {
@@ -30,8 +53,8 @@
       "@type": "CollectionPage",
       "name": "Realtime AI — Voice AI Radar",
       "url": "{{ .Permalink }}",
-      "description": "{{ site.Params.description }}",
-      "inLanguage": "zh-CN"
+      "description": "{{ if eq .RelPermalink "/en/" }}{{ .Description }}{{ else }}{{ site.Params.description }}{{ end }}",
+      "inLanguage": "{{ if eq .RelPermalink "/en/" }}en{{ else }}zh-CN{{ end }}"
     },
     {
       "@type": "Dataset",

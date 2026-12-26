@@ -1,0 +1,121 @@
+{{- $lang := .lang | default "zh" -}}
+<section class="rt-band rt-connect-band" id="connect">
+  <div class="rt-connect-shell">
+    <div class="rt-connect-head">
+      <div>
+        <div class="rt-kicker">
+          {{- if eq $lang "en" -}}CONNECT · COLLABORATE · SPONSOR{{- else -}}技术交流 · 项目合作 · 生态收录{{- end -}}
+        </div>
+        <h2 class="rt-connect-title">
+          {{- if eq $lang "en" -}}
+            Building with Voice AI? Let's exchange notes or collaborate.
+          {{- else -}}
+            正在做实时语音或 Voice Agent？欢迎交流、共建与合作
+          {{- end -}}
+        </h2>
+        <p class="rt-connect-lead">
+          {{- if eq $lang "en" -}}
+            No sales pitch—whether you're tuning sub-500ms voice pipelines, comparing self-hosted TTS vs. Realtime APIs, submitting a new release to the weekly radar, or exploring a partnership, drop a note.
+          {{- else -}}
+            不搞重销售那套。无论你在压低端到端语音延迟、对比自托管 TTS 与闭源 API、想提交新项目进入每周雷达，还是探讨技术合作与生态赞助，都欢迎直接联系。
+          {{- end -}}
+        </p>
+      </div>
+      <div class="rt-connect-actions">
+        {{- if eq $lang "en" -}}
+          <a class="rt-btn-primary" href="https://x.com/chicogong" target="_blank" rel="noopener noreferrer">DM on X →</a>
+          <a class="rt-btn-secondary" href="https://github.com/chicogong" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="rt-btn-secondary" href="https://chico.aimake.cc" target="_blank" rel="noopener noreferrer">chico.aimake.cc</a>
+        {{- else -}}
+          <a class="rt-btn-primary" href="https://chico.aimake.cc" target="_blank" rel="noopener noreferrer">个人主页 / 微信联系 →</a>
+          <a class="rt-btn-secondary" href="https://x.com/chicogong" target="_blank" rel="noopener noreferrer">X (@chicogong)</a>
+          <a class="rt-btn-secondary" href="https://github.com/chicogong" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {{- end -}}
+      </div>
+    </div>
+
+    <div class="rt-connect-grid">
+      <div class="rt-connect-item">
+        <div class="rt-connect-badge">{{- if eq $lang "en" -}}01 · Engineering Chat{{- else -}}01 · 技术交流{{- end -}}</div>
+        <h3>{{- if eq $lang "en" -}}Latency, Barge-in &amp; Stack Trade-offs{{- else -}}延迟预算、打断与选型踩坑{{- end -}}</h3>
+        <p>
+          {{- if eq $lang "en" -}}
+            Swap real-world benchmarks on streaming TTS/ASR, turn detection, WebRTC/SIP, or self-hosted inference. Always happy to compare notes with fellow builders.
+          {{- else -}}
+            围绕流式 TTS/ASR、轮次检测（Smart Turn / VAD）、WebRTC/SIP 与自托管推理交换真实踩坑经验，欢迎同行一起聊。
+          {{- end -}}
+        </p>
+        <a class="rt-connect-link" href="https://x.com/chicogong" target="_blank" rel="noopener noreferrer">
+          {{- if eq $lang "en" -}}Say hi on X ↗{{- else -}}去 X 交流 ↗{{- end -}}
+        </a>
+      </div>
+
+      <div class="rt-connect-item">
+        <div class="rt-connect-badge">{{- if eq $lang "en" -}}02 · Collaboration{{- else -}}02 · 合作共建{{- end -}}</div>
+        <h3>{{- if eq $lang "en" -}}Open-Source, Benchmarks &amp; Advisory{{- else -}}开源共建、联合测评与技术顾问{{- end -}}</h3>
+        <p>
+          {{- if eq $lang "en" -}}
+            Open to joint open-source benchmarks, architecture reviews for early-stage voice teams, and co-building practical Voice AI tooling.
+          {{- else -}}
+            欢迎开源项目共建、联合实测对比、早期语音团队的架构交流与产品集成合作，有明确想法可以直接发背景过来。
+          {{- end -}}
+        </p>
+        <a class="rt-connect-link" href="https://github.com/chicogong" target="_blank" rel="noopener noreferrer">
+          {{- if eq $lang "en" -}}Connect via GitHub ↗{{- else -}}通过 GitHub 联系 ↗{{- end -}}
+        </a>
+      </div>
+
+      <div class="rt-connect-item">
+        <div class="rt-connect-badge">{{- if eq $lang "en" -}}03 · Radar &amp; Sponsor{{- else -}}03 · 收录与赞助{{- end -}}</div>
+        <h3>{{- if eq $lang "en" -}}Submit a Release or Sponsor Radar{{- else -}}提交雷达收录 / 生态赞助位{{- end -}}</h3>
+        <p>
+          {{- if eq $lang "en" -}}
+            Shipped a new TTS/ASR model, RTC framework, or reproducible benchmark? Submit it for the weekly dispatch—or inquire about Featured Partner slots.
+          {{- else -}}
+            发布了新的语音模型、开源框架或可复现基准测试？欢迎提交收录进每周雷达；也开放面向 Voice AI 基础设施厂商的生态赞助位。
+          {{- end -}}
+        </p>
+        <a class="rt-connect-link" href="https://chico.aimake.cc" target="_blank" rel="noopener noreferrer">
+          {{- if eq $lang "en" -}}Reach out via chico.aimake.cc ↗{{- else -}}通过个人主页联系 ↗{{- end -}}
+        </a>
+      </div>
+    </div>
+
+    <div class="rt-connect-foot">
+      <div class="rt-connect-rss">
+        <span>{{- if eq $lang "en" -}}Follow weekly updates:{{- else -}}订阅每周语音动态：{{- end -}}</span>
+        <a href="/index.xml" target="_blank" rel="noopener">RSS Feed</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="rt-inline-copy" data-copy-rss="https://realtime-ai.chat/index.xml">
+          {{- if eq $lang "en" -}}Copy RSS URL{{- else -}}复制 RSS 地址{{- end -}}
+        </button>
+        <span aria-hidden="true">·</span>
+        <a href="https://x.com/chicogong" target="_blank" rel="noopener noreferrer">X (@chicogong)</a>
+      </div>
+      <div class="rt-connect-workflow">
+        {{- if eq $lang "en" -}}
+          Tracked via <a href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">WorkDeck</a> · Visuals via <a href="https://aimake.cc/" target="_blank" rel="noopener">Aimake Studio</a>
+        {{- else -}}
+          每周追踪由 <a href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">WorkDeck</a> 排程驱动 · 视觉卡片由 <a href="https://aimake.cc/" target="_blank" rel="noopener">Aimake Studio</a> 生成
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  if (window.__rtConnectBound) return;
+  window.__rtConnectBound = true;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy-rss]');
+    if (!btn || !navigator.clipboard) return;
+    var url = btn.getAttribute('data-copy-rss');
+    var orig = btn.textContent;
+    navigator.clipboard.writeText(url).then(function () {
+      btn.textContent = /^[a-zA-Z]/.test(orig) ? 'Copied!' : '已复制';
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }).catch(function () {});
+  });
+})();
+</script>

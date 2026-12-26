@@ -1,0 +1,180 @@
+{{- define "main" }}
+{{- $radar := hugo.Data.voice_radar }}
+
+<div class="rt-home rt-en-page">
+
+  <section class="rt-hero">
+    <div class="rt-hero-copy">
+      <div>
+        <div class="rt-kicker">VOICE AI DISPATCH · UPDATED {{ $radar.updated_at }}</div>
+        <h1 class="rt-title">Realtime Voice AI Radar &amp; Latency Benchmarks</h1>
+        <p class="rt-lead">
+          Weekly engineering dispatches tracking end-to-end speech models, sub-150ms streaming TTS/ASR, turn detection, and open-source Voice Agent frameworks. Curated by <a href="https://chico.aimake.cc" target="_blank" rel="noopener">Chico Gong</a>.
+        </p>
+        <div class="rt-actions">
+          <a class="rt-btn-primary" href="/en/calculator/">Cost &amp; Latency Estimator →</a>
+          <a class="rt-btn-secondary" href="#matrix">Latency Matrix ↓</a>
+          <a class="rt-btn-secondary" href="/">中文版</a>
+        </div>
+      </div>
+
+      <div class="rt-author-strip">
+        <div class="rt-author-left">
+          <img class="rt-avatar" src="/avatar.png" width="34" height="34" decoding="async" alt="Chico Gong" />
+          <div>
+            <div class="rt-author-name">Chico Gong</div>
+            <div class="rt-author-role">Realtime Voice &amp; AI Systems Engineer · Weekly</div>
+          </div>
+        </div>
+        {{- partial "social_icons.html" (dict "align" "right" "Site" site) -}}
+      </div>
+    </div>
+
+    <div class="rt-hero-visual">
+      <img src="/images/voice-radar-hero.webp" alt="Realtime Voice AI Acoustic Glass" width="1200" height="675" fetchpriority="high" decoding="async"/>
+      <div class="rt-hero-overlay">
+        <div>
+          <div class="rt-stat-val">390ms</div>
+          <div class="rt-stat-lbl">Gemini 4 Live TTFA</div>
+        </div>
+        <div>
+          <div class="rt-stat-val">97ms</div>
+          <div class="rt-stat-lbl">Qwen3-TTS First Frame</div>
+        </div>
+        <div>
+          <div class="rt-stat-val">{{ len $radar.items }}</div>
+          <div class="rt-stat-lbl">Tracked Releases</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-band">
+    <div class="rt-section-head">
+      <h2>Latest Voice AI Dispatches ({{ len $radar.items }})</h2>
+      <a class="rt-more" href="/en/calculator/">Estimate your stack cost →</a>
+    </div>
+
+    <div class="rt-pills" role="tablist" aria-label="Filter by category">
+      <button class="rt-pill is-active" type="button" data-en-filter="all">All ({{ len $radar.items }})</button>
+      {{- range $radar.categories }}
+      {{- $catEn := index $radar.categories_en . | default . }}
+      <button class="rt-pill" type="button" data-en-filter="{{ $catEn }}">{{ $catEn }}</button>
+      {{- end }}
+    </div>
+
+    <div class="rt-feed" id="en-radar-list">
+      {{- range $radar.items }}
+      {{- $catEn := .category_en | default (index $radar.categories_en .category) | default .category }}
+      <article class="rt-card" data-category="{{ $catEn }}">
+        <div class="rt-card-top">
+          <span class="rt-tag">{{ $catEn }}</span>
+          <time class="rt-date">{{ .date }}</time>
+        </div>
+        <h3 class="rt-card-title">
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title_en | default .title }}</a>
+        </h3>
+        <p class="rt-card-verdict">{{ .verdict_en | default .verdict }}</p>
+        <div class="rt-card-foot">
+          {{- range (.metrics_en | default .metrics) }}
+          <span class="rt-chip">{{ . }}</span>
+          {{- end }}
+          <a class="rt-source" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .source_name }} ↗</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="rt-band" id="matrix">
+    <div class="rt-section-head">
+      <h2>Voice AI Stack &amp; Latency Matrix</h2>
+      <a class="rt-more" href="/en/calculator/">Open Interactive Calculator →</a>
+    </div>
+    <div class="rt-table-wrap">
+      <table class="rt-table">
+        <thead>
+          <tr>
+            <th>Model / Framework</th>
+            <th>Category</th>
+            <th>Latency</th>
+            <th>License / Form</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $radar.stack_matrix }}
+          <tr>
+            <td>
+              {{- if .url -}}
+                <a class="rt-vendor-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer"><strong>{{ .name }}</strong> ↗</a>
+              {{- else -}}
+                <strong>{{ .name }}</strong>
+              {{- end -}}
+            </td>
+            <td>{{ .category_en | default .category }}</td>
+            <td><code>{{ .latency_en | default .latency }}</code></td>
+            <td>{{ .license_en | default .license }}</td>
+            <td>{{ .best_for_en | default .best_for }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rt-band">
+    <div class="rt-section-head">
+      <h2>Built by Chico Gong</h2>
+      <a class="rt-more" href="https://products.aimake.cc" target="_blank" rel="noopener">All Products →</a>
+    </div>
+    <div class="rt-visual-grid">
+      <a class="rt-visual-card" href="https://aimake.cc/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/aimake.webp" alt="Aimake Studio" width="900" height="570" loading="lazy" decoding="async" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">aimake.cc</div>
+          <div class="rt-visual-title">Aimake Studio</div>
+          <div class="rt-visual-desc">Local-first Markdown publishing studio—export visual cards, decks, PDFs, and videos from one draft.</div>
+        </div>
+      </a>
+      <a class="rt-visual-card" href="https://products.aimake.cc/workdeck/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/workdeck-cover.webp" alt="WorkDeck" width="1344" height="756" loading="lazy" decoding="async" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">products.aimake.cc/workdeck</div>
+          <div class="rt-visual-title">WorkDeck</div>
+          <div class="rt-visual-desc">Markdown-native multi-agent workbench &amp; CLI for orchestrating tasks, schedules, and verification.</div>
+        </div>
+      </a>
+      <a class="rt-visual-card" href="https://books.aimake.cc/" target="_blank" rel="noopener">
+        <div class="rt-visual-thumb"><img src="/images/books-cover.webp" alt="Visual Guide to Agent Systems" width="1344" height="756" loading="lazy" decoding="async" /></div>
+        <div class="rt-visual-body">
+          <div class="rt-visual-kicker">books.aimake.cc</div>
+          <div class="rt-visual-title">Visual Guide to Agent Systems</div>
+          <div class="rt-visual-desc">Free open-source illustrated engineering book with 52 vector architecture diagrams and 7 interactive labs.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {{- partial "connect_band.html" (dict "lang" "en") -}}
+
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-en-filter]');
+  var cards = document.querySelectorAll('#en-radar-list .rt-card');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-en-filter');
+      buttons.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      cards.forEach(function (card) {
+        var match = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.style.display = match ? 'block' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{{- end }}

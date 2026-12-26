@@ -11,8 +11,9 @@
           只收录有实测延迟、开源协议或架构变化的实时语音进展，每条保留关键数字、原始链接与一句工程判断。
         </p>
         <div class="rt-actions">
-          <a class="rt-btn-primary" href="#matrix">跳到模型延迟对照表 ↓</a>
-          <a class="rt-btn-secondary" href="/posts/">返回历史博客归档</a>
+          <a class="rt-btn-primary" href="/calculator/">测算语音延迟与成本 →</a>
+          <a class="rt-btn-secondary" href="#matrix">跳到模型延迟对照表 ↓</a>
+          <a class="rt-btn-secondary" href="/en/">English</a>
         </div>
       </div>
     </div>
@@ -71,7 +72,7 @@
         <tbody>
           {{- range $radar.stack_matrix }}
           <tr>
-            <td><strong>{{ .name }}</strong></td>
+            <td>{{- if .url -}}<a class="rt-vendor-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer"><strong>{{ .name }}</strong> ↗</a>{{- else -}}<strong>{{ .name }}</strong>{{- end -}}</td>
             <td>{{ .category }}</td>
             <td><code>{{ .latency }}</code></td>
             <td>{{ .license }}</td>
@@ -82,6 +83,8 @@
       </table>
     </div>
   </section>
+
+  {{- partial "connect_band.html" (dict "lang" "zh") -}}
 
 </div>
 

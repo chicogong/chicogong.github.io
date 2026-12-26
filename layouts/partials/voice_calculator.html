@@ -1,0 +1,532 @@
+{{- $lang := .lang | default "zh" -}}
+{{- $isEn := eq $lang "en" -}}
+<div class="rt-radar-page rt-calc-page" data-calc-lang="{{ $lang }}">
+
+  <section class="rt-hero rt-calc-hero">
+    <div class="rt-hero-copy">
+      <div>
+        <div class="rt-kicker">
+          {{- if $isEn -}}VOICE AI COST &amp; LATENCY ESTIMATOR · VERIFIED 2026-12{{- else -}}VOICE AI 延迟与成本估算 · 2026-12 公开标价核验{{- end -}}
+        </div>
+        <h1 class="rt-title">
+          {{- if $isEn -}}Voice AI Cost &amp; Latency Estimator{{- else -}}语音 AI 延迟与成本估算{{- end -}}
+        </h1>
+        <p class="rt-lead">
+          {{- if $isEn -}}
+            Compare cascaded pipelines (ASR + LLM + TTS + RTC) against native speech-to-speech APIs (Gemini 4 Live, OpenAI gpt-realtime-2.1). Estimate voice-to-voice latency budgets, per-minute unit economics, and monthly spend—with every rate linked to its official pricing source.
+          {{- else -}}
+            直观对比「级联管线（ASR + LLM + TTS + RTC）」与「原生端到端语音 API（Gemini 4 Live / OpenAI gpt-realtime-2.1）」的毫秒级延迟预算与月度账单，每项单价均标注公开来源与估算口径。
+          {{- end -}}
+        </p>
+        <div class="rt-actions">
+          <a class="rt-btn-secondary" href="{{ if $isEn }}/en/{{ else }}/radar/{{ end }}">
+            {{- if $isEn -}}← Back to Voice AI Radar{{- else -}}← 返回语音动态与对照表{{- end -}}
+          </a>
+          <a class="rt-btn-secondary" href="{{ if $isEn }}/calculator/{{ else }}/en/calculator/{{ end }}">
+            {{- if $isEn -}}切换到中文版{{- else -}}Switch to English{{- end -}}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-calc-presets-box">
+      <div class="rt-calc-presets-label">
+        {{- if $isEn -}}Quick Stack Presets{{- else -}}一键套用典型生产架构{{- end -}}
+      </div>
+      <div class="rt-calc-presets">
+        <button type="button" class="rt-preset-btn is-active" data-preset="selfhost-fast">
+          <span class="rt-preset-title">{{- if $isEn -}}Ultra-Fast Self-Hosted TTS{{- else -}}极速自托管 TTS 级联{{- end -}}</span>
+          <span class="rt-preset-sub">Deepgram Flux + Gemini 3 Flash + Qwen3-TTS + LiveKit</span>
+        </button>
+        <button type="button" class="rt-preset-btn" data-preset="managed-balanced">
+          <span class="rt-preset-title">{{- if $isEn -}}All-Managed Low-Cost Stack{{- else -}}全托管低成本级联（零 GPU 运维）{{- end -}}</span>
+          <span class="rt-preset-sub">AssemblyAI STT-3.7 + GPT-5.4 mini + AssemblyAI TTS-1.1 + LiveKit</span>
+        </button>
+        <button type="button" class="rt-preset-btn" data-preset="openai-realtime">
+          <span class="rt-preset-title">{{- if $isEn -}}Expressive Native Speech-to-Speech{{- else -}}原生端到端商用（OpenAI Realtime）{{- end -}}</span>
+          <span class="rt-preset-sub">OpenAI gpt-realtime-2.1 + LiveKit Cloud</span>
+        </button>
+        <button type="button" class="rt-preset-btn" data-preset="cn-dialect">
+          <span class="rt-preset-title">{{- if $isEn -}}Cost-Optimized Bilingual Self-Host{{- else -}}中文方言 / 高性价比自托管{{- end -}}</span>
+          <span class="rt-preset-sub">Deepgram Nova-3 + DeepSeek-V4.1 Flash + CosyVoice 3 + Self-Host RTC</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-calc-workspace">
+    <div class="rt-calc-controls rt-rail-card">
+      <div class="rt-calc-mode-tabs" role="tablist">
+        <button type="button" class="rt-mode-tab is-active" data-mode="cascaded">
+          {{- if $isEn -}}Cascaded (ASR + LLM + TTS){{- else -}}级联管线（ASR+LLM+TTS）{{- end -}}
+        </button>
+        <button type="button" class="rt-mode-tab" data-mode="e2e">
+          {{- if $isEn -}}Native Speech-to-Speech{{- else -}}原生端到端语音（S2S）{{- end -}}
+        </button>
+      </div>
+
+      <div id="calc-cascaded-fields">
+        <div class="rt-field">
+          <label for="sel-asr">{{- if $isEn -}}Streaming ASR (Speech-to-Text){{- else -}}流式语音识别（ASR）{{- end -}}</label>
+          <select id="sel-asr"></select>
+        </div>
+        <div class="rt-field">
+          <label for="sel-llm">{{- if $isEn -}}Reasoning LLM (First Token TTFT){{- else -}}对话大模型（LLM 首字延迟）{{- end -}}</label>
+          <select id="sel-llm"></select>
+        </div>
+        <div class="rt-field">
+          <label for="sel-tts">{{- if $isEn -}}Streaming TTS (First Audio Byte){{- else -}}流式语音合成（TTS 首包）{{- end -}}</label>
+          <select id="sel-tts"></select>
+        </div>
+        <div class="rt-field">
+          <label for="sel-turn">{{- if $isEn -}}Turn Detection / Endpointing{{- else -}}判停与打断检测（Turn / VAD）{{- end -}}</label>
+          <select id="sel-turn"></select>
+        </div>
+      </div>
+
+      <div id="calc-e2e-fields" style="display:none;">
+        <div class="rt-field">
+          <label for="sel-e2e">{{- if $isEn -}}Native Speech-to-Speech Model{{- else -}}原生端到端语音模型{{- end -}}</label>
+          <select id="sel-e2e"></select>
+        </div>
+      </div>
+
+      <div class="rt-field">
+        <label for="sel-rtc">{{- if $isEn -}}Transport / RTC Infrastructure{{- else -}}音视频传输层（RTC / Agent Hosting）{{- end -}}</label>
+        <select id="sel-rtc"></select>
+      </div>
+
+      <div class="rt-field rt-field-slider">
+        <div class="rt-field-row">
+          <label for="inp-minutes">{{- if $isEn -}}Monthly Call Volume{{- else -}}月均通话时长{{- end -}}</label>
+          <strong class="rt-mono-val" id="val-minutes">50,000 min</strong>
+        </div>
+        <input id="inp-minutes" type="range" min="1000" max="500000" step="1000" value="50000" />
+        <div class="rt-slider-ticks">
+          <span>1k</span><span>50k</span><span>250k</span><span>500k min</span>
+        </div>
+      </div>
+
+      <div class="rt-field rt-field-slider">
+        <div class="rt-field-row">
+          <label for="inp-rtt">{{- if $isEn -}}User ↔ Edge Network RTT{{- else -}}用户到边缘节点网络 RTT{{- end -}}</label>
+          <strong class="rt-mono-val" id="val-rtt">45 ms</strong>
+        </div>
+        <input id="inp-rtt" type="range" min="15" max="200" step="5" value="45" />
+        <div class="rt-slider-ticks">
+          <span>15ms</span><span>60ms</span><span>120ms</span><span>200ms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rt-calc-results">
+      <div class="rt-kpi-grid">
+        <div class="rt-kpi-card">
+          <div class="rt-kpi-lbl">{{- if $isEn -}}Est. Voice-to-Voice Latency{{- else -}}预估端到端响应延迟{{- end -}}</div>
+          <div class="rt-kpi-val" id="out-latency">-- ms</div>
+          <div class="rt-kpi-badge" id="out-latency-badge">--</div>
+        </div>
+        <div class="rt-kpi-card">
+          <div class="rt-kpi-lbl">{{- if $isEn -}}Unit Cost / Minute{{- else -}}每分钟综合成本{{- end -}}</div>
+          <div class="rt-kpi-val" id="out-cpm">$--</div>
+          <div class="rt-kpi-sub" id="out-cpm-sub">--</div>
+        </div>
+        <div class="rt-kpi-card">
+          <div class="rt-kpi-lbl">{{- if $isEn -}}Monthly Spend{{- else -}}月度预估账单{{- end -}}</div>
+          <div class="rt-kpi-val" id="out-monthly">$--</div>
+          <div class="rt-kpi-sub" id="out-savings">--</div>
+        </div>
+      </div>
+
+      <div class="rt-rail-card rt-budget-card">
+        <div class="rt-section-head">
+          <h2>{{- if $isEn -}}Latency Budget Breakdown (ms){{- else -}}端到端延迟预算拆解（毫秒）{{- end -}}</h2>
+          <span class="rt-date">P50 typical</span>
+        </div>
+        <div class="rt-bar-track" id="out-bar-track" aria-label="Latency breakdown bar"></div>
+        <div class="rt-bar-legend" id="out-bar-legend"></div>
+      </div>
+
+      <div class="rt-rail-card rt-breakdown-card">
+        <div class="rt-section-head">
+          <h2>{{- if $isEn -}}Cost Breakdown &amp; Sources{{- else -}}成本明细与定价来源{{- end -}}</h2>
+          <div class="rt-calc-share-btns">
+            <button type="button" class="rt-pill" id="btn-copy-link">
+              {{- if $isEn -}}Copy Share Link{{- else -}}复制配置链接{{- end -}}
+            </button>
+            <button type="button" class="rt-pill" id="btn-copy-md">
+              {{- if $isEn -}}Copy Markdown{{- else -}}复制 Markdown 摘要{{- end -}}
+            </button>
+          </div>
+        </div>
+        <div class="rt-table-wrap rt-calc-table-wrap">
+          <table class="rt-table">
+            <thead>
+              <tr>
+                <th>{{- if $isEn -}}Layer{{- else -}}模块{{- end -}}</th>
+                <th>{{- if $isEn -}}Selected Stack{{- else -}}已选方案{{- end -}}</th>
+                <th>{{- if $isEn -}}Latency{{- else -}}延迟贡献{{- end -}}</th>
+                <th>{{- if $isEn -}}Cost / min{{- else -}}单价 / 分钟{{- end -}}</th>
+                <th>{{- if $isEn -}}Monthly{{- else -}}月度成本{{- end -}}</th>
+              </tr>
+            </thead>
+            <tbody id="out-cost-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rt-band rt-sources-band" id="sources">
+    <div class="rt-rail-card rt-sources-card">
+      <div class="rt-section-head">
+        <h2>{{- if $isEn -}}Data Sources &amp; Methodology (Verified Dec 2026){{- else -}}数据来源与测算口径（核验于 2026-12）{{- end -}}</h2>
+        <span class="rt-date">{{- if $isEn -}}Transparent unit assumptions{{- else -}}公开标价 + 统一折算口径{{- end -}}</span>
+      </div>
+      <div class="rt-sources-grid">
+        <div class="rt-source-block">
+          <h3>{{- if $isEn -}}Official Pricing &amp; Benchmarks{{- else -}}官方定价与公开基准来源{{- end -}}</h3>
+          <ul class="rt-source-list">
+            <li><a href="https://livekit.com/pricing" target="_blank" rel="noopener noreferrer">LiveKit Cloud Pricing ↗</a> — {{ if $isEn }}Agent session ($0.01/min), OpenAI gpt-realtime-2.1 ($0.0676/min), 2.1-mini ($0.0216/min), Cartesia Sonic 3 ($0.03/min), LLM per-minute rates{{ else }}Agent 会话（$0.01/min）、OpenAI gpt-realtime-2.1（$0.0676/min）与 2.1-mini（$0.0216/min）、Cartesia Sonic 3（$0.03/min）及主流 LLM 按分钟折算价{{ end }}</li>
+            <li><a href="https://deepgram.com/pricing" target="_blank" rel="noopener noreferrer">Deepgram Pricing ↗</a> — {{ if $isEn }}Flux English ($0.0065/min) / Multilingual ($0.0078/min), Nova-3 Streaming ($0.0048–$0.0058/min){{ else }}Flux 英文（$0.0065/min）/ 多语种（$0.0078/min）、Nova-3 流式（$0.0048–$0.0058/min）{{ end }}</li>
+            <li><a href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener noreferrer">AssemblyAI Pricing ↗</a> — {{ if $isEn }}STT-3.7 Realtime Agent ($0.45/hr = $0.0075/min), TTS-1.1 (~90ms TTFA, $15/1M chars ≈ $0.009/min){{ else }}STT-3.7 Realtime Agent（$0.45/hr = $0.0075/min）、TTS-1.1（~90ms 首包，$15/1M 字符 ≈ $0.009/min）{{ end }}</li>
+            <li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API Pricing ↗</a> — {{ if $isEn }}gpt-realtime-2.1 audio token pricing ($32/1M input, $64/1M output){{ else }}gpt-realtime-2.1 音频 Token 标价（输入 $32/1M，输出 $64/1M）{{ end }}</li>
+            <li><a href="https://agnost.ai/blog/voice-ai-agent-cost-per-minute/" target="_blank" rel="noopener noreferrer">Agnost Voice Agent Cost Guide (Dec 2026) ↗</a> — {{ if $isEn }}Pipecat Cloud ($0.01/min), ElevenLabs Flash (~$0.016/min @ 400 chars/min), GPT-4.1-mini (~$0.005/min){{ else }}Pipecat Cloud（$0.01/min）、ElevenLabs Flash（按 400 字符/分钟约 $0.016/min）、GPT-4.1-mini（约 $0.005/min）{{ end }}</li>
+            <li><a href="https://www.cekura.ai/blogs/open-source-tts" target="_blank" rel="noopener noreferrer">Open-Source TTS Benchmarks ↗</a> &amp; <a href="https://cosyvoice.org/" target="_blank" rel="noopener noreferrer">CosyVoice ↗</a> &amp; <a href="https://www.multichats.ai/blog/gemini-4-live-what-changed-in-gemini-voice" target="_blank" rel="noopener noreferrer">Gemini 4 Live Review ↗</a> — {{ if $isEn }}Qwen3-TTS (97ms), CosyVoice 3 (150ms), Gemini 4 Live (~390ms TTFA){{ else }}Qwen3-TTS（97ms）、CosyVoice 3（150ms）、Gemini 4 Live（约 390ms 首包）实测参考{{ end }}</li>
+          </ul>
+        </div>
+        <div class="rt-source-block">
+          <h3>{{- if $isEn -}}Unit Conversion &amp; Latency Assumptions{{- else -}}折算公式与延迟假设说明{{- end -}}</h3>
+          <ul class="rt-source-list">
+            <li><strong>{{- if $isEn -}}Conversation density:{{- else -}}对话密度假设：{{- end -}}</strong> {{ if $isEn }}Assumes ~50% user / ~50% agent speech per active minute (~400 output characters/min for TTS, ~12K prompt + 200 output tokens/min for LLM).{{ else }}按每分钟人机各说约 50% 折算（TTS 约 400 字符/分钟；LLM 约 12K 输入 + 200 输出 tokens/分钟）。{{ end }}</li>
+            <li><strong>{{- if $isEn -}}Self-hosted GPU / CPU estimates:{{- else -}}自托管 GPU / CPU 估算：{{- end -}}</strong> {{ if $isEn }}Marked with "Self-Host Est."; reflects amortized L20/L40S GPU or CPU edge compute at medium production concurrency, excluding engineering ops.{{ else }}标有「自托管估算」的条目按中等并发下的 L20/L40S 卡时或边缘 CPU 摊销估算，不含研发与运维人力。{{ end }}</li>
+            <li><strong>{{- if $isEn -}}Telephony not included:{{- else -}}不含运营商电话线路费：{{- end -}}</strong> {{ if $isEn }}If connecting via PSTN/SIP (e.g. Twilio US local inbound), add ~$0.0085–$0.015/min on top.{{ else }}若接入传统电话网（如 Twilio / SIP 中继），需额外叠加约 $0.0085–$0.015/分钟线路费。{{ end }}</li>
+            <li><strong>{{- if $isEn -}}P50 vs. P95:{{- else -}}P50 与 P95 差异：{{- end -}}</strong> {{ if $isEn }}Latency bars represent typical P50 streaming turn-taking; cross-region hops or long tool calls will increase tail latency.{{ else }}延迟条展示典型 P50 流式首包耗时；跨洲链路、复杂 Function Call 或高并发排队会拉高 P95 尾延迟。{{ end }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{- partial "connect_band.html" (dict "lang" $lang) -}}
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.rt-calc-page');
+  if (!root) return;
+  var isEn = root.getAttribute('data-calc-lang') === 'en';
+
+  var TAG_OFFICIAL = isEn ? 'Official' : '官方标价';
+  var TAG_BENCH = isEn ? 'Benchmark' : '基准折算';
+  var TAG_SELFHOST = isEn ? 'Self-Host Est.' : '自托管估算';
+
+  var DATA = {
+    asr: [
+      { id: 'deepgram-flux-multi', name: 'Deepgram Flux (Multilingual)', ms: 110, cpm: 0.0078, tag: TAG_OFFICIAL, url: 'https://deepgram.com/pricing' },
+      { id: 'deepgram-flux', name: 'Deepgram Flux (English)', ms: 110, cpm: 0.0065, tag: TAG_OFFICIAL, url: 'https://deepgram.com/pricing' },
+      { id: 'deepgram-nova3', name: 'Deepgram Nova-3 Streaming (Multi)', ms: 150, cpm: 0.0058, tag: TAG_OFFICIAL, url: 'https://deepgram.com/pricing' },
+      { id: 'assemblyai-stt37', name: 'AssemblyAI STT-3.7 Realtime Agent', ms: 180, cpm: 0.0075, tag: TAG_OFFICIAL, url: 'https://www.assemblyai.com/pricing' },
+      { id: 'whisper-selfhost', name: isEn ? 'Self-Hosted Whisper / SenseVoice' : '自托管 Whisper / SenseVoice', ms: 140, cpm: 0.0018, tag: TAG_SELFHOST, url: 'https://github.com/chicogong' }
+    ],
+    llm: [
+      { id: 'gemini-3-flash', name: 'Google Gemini 3 Flash', ms: 185, cpm: 0.0020, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'gpt54-mini', name: 'OpenAI GPT-5.4 mini', ms: 210, cpm: 0.0030, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'deepseek-v41', name: 'DeepSeek-V4.1 Flash', ms: 230, cpm: 0.0011, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'gpt41-mini', name: 'OpenAI GPT-4.1-mini (~12K in/m)', ms: 210, cpm: 0.0050, tag: TAG_BENCH, url: 'https://agnost.ai/blog/voice-ai-agent-cost-per-minute/' }
+    ],
+    tts: [
+      { id: 'qwen3-tts', name: isEn ? 'Qwen3-TTS (Self-Hosted GPU)' : 'Qwen3-TTS（自托管 GPU）', ms: 97, cpm: 0.0035, tag: TAG_SELFHOST, url: 'https://www.cekura.ai/blogs/open-source-tts' },
+      { id: 'assemblyai-tts11', name: 'AssemblyAI TTS-1.1 Streaming', ms: 90, cpm: 0.0090, tag: TAG_OFFICIAL, url: 'https://www.assemblyai.com/pricing' },
+      { id: 'cosyvoice3', name: isEn ? 'CosyVoice 3 (Self-Hosted GPU)' : 'CosyVoice 3（自托管 GPU）', ms: 150, cpm: 0.0038, tag: TAG_SELFHOST, url: 'https://cosyvoice.org/' },
+      { id: 'elevenlabs-flash', name: 'ElevenLabs Flash v2.5 (~400 chars/m)', ms: 135, cpm: 0.0160, tag: TAG_BENCH, url: 'https://agnost.ai/blog/voice-ai-agent-cost-per-minute/' },
+      { id: 'cartesia-sonic3', name: 'Cartesia Sonic 3 / 3.6 API', ms: 95, cpm: 0.0300, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'pocket-tts', name: isEn ? 'Pocket TTS (Self-Hosted CPU)' : 'Pocket TTS（纯 CPU 边缘）', ms: 200, cpm: 0.0012, tag: TAG_SELFHOST, url: 'https://huggingface.co/' }
+    ],
+    turn: [
+      { id: 'smart-turn', name: 'Pipecat Smart Turn v3.2 / LiveKit Turn', ms: 120, cpm: 0.0005, tag: TAG_SELFHOST, url: 'https://docs.livekit.io/agents/' },
+      { id: 'vad-silence', name: isEn ? 'Classic Silence-Timeout VAD (400ms)' : '传统静音超时 VAD（400ms）', ms: 400, cpm: 0.0000, tag: TAG_SELFHOST, url: 'https://realtime-ai.chat/posts/' }
+    ],
+    e2e: [
+      { id: 'openai-rt-21', name: 'OpenAI gpt-realtime-2.1', ms: 360, cpm: 0.0676, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'openai-rt-mini', name: 'OpenAI gpt-realtime-2.1-mini', ms: 310, cpm: 0.0216, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'gemini-4-live', name: 'Gemini 4 Live (Native Audio)', ms: 390, cpm: 0.0350, tag: TAG_BENCH, url: 'https://www.multichats.ai/blog/gemini-4-live-what-changed-in-gemini-voice' }
+    ],
+    rtc: [
+      { id: 'livekit-cloud', name: 'LiveKit Cloud (Agent Session)', ms: 35, cpm: 0.0100, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
+      { id: 'pipecat-cloud', name: 'Pipecat Cloud (agent-1x)', ms: 40, cpm: 0.0100, tag: TAG_BENCH, url: 'https://agnost.ai/blog/voice-ai-agent-cost-per-minute/' },
+      { id: 'selfhost-rtc', name: isEn ? 'Self-Hosted LiveKit / WebSocket' : '自建 LiveKit / WebSocket', ms: 30, cpm: 0.0025, tag: TAG_SELFHOST, url: 'https://github.com/livekit/livekit' }
+    ]
+  };
+
+  var COLORS = {
+    net: '#64748b',
+    turn: '#0ea5e9',
+    asr: '#14b8a6',
+    llm: '#f59e0b',
+    tts: '#8b5cf6',
+    e2e: '#1ea894'
+  };
+
+  var PRESETS = {
+    'selfhost-fast': { mode: 'cascaded', asr: 'deepgram-flux', llm: 'gemini-3-flash', tts: 'qwen3-tts', turn: 'smart-turn', rtc: 'livekit-cloud' },
+    'managed-balanced': { mode: 'cascaded', asr: 'assemblyai-stt37', llm: 'gpt54-mini', tts: 'assemblyai-tts11', turn: 'smart-turn', rtc: 'livekit-cloud' },
+    'openai-realtime': { mode: 'e2e', e2e: 'openai-rt-21', rtc: 'livekit-cloud' },
+    'cn-dialect': { mode: 'cascaded', asr: 'deepgram-nova3', llm: 'deepseek-v41', tts: 'cosyvoice3', turn: 'smart-turn', rtc: 'selfhost-rtc' }
+  };
+
+  var state = {
+    mode: 'cascaded',
+    asr: 'deepgram-flux',
+    llm: 'gemini-3-flash',
+    tts: 'qwen3-tts',
+    turn: 'smart-turn',
+    e2e: 'openai-rt-21',
+    rtc: 'livekit-cloud',
+    minutes: 50000,
+    rtt: 45
+  };
+
+  function populate(id, list) {
+    var el = document.getElementById(id);
+    el.innerHTML = '';
+    list.forEach(function (item) {
+      var opt = document.createElement('option');
+      opt.value = item.id;
+      opt.textContent = item.name + ' (~' + item.ms + 'ms · $' + item.cpm.toFixed(4) + '/m)';
+      el.appendChild(opt);
+    });
+  }
+
+  populate('sel-asr', DATA.asr);
+  populate('sel-llm', DATA.llm);
+  populate('sel-tts', DATA.tts);
+  populate('sel-turn', DATA.turn);
+  populate('sel-e2e', DATA.e2e);
+  populate('sel-rtc', DATA.rtc);
+
+  function byId(list, id) {
+    return list.find(function (x) { return x.id === id; }) || list[0];
+  }
+
+  function syncInputs() {
+    document.getElementById('sel-asr').value = state.asr;
+    document.getElementById('sel-llm').value = state.llm;
+    document.getElementById('sel-tts').value = state.tts;
+    document.getElementById('sel-turn').value = state.turn;
+    document.getElementById('sel-e2e').value = state.e2e;
+    document.getElementById('sel-rtc').value = state.rtc;
+    document.getElementById('inp-minutes').value = state.minutes;
+    document.getElementById('inp-rtt').value = state.rtt;
+
+    document.getElementById('calc-cascaded-fields').style.display = state.mode === 'cascaded' ? 'block' : 'none';
+    document.getElementById('calc-e2e-fields').style.display = state.mode === 'e2e' ? 'block' : 'none';
+    document.querySelectorAll('[data-mode]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-mode') === state.mode);
+    });
+  }
+
+  function fmtMoney(n) {
+    if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+    return '$' + n.toFixed(2);
+  }
+
+  var lastSummaryMd = '';
+
+  function render() {
+    document.getElementById('val-minutes').textContent = Number(state.minutes).toLocaleString('en-US') + ' min';
+    document.getElementById('val-rtt').textContent = state.rtt + ' ms';
+
+    var rtc = byId(DATA.rtc, state.rtc);
+    var rows = [];
+    var segments = [];
+    var netMs = Number(state.rtt) + rtc.ms;
+
+    if (state.mode === 'cascaded') {
+      var asr = byId(DATA.asr, state.asr);
+      var llm = byId(DATA.llm, state.llm);
+      var tts = byId(DATA.tts, state.tts);
+      var turn = byId(DATA.turn, state.turn);
+
+      segments = [
+        { key: 'net', label: isEn ? 'Network + RTC' : '网络 + RTC', ms: netMs, color: COLORS.net },
+        { key: 'turn', label: isEn ? 'Turn / VAD' : '判停 / VAD', ms: turn.ms, color: COLORS.turn },
+        { key: 'asr', label: 'ASR', ms: asr.ms, color: COLORS.asr },
+        { key: 'llm', label: 'LLM TTFT', ms: llm.ms, color: COLORS.llm },
+        { key: 'tts', label: 'TTS TTFA', ms: tts.ms, color: COLORS.tts }
+      ];
+      rows = [
+        { layer: 'ASR', item: asr },
+        { layer: 'LLM', item: llm },
+        { layer: 'TTS', item: tts },
+        { layer: isEn ? 'Turn' : '判停', item: turn },
+        { layer: 'RTC', item: rtc, extraMs: Number(state.rtt) }
+      ];
+    } else {
+      var e2e = byId(DATA.e2e, state.e2e);
+      segments = [
+        { key: 'net', label: isEn ? 'Network + RTC' : '网络 + RTC', ms: netMs, color: COLORS.net },
+        { key: 'e2e', label: isEn ? 'Native S2S Inference' : '原生端到端推理', ms: e2e.ms, color: COLORS.e2e }
+      ];
+      rows = [
+        { layer: isEn ? 'Native S2S' : '端到端模型', item: e2e },
+        { layer: 'RTC', item: rtc, extraMs: Number(state.rtt) }
+      ];
+    }
+
+    var totalMs = segments.reduce(function (s, x) { return s + x.ms; }, 0);
+    var totalCpm = rows.reduce(function (s, r) { return s + r.item.cpm; }, 0);
+    var monthly = totalCpm * Number(state.minutes);
+    var baselineMonthly = (0.0676 + 0.01) * Number(state.minutes); // OpenAI gpt-realtime-2.1 + LiveKit Cloud
+    var diffPct = Math.round((1 - monthly / baselineMonthly) * 100);
+
+    document.getElementById('out-latency').textContent = totalMs + ' ms';
+    var badge = document.getElementById('out-latency-badge');
+    if (totalMs <= 550) {
+      badge.textContent = isEn ? 'Human-like turn-taking (<550ms)' : '近似人类停顿体感（<550ms）';
+      badge.className = 'rt-kpi-badge is-good';
+    } else if (totalMs <= 800) {
+      badge.textContent = isEn ? 'Responsive production tier' : '流畅生产可用区间（550–800ms）';
+      badge.className = 'rt-kpi-badge is-ok';
+    } else {
+      badge.textContent = isEn ? 'Noticeable pause (>800ms)' : '存在可感知停顿（>800ms）';
+      badge.className = 'rt-kpi-badge is-warn';
+    }
+
+    document.getElementById('out-cpm').textContent = '$' + totalCpm.toFixed(4);
+    document.getElementById('out-cpm-sub').textContent = isEn
+      ? ('$' + (totalCpm * 60).toFixed(2) + ' / active hour')
+      : ('折合 $' + (totalCpm * 60).toFixed(2) + ' / 活跃小时');
+
+    document.getElementById('out-monthly').textContent = fmtMoney(monthly);
+    var savEl = document.getElementById('out-savings');
+    if (diffPct > 3) {
+      savEl.textContent = isEn
+        ? ('~' + diffPct + '% cheaper than gpt-realtime-2.1')
+        : ('比 gpt-realtime-2.1 省约 ' + diffPct + '%');
+    } else if (diffPct < -3) {
+      savEl.textContent = isEn
+        ? ('~' + Math.abs(diffPct) + '% above gpt-realtime-2.1')
+        : ('高于 gpt-realtime-2.1 约 ' + Math.abs(diffPct) + '%');
+    } else {
+      savEl.textContent = isEn ? 'Baseline managed S2S tier' : '端到端商用基准档位';
+    }
+
+    var track = document.getElementById('out-bar-track');
+    var legend = document.getElementById('out-bar-legend');
+    track.innerHTML = '';
+    legend.innerHTML = '';
+    segments.forEach(function (seg) {
+      var pct = (seg.ms / totalMs) * 100;
+      var div = document.createElement('div');
+      div.className = 'rt-bar-seg';
+      div.style.width = pct.toFixed(2) + '%';
+      div.style.background = seg.color;
+      div.title = seg.label + ': ' + seg.ms + 'ms';
+      track.appendChild(div);
+
+      var item = document.createElement('span');
+      item.className = 'rt-legend-item';
+      item.innerHTML = '<i style="background:' + seg.color + '"></i>' + seg.label + ' <b>' + seg.ms + 'ms</b>';
+      legend.appendChild(item);
+    });
+
+    var tbody = document.getElementById('out-cost-rows');
+    tbody.innerHTML = '';
+    var mdLines = [
+      '### Voice AI Stack Estimate (' + (isEn ? 'realtime-ai.chat/en/calculator' : 'realtime-ai.chat/calculator') + ')',
+      '- **Est. E2E Latency**: `' + totalMs + ' ms`',
+      '- **Unit Cost**: `$' + totalCpm.toFixed(4) + '/min` · **Monthly (' + Number(state.minutes).toLocaleString('en-US') + ' min)**: `' + fmtMoney(monthly) + '`',
+      ''
+    ];
+
+    rows.forEach(function (r) {
+      var msVal = r.item.ms + (r.extraMs || 0);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="rt-tag">' + r.layer + '</span></td>' +
+        '<td><a class="rt-vendor-link" href="' + r.item.url + '" target="_blank" rel="noopener noreferrer">' + r.item.name + ' ↗</a> <span class="rt-price-tag">' + r.item.tag + '</span></td>' +
+        '<td><code>' + msVal + ' ms</code></td>' +
+        '<td><code>$' + r.item.cpm.toFixed(4) + '</code></td>' +
+        '<td><strong>' + fmtMoney(r.item.cpm * Number(state.minutes)) + '</strong></td>';
+      tbody.appendChild(tr);
+      mdLines.push('- **' + r.layer + '**: ' + r.item.name + ' (' + msVal + 'ms, $' + r.item.cpm.toFixed(4) + '/min · ' + r.item.tag + ')');
+    });
+    lastSummaryMd = mdLines.join('\n');
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  ['mode', 'asr', 'llm', 'tts', 'turn', 'e2e', 'rtc'].forEach(function (k) {
+    if (params.get(k)) state[k] = params.get(k);
+  });
+  if (params.get('min')) state.minutes = Math.min(500000, Math.max(1000, parseInt(params.get('min'), 10) || 50000));
+  if (params.get('rtt')) state.rtt = Math.min(200, Math.max(15, parseInt(params.get('rtt'), 10) || 45));
+
+  syncInputs();
+  render();
+
+  document.querySelectorAll('[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mode = btn.getAttribute('data-mode');
+      syncInputs();
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = PRESETS[btn.getAttribute('data-preset')];
+      if (!p) return;
+      Object.assign(state, p);
+      document.querySelectorAll('[data-preset]').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      syncInputs();
+      render();
+    });
+  });
+
+  ['asr', 'llm', 'tts', 'turn', 'e2e', 'rtc'].forEach(function (k) {
+    document.getElementById('sel-' + k).addEventListener('change', function (e) {
+      state[k] = e.target.value;
+      render();
+    });
+  });
+
+  document.getElementById('inp-minutes').addEventListener('input', function (e) {
+    state.minutes = Number(e.target.value);
+    render();
+  });
+
+  document.getElementById('inp-rtt').addEventListener('input', function (e) {
+    state.rtt = Number(e.target.value);
+    render();
+  });
+
+  function flashBtn(btn, msg) {
+    var orig = btn.textContent;
+    btn.textContent = msg;
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  }
+
+  document.getElementById('btn-copy-link').addEventListener('click', function () {
+    var q = new URLSearchParams({
+      mode: state.mode, asr: state.asr, llm: state.llm, tts: state.tts,
+      turn: state.turn, e2e: state.e2e, rtc: state.rtc, min: state.minutes, rtt: state.rtt
+    });
+    var shareUrl = window.location.origin + window.location.pathname + '?' + q.toString();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl).then(function () {
+        flashBtn(document.getElementById('btn-copy-link'), isEn ? 'Link Copied!' : '已复制链接');
+      });
+    }
+  });
+
+  document.getElementById('btn-copy-md').addEventListener('click', function () {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(lastSummaryMd).then(function () {
+        flashBtn(document.getElementById('btn-copy-md'), isEn ? 'Markdown Copied!' : '已复制摘要');
+      });
+    }
+  });
+})();
+</script>
