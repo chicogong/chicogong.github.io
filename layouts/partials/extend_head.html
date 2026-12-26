@@ -1,4 +1,4 @@
-{{- if .IsHome -}}
+{{- if or .IsHome (eq .RelPermalink "/radar/") -}}
 <link rel="preload" as="image" href="/images/voice-radar-hero.webp" fetchpriority="high">
 {{- end -}}
 {{- if or .IsHome (eq .RelPermalink "/radar/") -}}
@@ -47,6 +47,7 @@
 </script>
 {{- end -}}
 {{- if .Page.Store.Get "hasMermaid" -}}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {

@@ -205,3 +205,18 @@ pre code {
   color: var(--brand, #1ea894);
   border-color: var(--brand-line, rgba(30, 168, 148, 0.28));
 }
+
+.post-content img {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
