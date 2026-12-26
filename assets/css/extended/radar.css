@@ -1266,3 +1266,38 @@ body:has(.rt-radar-page) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Stack Comparison Pages ---------- */
+.rt-compare-hero {
+  grid-template-columns: 1fr;
+}
+
+.rt-compare-body {
+  margin-bottom: 36px;
+  padding: 28px 32px;
+}
+
+.rt-compare-body h2:first-child {
+  margin-top: 0;
+}
+
+.rt-compare-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 13.5px;
+}
+
+.rt-compare-body th,
+.rt-compare-body td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rt-compare-body th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}

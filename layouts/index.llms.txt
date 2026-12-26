@@ -1,46 +1,50 @@
-# Realtime AI — Voice AI Radar & Engineering Notes
+# Realtime AI — Voice AI Radar, Cost & Latency Estimator & Engineering Notes
 
-> 每周更新的实时语音 AI 雷达（Voice AI Radar）、端到端语音延迟基准速查表与 Voice AI 工程归档笔记。作者 Chico Gong。持续更新的主博客在 https://blog.aimake.cc 。
+> Weekly curated Voice AI Radar, verified 2026 Voice Agent latency & cost estimator (ZH & EN), stack comparisons, and Voice AI engineering archive by Chico Gong (宫浩然). Main engineering blog: https://blog.aimake.cc
 
-站点: {{ site.BaseURL }}
+Site: {{ site.BaseURL }}
 {{- with site.Params.description }}
-定位: {{ . }}
+Description: {{ . }}
 {{- end }}
 {{- with hugo.Data.voice_radar }}
-Radar 更新日期: {{ .updated_at }}（维护者: {{ .maintainer }}）
+Radar Updated: {{ .updated_at }} (Maintainer: {{ .maintainer_en | default .maintainer }})
 
-## Voice AI Latency Benchmark Matrix (/radar/)
+## Interactive Tools & Bilingual Hubs
+- [English Voice AI Radar Hub]({{ "en/" | absURL }}): Weekly English dispatches, latency matrix, and stack comparisons
+- [Voice AI Cost & Latency Estimator (EN)]({{ "en/calculator/" | absURL }}): Interactive cascaded vs. native S2S latency budget and monthly cost calculator (verified 2026-12 public pricing)
+- [语音 AI 延迟与成本估算器 (ZH)]({{ "calculator/" | absURL }}): 实时对比级联管线与端到端语音 API 的毫秒级延迟与月度账单
+- [Voice AI Radar (ZH)]({{ "radar/" | absURL }}): 每周精选端到端语音、TTS、ASR、RTC/打断与开源框架动态及延迟速查表
+
+## Stack Comparisons (EN)
+- [LiveKit Agents vs Pipecat (2026)]({{ "en/compare/livekit-vs-pipecat/" | absURL }}): Architecture, cloud pricing ($0.01/min), SIP/WebRTC, and turn detection
+- [Qwen3-TTS vs CosyVoice 3 (2026)]({{ "en/compare/qwen3-tts-vs-cosyvoice-3/" | absURL }}): Sub-150ms streaming TTFA, Chinese dialects, Apache 2.0 licensing, and self-hosting
+- [OpenAI gpt-realtime-2.1 vs Gemini 4 Live (2026)]({{ "en/compare/openai-realtime-vs-gemini-live/" | absURL }}): Native speech-to-speech latency, per-minute economics, and SIP/MCP support
+- [Deepgram Flux vs AssemblyAI STT-3.7 Realtime (2026)]({{ "en/compare/deepgram-flux-vs-assemblyai/" | absURL }}): Conversational streaming ASR pricing, multilingual support, and turn boundaries
+
+## Voice AI Latency Benchmark Matrix
 | Model / Framework | Category | Latency | License | Best For |
 | --- | --- | --- | --- | --- |
 {{- range .stack_matrix }}
-| {{ .name }} | {{ .category }} | {{ .latency }} | {{ .license }} | {{ .best_for }} |
+| {{ .name }} | {{ .category_en | default .category }} | {{ .latency_en | default .latency }} | {{ .license_en | default .license }} | {{ .best_for_en | default .best_for }} |
 {{- end }}
 
-## Latest Voice AI Radar Dispatches ({{ "radar/" | absURL }})
+## Latest Voice AI Radar Dispatches
 {{- range .items }}
-- [{{ .date }}] [{{ .category }}] {{ .title }} ({{ delimit .metrics " · " }}) — {{ .verdict }} | Source: {{ .source_name }} ({{ .url }})
+- [{{ .date }}] [{{ .category_en | default .category }}] {{ .title_en | default .title }} ({{ delimit (.metrics_en | default .metrics) " · " }}) — {{ .verdict_en | default .verdict }} | Source: {{ .source_name }} ({{ .url }})
 {{- end }}
 {{- end }}
 
-## 技术归档文章 (/posts/)
+## Historical Engineering Archive (/posts/)
 {{- range (sort (where site.RegularPages "Section" "posts") "Date" "desc") }}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{- end }}
 
-## 站内主要页面
-- [Voice AI Radar 实时语音雷达]({{ "radar/" | absURL }}): 每周精选端到端语音、TTS、ASR、RTC/打断与开源框架动态及延迟速查表
-- [作品 / 开源项目]({{ "projects/" | absURL }}): Chico 开发的工具与项目
-- [关于]({{ "about/" | absURL }})
-- [全部归档文章]({{ "posts/" | absURL }})
-
-## Chico Gong 主站点与产品矩阵
-- 个人主页 (Chico Gong): https://chico.aimake.cc
-- 主博客 (Chico Notes): https://blog.aimake.cc
-- 本地隐私工具馆 (AI.Done): https://aidone.cc
+## Chico Gong Ecosystem
+- Personal Homepage: https://chico.aimake.cc
+- Main Blog (Chico Notes): https://blog.aimake.cc
+- Local-First Utility Hub (AI.Done): https://aidone.cc
 - Aimake Studio: https://aimake.cc
 - WorkDeck: https://products.aimake.cc/workdeck/
-- 《图解 Agent 系统》: https://books.aimake.cc
-- 产品合集: https://products.aimake.cc
-- 视频画廊: https://media.aimake.cc
-- 在线工具集: https://tools.realtime-ai.chat
+- Visual Guide to Agent Systems: https://books.aimake.cc
+- Products Hub: https://products.aimake.cc
 - GitHub: https://github.com/chicogong
