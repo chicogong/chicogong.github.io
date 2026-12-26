@@ -1,3 +1,7 @@
+@view-transition {
+  navigation: auto;
+}
+
 /* Lean PaperMod Typography & Article Enhancements */
 :root {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
@@ -219,4 +223,24 @@ pre code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.rt-copy-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 999;
+}
+.rt-copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
