@@ -1,5 +1,5 @@
 ---
-title: "Voice Agent架构：从语音输入到智能响应"
+title: "Voice Agent 系统架构：把 ASR、LLM、TTS 和打断串成一条低延迟流水线"
 slug: voice-agent-architecture
 description: "拆解生产级 Voice Agent 的五层实时链路：WebRTC 传输、VAD/ASR 感知、话权与打断状态机、流式 LLM 编排与分段 TTS 合成，并给出端到端延迟预算。"
 date: 2026-01-14T10:00:00+08:00
@@ -13,6 +13,9 @@ excerpt: "把 ASR、LLM、TTS 串起来只需要一下午，但真做到像人�
 很多团队第一次做实时语音助手，觉得公式很简单：`ASR + LLM + TTS`。但真把 Demo 放到电话或 WebRTC 通话里实测，马上会遇到三个让人抓狂的问题：每次说完要傻等 2.5 秒对方才开口；用户念号码稍微喘口气，Agent 就迫不及待抢话；用户中途插嘴说“等一下”，声音停了但下一轮对话历史里还留着刚才根本没播出来的半段话。
 
 语音交互和文本聊天的工程约束完全不同。要把 Voice Agent 做到接近真人的对话体感，必须围绕**端到端延迟预算**和**可取消的流式状态机**来设计架构。
+
+
+![Voice Agent 流式低延迟管线与 Barge-in 并发取消架构](/images/diagrams/voice-agent-pipeline.svg)
 
 ## 一、五层解耦的实时语音链路
 

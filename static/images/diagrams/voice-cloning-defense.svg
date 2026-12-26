@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-label="声音克隆双路线与三道反伪造防线架构图">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="348" rx="16" fill="#f8faf9" stroke="#dbe5e2" stroke-width="1.5"/>
+  <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#0f172a">声音克隆两条工程路线与三道反伪造防线</text>
+  <text x="32" y="58" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#64748b">Voice Cloning Architecture &amp; Anti-Spoofing Defense Pipeline</text>
+
+  <!-- Left: Two Cloning Routes -->
+  <rect x="32" y="80" width="410" height="106" rx="12" fill="#ffffff" stroke="#1ea894" stroke-width="1.6"/>
+  <text x="52" y="106" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f766e">路线 A：零样本即时克隆（Zero-Shot / In-Context）</text>
+  <text x="52" y="128" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">输入：5–30s 清晰干声 → VAD 裁切 + SNR 质检</text>
+  <text x="52" y="148" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">机制：Speaker Embedding 或离散声学 Token Prompt 续写</text>
+  <text x="52" y="170" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#64748b">秒级上线 · 适合多语种配音 / 播客局部勘误</text>
+
+  <rect x="32" y="204" width="410" height="112" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="52" y="230" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">路线 B：定向微调（LoRA / 全量微调）</text>
+  <text x="52" y="252" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">输入：30 分钟–数小时录音棚多情绪干声 + 文本对齐</text>
+  <text x="52" y="272" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#334155">机制：微调声学模型 / Flow Matching 解码器权重</text>
+  <text x="52" y="294" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#64748b">长篇音色极稳 · 适合品牌客服 / 有声书专属 IP</text>
+
+  <!-- Connecting arrow -->
+  <line x1="442" y1="198" x2="482" y2="198" stroke="#0f766e" stroke-width="2" marker-end="url(#a2)"/>
+
+  <!-- Right: 3 Defense Gates -->
+  <rect x="488" y="80" width="400" height="236" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+  <text x="508" y="108" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#0f766e">平台侧必须落地的三道安全防线</text>
+
+  <rect x="508" y="122" width="360" height="54" rx="8" fill="#ffffff" stroke="#ccfbf1" stroke-width="1.2"/>
+  <text x="522" y="143" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">① 采集期动态口令 + 活体反合成检测</text>
+  <text x="522" y="163" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">禁止传 MP3 克隆 · 实时朗读随机口令 + ASVspoof 频谱判别</text>
+
+  <rect x="508" y="186" width="360" height="54" rx="8" fill="#ffffff" stroke="#ccfbf1" stroke-width="1.2"/>
+  <text x="522" y="207" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">② 合成期嵌入不可感知音频水印</text>
+  <text x="522" y="227" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">AudioSeal / WavMark 采样级水印 · 抗重编码与轻量降噪</text>
+
+  <rect x="508" y="250" width="360" height="54" rx="8" fill="#ffffff" stroke="#ccfbf1" stroke-width="1.2"/>
+  <text x="522" y="271" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">③ 授权绑定 + 高敏话术审计风控</text>
+  <text x="522" y="291" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">文本哈希落盘 · 转账/验证码/高管冒充触发限流或复核</text>
+</svg>

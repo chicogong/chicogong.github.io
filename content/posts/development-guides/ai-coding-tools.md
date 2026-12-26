@@ -1,5 +1,5 @@
 ---
-title: "AI编程助手怎么选？Copilot vs Cursor vs Claude Code"
+title: "Copilot、Cursor 与 Claude Code 实测：三种工作流怎么搭"
 slug: ai-coding-tools
 description: "从日常补全、跨文件重构到终端全自动代理，实测对比 GitHub Copilot、Cursor 和 Claude Code 的能力边界与组合用法。"
 date: 2026-01-15T10:00:00+08:00

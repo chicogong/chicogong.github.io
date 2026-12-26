@@ -1,5 +1,5 @@
 ---
-title: "RAG实战：让AI不再胡说八道"
+title: "RAG 上线踩坑录：怎么把胡说八道压下去"
 slug: rag-practical-guide
 description: "拆解生产级 RAG 的真实链路：文档切块、混合检索、元数据权限过滤、重排、引用锚定与离线回归评测，避开 Naive RAG 的常见坑。"
 date: 2026-01-12T10:00:00+08:00

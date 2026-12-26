@@ -1,5 +1,5 @@
 ---
-title: "Claude Code 上手笔记：终端 Agent 工作流与使用边界"
+title: "把 Claude Code 用顺手：终端闭环、worktree 隔离与成本控制"
 description: "整理 Claude Code 在终端环境下的实际用法：多文件修改、命令执行与测试闭环、CLAUDE.md 规范配置，以及权限与 Token 成本控制。"
 slug: claude-code-deep-dive
 date: 2026-01-13T10:00:00+08:00

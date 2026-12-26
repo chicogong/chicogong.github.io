@@ -1,5 +1,5 @@
 ---
-title: "Claude Code 进阶配置：MCP、Hooks、SubAgent 与项目规范"
+title: "Claude Code 工程化配置：用 Hooks 兜底门禁，用 SubAgent 隔绝脏上下文"
 description: "梳理 Claude Code 的四项进阶扩展能力：通过 MCP 接入外部数据源、用 Hooks 固定门禁检查、合理拆分 SubAgent 与维护 CLAUDE.md。"
 slug: claude-code-advanced-features
 date: 2025-12-26T10:00:00+08:00
@@ -13,6 +13,9 @@ categories: ["开发指南"]
 如果只把 Claude Code 当成命令行里的聊天框用，仓库稍微大一点就会撞上三个瓶颈：查不到外部系统的实时状态（数据库、Issue、日志）、每次改完都得手动催它跑格式化和单测、会话拉长后它开始遗忘仓库里的硬规矩。
 
 Claude Code 提供的四套扩展机制——**MCP**、**Hooks**、**SubAgent** 和 **`CLAUDE.md` / Slash Commands**——分别把这几个问题从“靠嘴提醒”变成“靠机制约束”。
+
+
+![Claude Code 四套扩展机制协作闭环](/images/diagrams/claude-code-hooks-loop.svg)
 
 ## 1. MCP：按需接入只读上下文，严控工具数量
 
