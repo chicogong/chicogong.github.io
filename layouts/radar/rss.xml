@@ -1,0 +1,26 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }} · Realtime AI</title>
+    <link>{{ .Permalink }}</link>
+    <description>每周更新的实时语音 AI 雷达（Voice AI Radar）：TTS、ASR、端到端语音、RTC 与开源框架最新发布</description>
+    <language>{{ site.Language.LanguageCode }}</language>
+    {{- with site.Data.voice_radar.updated_at }}
+    <lastBuildDate>{{ (time.AsTime .).Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range site.Data.voice_radar.items }}
+    {{- $dt := time.AsTime .date }}
+    <item>
+      <title>[{{ .category }}] {{ .title }}</title>
+      <link>{{ "radar/" | absURL }}#{{ .id }}</link>
+      <pubDate>{{ $dt.Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</pubDate>
+      <author>Chico Gong</author>
+      <guid>{{ "radar/" | absURL }}#{{ .id }}</guid>
+      <description>{{ .verdict }}{{ with .source_name }}（来源：{{ . }}）{{ end }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

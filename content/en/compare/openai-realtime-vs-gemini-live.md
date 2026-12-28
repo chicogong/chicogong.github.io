@@ -1,4 +1,6 @@
 ---
+date: 2026-12-26
+lastmod: 2026-12-28
 title: "OpenAI gpt-realtime-2.1 vs Gemini 4 Live (2027): Latency, Pricing & Trade-offs"
 description: "Native speech-to-speech comparison of OpenAI gpt-realtime-2.1 (and 2.1-mini) vs Google Gemini 4 Live: first-audio latency, per-minute cost, SIP telephony, and live translation."
 layout: "compare"

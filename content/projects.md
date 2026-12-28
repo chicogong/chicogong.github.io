@@ -1,4 +1,5 @@
 ---
+date: 2026-12-28
 title: "作品"
 url: "/projects/"
 hidemeta: true
