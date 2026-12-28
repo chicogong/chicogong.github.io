@@ -16,10 +16,10 @@ Radar Updated: {{ .updated_at }} (Maintainer: {{ .maintainer_en | default .maint
 - [Voice AI Radar (ZH)]({{ "radar/" | absURL }}): 每周精选端到端语音、TTS、ASR、RTC/打断与开源框架动态及延迟速查表
 
 ## Stack Comparisons (EN)
-- [LiveKit Agents vs Pipecat (2026)]({{ "en/compare/livekit-vs-pipecat/" | absURL }}): Architecture, cloud pricing ($0.01/min), SIP/WebRTC, and turn detection
-- [Qwen3-TTS vs CosyVoice 3 (2026)]({{ "en/compare/qwen3-tts-vs-cosyvoice-3/" | absURL }}): Sub-150ms streaming TTFA, Chinese dialects, Apache 2.0 licensing, and self-hosting
-- [OpenAI gpt-realtime-2.1 vs Gemini 4 Live (2026)]({{ "en/compare/openai-realtime-vs-gemini-live/" | absURL }}): Native speech-to-speech latency, per-minute economics, and SIP/MCP support
-- [Deepgram Flux vs AssemblyAI STT-3.7 Realtime (2026)]({{ "en/compare/deepgram-flux-vs-assemblyai/" | absURL }}): Conversational streaming ASR pricing, multilingual support, and turn boundaries
+- [LiveKit Agents vs Pipecat (2027)]({{ "en/compare/livekit-vs-pipecat/" | absURL }}): Architecture, cloud pricing ($0.01/min), SIP/WebRTC, and turn detection
+- [Qwen3-TTS vs CosyVoice 3 (2027)]({{ "en/compare/qwen3-tts-vs-cosyvoice-3/" | absURL }}): Sub-150ms streaming TTFA, Chinese dialects, Apache 2.0 licensing, and self-hosting
+- [OpenAI gpt-realtime-2.1 vs Gemini 4 Live (2027)]({{ "en/compare/openai-realtime-vs-gemini-live/" | absURL }}): Native speech-to-speech latency, per-minute economics, and SIP/MCP support
+- [Deepgram Flux vs AssemblyAI STT-3.7 Realtime (2027)]({{ "en/compare/deepgram-flux-vs-assemblyai/" | absURL }}): Conversational streaming ASR pricing, multilingual support, and turn boundaries
 
 ## Voice AI Latency Benchmark Matrix
 | Model / Framework | Category | Latency | License | Best For |
