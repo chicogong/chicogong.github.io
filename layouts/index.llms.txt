@@ -1,6 +1,6 @@
 # Realtime AI — Voice AI Radar, Cost & Latency Estimator & Engineering Notes
 
-> Weekly curated Voice AI Radar, verified 2026 Voice Agent latency & cost estimator (ZH & EN), stack comparisons, and Voice AI engineering archive by Chico Gong (宫浩然). Main engineering blog: https://blog.aimake.cc
+> Weekly curated Voice AI Radar, verified Voice Agent latency & cost estimator (ZH & EN), stack comparisons, and Voice AI engineering archive by Chico Gong (宫浩然). Main engineering blog: https://blog.aimake.cc
 
 Site: {{ site.BaseURL }}
 {{- with site.Params.description }}
