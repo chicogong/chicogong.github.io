@@ -1,5 +1,5 @@
 ---
-title: "LiveKit Agents vs Pipecat (2026): Architecture, Cloud Pricing & Turn Detection"
+title: "LiveKit Agents vs Pipecat (2027): Architecture, Cloud Pricing & Turn Detection"
 description: "Production comparison of LiveKit Agents 1.9 and Pipecat 1.18 for real-time Voice AI: WebRTC/SIP transport, $0.01/min cloud hosting, Smart Turn detection, and OpenTelemetry."
 layout: "compare"
 verified: "2026-12"

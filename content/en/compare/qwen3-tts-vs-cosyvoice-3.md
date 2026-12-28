@@ -1,5 +1,5 @@
 ---
-title: "Qwen3-TTS vs CosyVoice 3 (2026): Latency, Dialects & Self-Hosting"
+title: "Qwen3-TTS vs CosyVoice 3 (2027): Latency, Dialects & Self-Hosting"
 description: "Comparing Qwen3-TTS (0.6B/1.7B) and CosyVoice 3 (0.5B) for self-hosted real-time Voice Agents: 97ms vs 150ms TTFA, Apache 2.0 terms, Chinese dialect coverage, and GPU cost."
 layout: "compare"
 verified: "2026-12"
