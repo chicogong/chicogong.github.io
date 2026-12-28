@@ -1,0 +1,40 @@
+{{- $pages := where site.RegularPages "Date.Year" "gt" 2000 -}}
+{{- $pages = where $pages "Layout" "ne" "search" -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{- $pages = $pages | first $limit -}}{{- end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>{{ site.Language.LanguageCode }}</language>
+    {{- with site.Data.voice_radar.updated_at }}
+    <lastBuildDate>{{ (time.AsTime .).Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range site.Data.voice_radar.items }}
+    {{- $dt := time.AsTime .date }}
+    <item>
+      <title>[Voice AI Radar · {{ .category }}] {{ .title }}</title>
+      <link>{{ "radar/" | absURL }}#{{ .id }}</link>
+      <pubDate>{{ $dt.Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</pubDate>
+      <author>Chico Gong</author>
+      <guid>{{ "radar/" | absURL }}#{{ .id }}</guid>
+      <description>{{ .verdict }}{{ with .source_name }}（来源：{{ . }}）{{ end }}</description>
+    </item>
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <author>{{ site.Params.author | default "Chico Gong" }}</author>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ with .Description }}{{ . | html }}{{ else }}{{ .Summary | html }}{{ end }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

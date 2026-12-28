@@ -1,7 +1,7 @@
 baseURL = "https://realtime-ai.chat/"
 languageCode = "zh-cn"
 defaultContentLanguage = "zh"
-title = "Realtime AI"
+title = "Realtime AI · 实时语音 AI 雷达与延迟基准"
 theme = "PaperMod"
 
 enableRobotsTXT = true

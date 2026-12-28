@@ -1,4 +1,6 @@
 ---
+date: 2026-12-26
+lastmod: 2026-12-28
 title: "Deepgram Flux vs AssemblyAI STT-3.7 Realtime (2027): Voice Agent ASR Compared"
 description: "Comparing Deepgram Flux v1.5 and AssemblyAI STT-3.7 Realtime Agent for streaming Voice AI: per-minute pricing, 32-language support, turn boundaries, and diarization."
 layout: "compare"
