@@ -40,7 +40,7 @@ description: "Chico 开发的开源工具与项目 —— 实时语音 AI、AI �
       <a class="proj-name" href="https://books.aimake.cc" target="_blank" rel="noopener">《图解 Agent 系统》</a>
       <a class="proj-demo" href="https://books.aimake.cc" target="_blank" rel="noopener">books.aimake.cc ↗</a>
     </div>
-    <p class="proj-desc">免费开源中文图解技术书 —— 52 组 Excalidraw 矢量图、固定 Commit 源码锚定与 7 组零依赖交互实验台。</p>
+    <p class="proj-desc">免费开源中文图解技术书 —— 58 组原创架构图、固定 Commit 源码锚定与 7 组零依赖交互实验台。</p>
     <div class="proj-tags"><span>开源书</span><span>Agent</span><span>图解</span></div>
   </div>
 
