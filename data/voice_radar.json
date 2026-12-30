@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-30",
   "maintainer": "Chico Gong · Grok Bot 每周巡检",
   "maintainer_en": "Chico Gong · Weekly Automated Dispatch",
   "categories": [
@@ -17,6 +17,72 @@
     "开源框架": "Open-Source"
   },
   "items": [
+    {
+      "id": "llada3-0-live",
+      "date": "2026-12-28",
+      "category": "端到端语音",
+      "category_en": "End-to-End Voice",
+      "title": "LLaDA3.0-Live 开源全双工语音模型：10ms 首帧与后台委派",
+      "title_en": "LLaDA3.0-Live Open-Source Full-Duplex Voice Model: 10ms First-Frame and Delegation",
+      "metrics": [
+        "7.9B MoE (1.3B 激活)",
+        "Talker ~10ms 首帧",
+        "打断 600ms / 续说 990ms"
+      ],
+      "metrics_en": [
+        "7.9B MoE (1.3B Active)",
+        "~10ms Talker First-Frame",
+        "600ms Barge-in / 990ms Resume"
+      ],
+      "verdict": "把自回归与块扩散合进同一 MoE 主干并将对话和后台 Agent 执行解耦，适合探索开源全双工与边聊边调工具，但生产部署仍需自验显存与长会话稳定性。",
+      "verdict_en": "Combines autoregressive and block-diffusion decoding in one MoE backbone while decoupling dialogue from background agent delegation; strong open-source full-duplex reference, though production VRAM and long-session stability still require self-benchmarking.",
+      "source_name": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44721"
+    },
+    {
+      "id": "jev-interaction-turn-taking",
+      "date": "2026-12-24",
+      "category": "RTC 与打断",
+      "category_en": "RTC & Barge-in",
+      "title": "Jev-Interaction 发布可配置全双工打断策略与播报剩余时长边界评测",
+      "title_en": "Jev-Interaction Benchmarks Configurable Full-Duplex Turn-Taking and Playout Remaining-Time Bounds",
+      "metrics": [
+        "3.2s 重叠 39/48 命中",
+        "剩余 ≥6.4s 句界停止 100%",
+        "≤3s 句界停止归零"
+      ],
+      "metrics_en": [
+        "39/48 Switches @ 3.2s Overlap",
+        "100% Boundary Stop ≥6.4s Left",
+        "0% Boundary Stop ≤3s Left"
+      ],
+      "verdict": "不改回复生成器即可按策略切换「立即打断」或「说完本句」，但实验也暴露硬物理边界：播放器剩余时长不足 3 秒时句界控制几乎失效，工程上仍要靠底层 Playout 缓冲精细裁切。",
+      "verdict_en": "Switches between immediate barge-in and finish-sentence policies without altering the reply generator, but reveals a hard playout bound: boundary stops drop to 0% with ≤3s left, so production still depends on tight playout buffer control.",
+      "source_name": "arXiv",
+      "url": "https://arxiv.org/abs/2612.40556"
+    },
+    {
+      "id": "deepgram-flux-tts-multilingual-speed",
+      "date": "2026-12-23",
+      "category": "TTS",
+      "category_en": "TTS",
+      "title": "Deepgram Flux TTS 扩展 41 种非英语语种流式实时调速",
+      "title_en": "Deepgram Flux TTS Expands Real-Time Streaming Speed Control to 41 Non-English Languages",
+      "metrics": [
+        "41 种非英语语种",
+        "0.85x–1.15x 步进 0.05",
+        "流式 Configure 中途改速"
+      ],
+      "metrics_en": [
+        "41 Non-English Languages",
+        "0.85x–1.15x (0.05 Steps)",
+        "Mid-Stream Configure"
+      ],
+      "verdict": "支持在 /v2/speak 流式会话中途动态调整语速并同步接入 Voice Agent API v2，适合多语种客服按情绪或信息密度微调播报节奏，但非英语可调区间窄于英语（0.5x–1.5x）。",
+      "verdict_en": "Adds mid-stream speed adjustment via /v2/speak Configure and Voice Agent API v2; useful for tuning pacing in multilingual support agents, though non-English range stays narrower than English (0.5x–1.5x).",
+      "source_name": "Deepgram Changelog",
+      "url": "https://developers.deepgram.com/changelog/2026/12/23"
+    },
     {
       "id": "deepgram-flux-v1-5",
       "date": "2026-12-17",
