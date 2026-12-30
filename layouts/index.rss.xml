@@ -8,14 +8,14 @@
     <title>{{ site.Title }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ site.Params.description }}</description>
-    <language>{{ site.Language.LanguageCode }}</language>
-    {{- with site.Data.voice_radar.updated_at }}
+    <language>{{ site.Language.Locale }}</language>
+    {{- with hugo.Data.voice_radar.updated_at }}
     <lastBuildDate>{{ (time.AsTime .).Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
-    {{- range site.Data.voice_radar.items }}
+    {{- range hugo.Data.voice_radar.items }}
     {{- $dt := time.AsTime .date }}
     <item>
       <title>[Voice AI Radar · {{ .category }}] {{ .title }}</title>
