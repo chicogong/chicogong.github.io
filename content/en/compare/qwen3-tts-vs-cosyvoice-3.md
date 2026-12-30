@@ -31,7 +31,9 @@ calc_label_b: "Estimate CosyVoice 3 Stack →"
 
 At low volume (under ~15,000–20,000 minutes/month), managed streaming TTS APIs such as **AssemblyAI TTS-1.1** ($0.009/min, ~90ms TTFA) or **ElevenLabs Flash** (~$0.016/min) avoid GPU idle overhead and ops burden. Once you cross ~50,000+ monthly minutes with predictable concurrency, self-hosting Qwen3-TTS or CosyVoice 3 cuts TTS spend by **60%–85%** while keeping voice audio inside your own VPC.
 
-## Primary Sources
+For **mid-volume workloads (about 20,000–50,000 minutes/month)**, compare a managed API, a small self-hosted instance, and a hybrid setup that self-hosts steady traffic and sends bursts to a managed API. Base the choice on actual concurrency, GPU idle time, and operating costs, starting with **Qwen3-TTS 0.6B** for low-latency bilingual speech or **CosyVoice 3** for Chinese dialects and expressive speech.
+
+## Sources
 
 - [Open-Source TTS 2026 Benchmarks (Cekura)](https://www.cekura.ai/blogs/open-source-tts)
 - [CosyVoice Official Project](https://cosyvoice.org/)

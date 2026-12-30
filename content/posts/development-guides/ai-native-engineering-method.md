@@ -16,7 +16,7 @@ cover:
   hiddenInSingle: true
 ---
 
-This is a method card, not a tutorial. Same line as the longer pipeline essay: **agents may draft anything; humans still hold merge and release.**
+This is a method card, not a tutorial. As in the [longer pipeline essay](https://blog.aimake.cc/docs/ai-engineering/ai-native-pipeline-2026-en), **agents may draft anything; humans still hold merge and release.**
 
 The picture below is the whole method. If a change cannot be placed on this chain, it is not ready to ship.
 
@@ -32,7 +32,7 @@ Read the diagram left to right, then down. It is one delivery loop, not three de
 2. **Build & verify (loop)** — Coding / Test → Security → CR || CI → Preview
 3. **Release (human gate)** — Merge → Release → Ops → Incident
 
-**Change Ops (CO)** sits beside the release band on purpose. It is not a late checklist. CO checkpoints run across the whole chain.
+**Change Ops (CO)** checkpoints run across the whole chain, starting with Discovery.
 
 ## 1. Upstream intent — spec before code
 
@@ -86,4 +86,4 @@ The method is deliberately thin: **intent verifiable, artifacts auditable, human
 
 Keep it next to a dispatch. Before an agent starts: name the band, name the artifact, name the human gate. Before a PR: point to the spec, the tests, and the reviewer who did not write the code. Before ship: name the person who will merge, the person who will watch, and the path back.
 
-That is the whole method. Short on purpose. The diagram is the source of truth; the words only label the gates.
+The diagram is the source of truth; the words only label the gates.

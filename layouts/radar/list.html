@@ -34,7 +34,7 @@
     </div>
     <div class="rt-feed" id="radar-list">
       {{- range $radar.items }}
-      <article class="rt-card" data-category="{{ .category }}">
+      <article class="rt-card" id="{{ .id }}" data-category="{{ .category }}">
         <div class="rt-card-top">
           <span class="rt-tag">{{ .category }}</span>
           <time class="rt-date">{{ .date }}</time>

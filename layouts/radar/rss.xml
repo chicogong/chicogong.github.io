@@ -4,14 +4,14 @@
     <title>{{ .Title }} · Realtime AI</title>
     <link>{{ .Permalink }}</link>
     <description>每周更新的实时语音 AI 雷达（Voice AI Radar）：TTS、ASR、端到端语音、RTC 与开源框架最新发布</description>
-    <language>{{ site.Language.LanguageCode }}</language>
-    {{- with site.Data.voice_radar.updated_at }}
+    <language>{{ site.Language.Locale }}</language>
+    {{- with hugo.Data.voice_radar.updated_at }}
     <lastBuildDate>{{ (time.AsTime .).Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</lastBuildDate>
     {{- end }}
     {{- with .OutputFormats.Get "RSS" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{- end }}
-    {{- range site.Data.voice_radar.items }}
+    {{- range hugo.Data.voice_radar.items }}
     {{- $dt := time.AsTime .date }}
     <item>
       <title>[{{ .category }}] {{ .title }}</title>
