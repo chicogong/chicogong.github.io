@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-30",
-  "maintainer": "Chico Gong · Grok Bot 每周巡检",
+  "maintainer": "Chico Gong · 每周更新",
   "maintainer_en": "Chico Gong · Weekly Automated Dispatch",
   "categories": [
     "端到端语音",
@@ -88,20 +88,20 @@
       "date": "2026-12-17",
       "category": "ASR",
       "category_en": "ASR",
-      "title": "Deepgram Flux STT v1.5 正式上线多区域",
-      "title_en": "Deepgram Flux STT v1.5 Launches Multi-Region Endpoints",
+      "title": "Deepgram Flux STT v1.5 上线 api.deepgram.com，支持跨轮上下文、55 语种与版本化模型名",
+      "title_en": "Deepgram Flux STT v1.5 Launches on api.deepgram.com with Cross-Turn Context, 55 Languages, and Versioned Model Names",
       "metrics": [
-        "对话专用 ASR",
-        "EU / IN / US",
-        "SDK 同步"
+        "跨轮上下文",
+        "多语种 55 种语言",
+        "版本化模型名"
       ],
       "metrics_en": [
-        "Conversational ASR",
-        "EU / IN / US",
-        "SDK Parity"
+        "Cross-Turn Context",
+        "55 Languages (Multilingual)",
+        "Versioned Model Names"
       ],
-      "verdict": "面向 Voice Agent 实时对话优化的专用识别分支，比通用转写更关注停顿边界与尾延迟。",
-      "verdict_en": "Purpose-built streaming ASR branch tuned for real-time voice agents, prioritizing turn boundaries and tail latency over batch transcription.",
+      "verdict": "Flux STT v1.5 已上线 api.deepgram.com，最新版 Deepgram SDK 同步支持。新版英文与多语种模型都会结合前面几轮的内容来识别当前这一轮，多语种模型 flux-general-multi-v1.5 支持的语言从 10 种增加到 55 种；模型名现在带版本号，原来的 flux-general-en 和 flux-general-multi 别名目前仍指向 v1.0。EU、IN、AU 端点和自托管部署会在随后几周支持。这一分支面向 Voice Agent 实时对话，比通用转写更关注停顿边界与尾延迟。",
+      "verdict_en": "Flux STT v1.5 is available on api.deepgram.com and in the latest Deepgram SDKs. The new English and multilingual models use cross-turn context, transcribing each turn with what was said earlier in the stream, and the multilingual model flux-general-multi-v1.5 supports 55 languages, up from 10. Model names are now versioned; the flux-general-en and flux-general-multi aliases still serve v1.0 for now. Support on the EU, IN, and AU endpoints and for self-hosted deployments will follow in the coming weeks. This branch is tuned for real-time voice agents and prioritizes turn boundaries and tail latency over batch transcription.",
       "source_name": "Deepgram Changelog",
       "url": "https://developers.deepgram.com/changelog/2026/12/17"
     },
@@ -132,8 +132,8 @@
       "date": "2026-12-08",
       "category": "ASR",
       "category_en": "ASR",
-      "title": "AssemblyAI 默认迁移至 STT-3.7 与 Universal-3.6 Pro Realtime",
-      "title_en": "AssemblyAI Defaults to STT-3.7 & Universal-3.6 Pro Realtime",
+      "title": "AssemblyAI 默认推荐迁移至 STT-3.7 Realtime 系列（替代 Universal-3.6 Pro Realtime）",
+      "title_en": "AssemblyAI Now Recommends Migrating to the STT-3.7 Realtime Series (Replacing Universal-3.6 Pro Realtime)",
       "metrics": [
         "32 语种",
         "流式转写",
@@ -190,8 +190,8 @@
       ],
       "verdict": "Apache 2.0 商用友好 + 100ms 内流式首包，已成为自托管中英双语 Voice Agent 的强有力默认选项。",
       "verdict_en": "Permissive Apache 2.0 licensing plus sub-100ms streaming first-audio makes it a strong default for self-hosted bilingual EN/ZH voice agents.",
-      "source_name": "Open-Source TTS 2026",
-      "url": "https://www.cekura.ai/blogs/open-source-tts"
+      "source_name": "GitHub · QwenLM/Qwen3-TTS",
+      "url": "https://github.com/QwenLM/Qwen3-TTS"
     },
     {
       "id": "cosyvoice-3",
@@ -254,10 +254,10 @@
         "Prompt Cache",
         "SIP + Remote MCP"
       ],
-      "verdict": "通过改进缓存把 Realtime API 的 P95 延迟再降 25%，适合追求极致拟人表达且预算充足的语音场景。",
-      "verdict_en": "Improved caching trims P95 latency by 25% alongside native SIP and Remote MCP support—ideal when expressive voice quality outweighs per-minute cost.",
-      "source_name": "OpenAI Community",
-      "url": "https://community.openai.com/t/new-realtime-models-on-the-api-gpt-realtime-2-1-and-gpt-realtime-2-1-mini/1385896"
+      "verdict": "gpt-realtime-2.1 在上一代 GPT-Realtime-2 的基础上改进了字母数字识别、静音与噪声处理以及打断表现，同时发布的 gpt-realtime-2.1-mini 是更快、成本更低的精简推理模型。适合追求极致拟人表达且预算充足的语音场景。",
+      "verdict_en": "gpt-realtime-2.1 updates GPT-Realtime-2 with improved alphanumeric recognition, silence and noise handling, and interruption behavior. The same release added gpt-realtime-2.1-mini, a faster, lower-cost distilled reasoning model for realtime voice. A good fit when expressive voice quality outweighs per-minute cost.",
+      "source_name": "OpenAI API Changelog",
+      "url": "https://developers.openai.com/api/docs/changelog"
     }
   ],
   "stack_matrix": [
@@ -283,7 +283,7 @@
       "license_en": "Managed API",
       "best_for": "强情绪拟人语音、原生 SIP 电话接入与 Remote MCP 工具调用",
       "best_for_en": "Expressive human-like voice, native SIP telephony, and Remote MCP",
-      "url": "https://platform.openai.com/docs/guides/realtime"
+      "url": "https://developers.openai.com/api/docs/guides/realtime-mcp"
     },
     {
       "name": "Qwen3-TTS (0.6B / 1.7B)",
@@ -295,7 +295,7 @@
       "license_en": "Apache 2.0",
       "best_for": "自托管低延迟流式语音合成与 3 秒零样本音色克隆",
       "best_for_en": "Self-hosted ultra-low-latency streaming TTS and 3s zero-shot voice cloning",
-      "url": "https://github.com/QwenLM"
+      "url": "https://github.com/QwenLM/Qwen3-TTS"
     },
     {
       "name": "CosyVoice 3 (0.5B)",
@@ -319,7 +319,7 @@
       "license_en": "MIT / CC BY 4.0",
       "best_for": "无 GPU 边缘节点或轻量端侧实时语音合成",
       "best_for_en": "GPU-free edge nodes and lightweight on-device streaming TTS",
-      "url": "https://huggingface.co/"
+      "url": "https://github.com/kyutai-labs/pocket-tts"
     },
     {
       "name": "Deepgram Flux v1.5 / Nova-3",
@@ -355,7 +355,7 @@
       "license_en": "MIT (by Chico)",
       "best_for": "零核心依赖的本地优先实时语音运行时、Playout Truth 与可打断实验",
       "best_for_en": "Zero-core-dependency local-first voice runtime with playout truth and barge-in labs",
-      "url": "https://github.com/chicogong"
+      "url": "https://github.com/chicogong/open-voice-agent"
     }
   ]
 }

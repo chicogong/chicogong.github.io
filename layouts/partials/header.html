@@ -83,7 +83,7 @@
         </div>
         {{- $page_url:= .Permalink | absLangURL }}
         {{- $is_en := strings.HasPrefix .RelPermalink "/en/" }}
-        {{- $en_names := dict "home" "Home" "radar" "Voice Updates" "calculator" "Latency & Cost" "posts" "Archive" "projects" "Projects" "about" "About" "en" "Chinese" }}
+        {{- $en_names := dict "home" "Home" "radar" "Voice Updates (ZH)" "calculator" "Latency & Cost" "posts" "Archive (ZH)" "projects" "Projects (ZH)" "about" "About (ZH)" "en" "Chinese" }}
         {{- $en_urls := dict "home" "/en/" "calculator" "/en/calculator/" "en" "/" }}
         <ul id="menu" class="menu">
             {{- range site.Menus.main }}
