@@ -473,8 +473,6 @@ body:has(.rt-radar-page) {
 }
 
 .rt-card {
-  /* 65px sticky header (64px navigation + 1px border) + 20px spacing. */
-  scroll-margin-top: 85px;
   background: var(--glass);
   border: 1px solid var(--line);
   border-radius: 18px;

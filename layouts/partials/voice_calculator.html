@@ -454,6 +454,7 @@
       mdLines.push('- **' + r.layer + '**: ' + r.item.name + ' (' + msVal + 'ms, $' + r.item.cpm.toFixed(4) + '/min · ' + r.item.tag + ')');
     });
     lastSummaryMd = mdLines.join('\n');
+    syncLangSwitch();
   }
 
   var params = new URLSearchParams(window.location.search);
@@ -466,13 +467,26 @@
   if (params.get('min')) state.minutes = Math.min(500000, Math.max(1000, parseInt(params.get('min'), 10) || 50000));
   if (params.get('rtt')) state.rtt = Math.min(200, Math.max(15, parseInt(params.get('rtt'), 10) || 45));
 
+  function serializeState() {
+    return new URLSearchParams({
+      mode: state.mode, asr: state.asr, llm: state.llm, tts: state.tts,
+      turn: state.turn, e2e: state.e2e, rtc: state.rtc, min: state.minutes, rtt: state.rtt
+    }).toString();
+  }
+
   var langSwitch = document.getElementById('calc-lang-switch');
+  function syncLangSwitch() {
+    if (!langSwitch) return;
+    var base = langSwitch.getAttribute('href').split('?')[0].split('#')[0];
+    langSwitch.setAttribute('href', base + '?' + serializeState() + window.location.hash);
+  }
   if (langSwitch) {
-    var syncLangSwitch = function () {
-      langSwitch.setAttribute('href', langSwitch.getAttribute('href').split('?')[0].split('#')[0] + window.location.search + window.location.hash);
-    };
     syncLangSwitch();
-    langSwitch.addEventListener('click', syncLangSwitch);
+    ['click', 'auxclick', 'contextmenu', 'pointerdown', 'focus'].forEach(function (eventName) {
+      langSwitch.addEventListener(eventName, syncLangSwitch);
+    });
+    window.addEventListener('hashchange', syncLangSwitch);
+    window.addEventListener('pageshow', syncLangSwitch);
   }
 
   syncInputs();
@@ -522,11 +536,7 @@
   }
 
   document.getElementById('btn-copy-link').addEventListener('click', function () {
-    var q = new URLSearchParams({
-      mode: state.mode, asr: state.asr, llm: state.llm, tts: state.tts,
-      turn: state.turn, e2e: state.e2e, rtc: state.rtc, min: state.minutes, rtt: state.rtt
-    });
-    var shareUrl = window.location.origin + window.location.pathname + '?' + q.toString();
+    var shareUrl = window.location.origin + window.location.pathname + '?' + serializeState();
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareUrl).then(function () {
         flashBtn(document.getElementById('btn-copy-link'), isEn ? 'Link Copied!' : '已复制链接');

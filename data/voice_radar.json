@@ -92,7 +92,7 @@
       "title_en": "Deepgram Flux STT v1.5 Launches on api.deepgram.com with Cross-Turn Context, 55 Languages, and Versioned Model Names",
       "metrics": [
         "跨轮上下文",
-        "多语种 55 种语言",
+        "55 种语言",
         "版本化模型名"
       ],
       "metrics_en": [
@@ -147,7 +147,7 @@
       "verdict": "多语种实时转写与说话人标签表现稳健，适合跨境客服、会议同传与实时纪要管线。",
       "verdict_en": "Reliable multilingual streaming transcription with speaker labels—well suited for cross-border support, live interpretation, and meeting note pipelines.",
       "source_name": "AssemblyAI",
-      "url": "https://www.assemblyai.com/blog/assemblyai-vs-deepgram"
+      "url": "https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7"
     },
     {
       "id": "gemini-4-live",
@@ -245,14 +245,14 @@
       "title": "OpenAI 发布 gpt-realtime-2.1 与 2.1-mini",
       "title_en": "OpenAI Releases gpt-realtime-2.1 & 2.1-mini",
       "metrics": [
-        "P95 延迟 -25%",
-        "缓存提速",
-        "SIP + Remote MCP"
+        "字母数字识别改进",
+        "静音与噪声处理改进",
+        "打断表现改进"
       ],
       "metrics_en": [
-        "-25% P95 Latency",
-        "Prompt Cache",
-        "SIP + Remote MCP"
+        "Improved Alphanumeric Recognition",
+        "Better Silence & Noise Handling",
+        "Improved Interruptions"
       ],
       "verdict": "gpt-realtime-2.1 在上一代 GPT-Realtime-2 的基础上改进了字母数字识别、静音与噪声处理以及打断表现，同时发布的 gpt-realtime-2.1-mini 是更快、成本更低的精简推理模型。适合追求极致拟人表达且预算充足的语音场景。",
       "verdict_en": "gpt-realtime-2.1 updates GPT-Realtime-2 with improved alphanumeric recognition, silence and noise handling, and interruption behavior. The same release added gpt-realtime-2.1-mini, a faster, lower-cost distilled reasoning model for realtime voice. A good fit when expressive voice quality outweighs per-minute cost.",
