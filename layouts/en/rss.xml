@@ -1,0 +1,46 @@
+{{- /* English feeds: /en/index.xml lists English radar updates, English pages, and English comparison articles. */}}
+{{- $isEnglishHub := eq .RelPermalink "/en/" -}}
+{{- $pages := .RegularPages -}}
+{{- if $isEnglishHub -}}
+  {{- $cmp := site.GetPage "/en/compare" -}}
+  {{- with $cmp }}{{ $pages = $pages | union .RegularPages }}{{ end -}}
+{{- end -}}
+{{- $pages = where $pages "Params.hiddenInRss" "!=" true -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }} · Realtime AI</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ with .Description }}{{ . }}{{ else }}Weekly Voice AI Radar updates, latency benchmarks, and stack comparisons{{ end }}</description>
+    <language>en</language>
+    {{- with hugo.Data.voice_radar.updated_at }}
+    <lastBuildDate>{{ (time.AsTime .).Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- if $isEnglishHub }}
+    {{- range hugo.Data.voice_radar.items }}
+    {{- $dt := time.AsTime .date }}
+    <item>
+      <title>[Voice AI Radar · {{ .category_en | default .category }}] {{ .title_en | default .title }}</title>
+      <link>{{ "en/" | absURL }}#{{ .id }}</link>
+      <pubDate>{{ $dt.Format "Mon, 02 Jan 2006 15:04:05 +0800" }}</pubDate>
+      <author>Chico Gong</author>
+      <guid>{{ "en/" | absURL }}#{{ .id }}</guid>
+      <description>{{ .verdict_en | default .verdict }}{{ with .source_name }} (Source: {{ . }}){{ end }}</description>
+    </item>
+    {{- end }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <author>{{ site.Params.author | default "Chico Gong" }}</author>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ with .Description }}{{ . | html }}{{ else }}{{ .Summary | html }}{{ end }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

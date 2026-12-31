@@ -11,6 +11,9 @@
 <link rel="alternate" hreflang="en" href="{{ "en/" | absURL }}" />
 <link rel="alternate" hreflang="x-default" href="{{ "en/" | absURL }}" />
 {{- end -}}
+{{- if and (strings.HasPrefix .RelPermalink "/en/") (not (eq .RelPermalink "/en/")) (not (eq .RelPermalink "/en/calculator/")) -}}
+<link rel="alternate" hreflang="en" href="{{ .Permalink }}" />
+{{- end -}}
 {{- if or (eq .RelPermalink "/calculator/") (eq .RelPermalink "/en/calculator/") -}}
 <link rel="alternate" hreflang="zh-CN" href="{{ "calculator/" | absURL }}" />
 <link rel="alternate" hreflang="en" href="{{ "en/calculator/" | absURL }}" />

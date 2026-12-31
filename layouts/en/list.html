@@ -66,7 +66,7 @@
     <div class="rt-feed" id="en-radar-list">
       {{- range $radar.items }}
       {{- $catEn := .category_en | default (index $radar.categories_en .category) | default .category }}
-      <article class="rt-card" data-category="{{ $catEn }}">
+      <article class="rt-card" id="{{ .id }}" data-category="{{ $catEn }}">
         <div class="rt-card-top">
           <span class="rt-tag">{{ $catEn }}</span>
           <time class="rt-date">{{ .date }}</time>

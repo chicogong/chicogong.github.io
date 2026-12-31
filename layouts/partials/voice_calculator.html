@@ -6,7 +6,7 @@
     <div class="rt-hero-copy">
       <div>
         <div class="rt-kicker">
-          {{- if $isEn -}}VOICE AI COST &amp; LATENCY ESTIMATOR · VERIFIED 2026-12{{- else -}}VOICE AI 延迟与成本估算 · 2026-12 公开标价核验{{- end -}}
+          {{- if $isEn -}}2027 Baseline · Last Verified Dec 2026{{- else -}}VOICE AI 延迟与成本估算 · 2026-12 公开标价核验{{- end -}}
         </div>
         <h1 class="rt-title">
           {{- if $isEn -}}Voice AI Cost &amp; Latency Estimator{{- else -}}语音 AI 延迟与成本估算{{- end -}}
@@ -22,7 +22,7 @@
           <a class="rt-btn-secondary" href="{{ if $isEn }}/en/{{ else }}/radar/{{ end }}">
             {{- if $isEn -}}← Back to Voice AI Radar{{- else -}}← 返回语音动态与对照表{{- end -}}
           </a>
-          <a class="rt-btn-secondary" href="{{ if $isEn }}/calculator/{{ else }}/en/calculator/{{ end }}">
+          <a class="rt-btn-secondary" id="calc-lang-switch" href="{{ if $isEn }}/calculator/{{ else }}/en/calculator/{{ end }}">
             {{- if $isEn -}}切换到中文版{{- else -}}Switch to English{{- end -}}
           </a>
         </div>
@@ -190,6 +190,7 @@
             <li><a href="https://livekit.com/pricing" target="_blank" rel="noopener noreferrer">LiveKit Cloud Pricing ↗</a> — {{ if $isEn }}Agent session ($0.01/min), OpenAI gpt-realtime-2.1 ($0.0676/min), 2.1-mini ($0.0216/min), Cartesia Sonic 3 ($0.03/min), LLM per-minute rates{{ else }}Agent 会话（$0.01/min）、OpenAI gpt-realtime-2.1（$0.0676/min）与 2.1-mini（$0.0216/min）、Cartesia Sonic 3（$0.03/min）及主流 LLM 按分钟折算价{{ end }}</li>
             <li><a href="https://deepgram.com/pricing" target="_blank" rel="noopener noreferrer">Deepgram Pricing ↗</a> — {{ if $isEn }}Flux English ($0.0065/min) / Multilingual ($0.0078/min), Nova-3 Streaming ($0.0048–$0.0058/min){{ else }}Flux 英文（$0.0065/min）/ 多语种（$0.0078/min）、Nova-3 流式（$0.0048–$0.0058/min）{{ end }}</li>
             <li><a href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener noreferrer">AssemblyAI Pricing ↗</a> — {{ if $isEn }}STT-3.7 Realtime Agent ($0.45/hr = $0.0075/min), TTS-1.1 (~90ms TTFA, $15/1M chars ≈ $0.009/min){{ else }}STT-3.7 Realtime Agent（$0.45/hr = $0.0075/min）、TTS-1.1（~90ms 首包，$15/1M 字符 ≈ $0.009/min）{{ end }}</li>
+            <li><strong>{{- if $isEn -}}AssemblyAI ~180ms:{{- else -}}AssemblyAI 约 180ms 说明：{{- end -}}</strong> {{ if $isEn }}The ~180ms shown for AssemblyAI STT-3.7 Realtime Agent is a conservative end-to-end estimate used by this calculator; AssemblyAI reports an official final transcription latency of 86ms.{{ else }}计算器里 AssemblyAI STT-3.7 Realtime Agent 的约 180ms 是偏保守的端到端估算；AssemblyAI 官方公布的最终转写延迟为 86ms。{{ end }}</li>
             <li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI API Pricing ↗</a> — {{ if $isEn }}gpt-realtime-2.1 audio token pricing ($32/1M input, $64/1M output){{ else }}gpt-realtime-2.1 音频 Token 标价（输入 $32/1M，输出 $64/1M）{{ end }}</li>
             <li><a href="https://agnost.ai/blog/voice-ai-agent-cost-per-minute/" target="_blank" rel="noopener noreferrer">Agnost Voice Agent Cost Guide (Dec 2026) ↗</a> — {{ if $isEn }}Pipecat Cloud ($0.01/min), ElevenLabs Flash (~$0.016/min @ 400 chars/min), GPT-4.1-mini (~$0.005/min){{ else }}Pipecat Cloud（$0.01/min）、ElevenLabs Flash（按 400 字符/分钟约 $0.016/min）、GPT-4.1-mini（约 $0.005/min）{{ end }}</li>
             <li><a href="https://www.cekura.ai/blogs/open-source-tts" target="_blank" rel="noopener noreferrer">Open-Source TTS Benchmarks ↗</a> &amp; <a href="https://cosyvoice.org/" target="_blank" rel="noopener noreferrer">CosyVoice ↗</a> &amp; <a href="https://www.multichats.ai/blog/gemini-4-live-what-changed-in-gemini-voice" target="_blank" rel="noopener noreferrer">Gemini 4 Live Review ↗</a> — {{ if $isEn }}Qwen3-TTS (97ms), CosyVoice 3 (150ms), Gemini 4 Live (~390ms TTFA){{ else }}Qwen3-TTS（97ms）、CosyVoice 3（150ms）、Gemini 4 Live（约 390ms 首包）实测参考{{ end }}</li>
@@ -236,12 +237,12 @@
       { id: 'gpt41-mini', name: 'OpenAI GPT-4.1-mini (~12K in/m)', ms: 210, cpm: 0.0050, tag: TAG_BENCH, url: 'https://agnost.ai/blog/voice-ai-agent-cost-per-minute/' }
     ],
     tts: [
-      { id: 'qwen3-tts', name: isEn ? 'Qwen3-TTS (Self-Hosted GPU)' : 'Qwen3-TTS（自托管 GPU）', ms: 97, cpm: 0.0035, tag: TAG_SELFHOST, url: 'https://www.cekura.ai/blogs/open-source-tts' },
+      { id: 'qwen3-tts', name: isEn ? 'Qwen3-TTS (Self-Hosted GPU)' : 'Qwen3-TTS（自托管 GPU）', ms: 97, cpm: 0.0035, tag: TAG_SELFHOST, url: 'https://github.com/QwenLM/Qwen3-TTS' },
       { id: 'assemblyai-tts11', name: 'AssemblyAI TTS-1.1 Streaming', ms: 90, cpm: 0.0090, tag: TAG_OFFICIAL, url: 'https://www.assemblyai.com/pricing' },
       { id: 'cosyvoice3', name: isEn ? 'CosyVoice 3 (Self-Hosted GPU)' : 'CosyVoice 3（自托管 GPU）', ms: 150, cpm: 0.0038, tag: TAG_SELFHOST, url: 'https://cosyvoice.org/' },
       { id: 'elevenlabs-flash', name: 'ElevenLabs Flash v2.5 (~400 chars/m)', ms: 135, cpm: 0.0160, tag: TAG_BENCH, url: 'https://agnost.ai/blog/voice-ai-agent-cost-per-minute/' },
       { id: 'cartesia-sonic3', name: 'Cartesia Sonic 3 / 3.6 API', ms: 95, cpm: 0.0300, tag: TAG_OFFICIAL, url: 'https://livekit.com/pricing' },
-      { id: 'pocket-tts', name: isEn ? 'Pocket TTS (Self-Hosted CPU)' : 'Pocket TTS（纯 CPU 边缘）', ms: 200, cpm: 0.0012, tag: TAG_SELFHOST, url: 'https://huggingface.co/' }
+      { id: 'pocket-tts', name: isEn ? 'Pocket TTS (Self-Hosted CPU)' : 'Pocket TTS（纯 CPU 边缘）', ms: 200, cpm: 0.0012, tag: TAG_SELFHOST, url: 'https://github.com/kyutai-labs/pocket-tts' }
     ],
     turn: [
       { id: 'smart-turn', name: 'Pipecat Smart Turn v3.2 / LiveKit Turn', ms: 120, cpm: 0.0005, tag: TAG_SELFHOST, url: 'https://docs.livekit.io/agents/' },
@@ -453,14 +454,40 @@
       mdLines.push('- **' + r.layer + '**: ' + r.item.name + ' (' + msVal + 'ms, $' + r.item.cpm.toFixed(4) + '/min · ' + r.item.tag + ')');
     });
     lastSummaryMd = mdLines.join('\n');
+    syncLangSwitch();
   }
 
   var params = new URLSearchParams(window.location.search);
-  ['mode', 'asr', 'llm', 'tts', 'turn', 'e2e', 'rtc'].forEach(function (k) {
-    if (params.get(k)) state[k] = params.get(k);
+  var modeParam = params.get('mode');
+  if (modeParam === 'cascaded' || modeParam === 'e2e') state.mode = modeParam;
+  ['asr', 'llm', 'tts', 'turn', 'e2e', 'rtc'].forEach(function (k) {
+    var v = params.get(k);
+    if (v && DATA[k].some(function (x) { return x.id === v; })) state[k] = v;
   });
   if (params.get('min')) state.minutes = Math.min(500000, Math.max(1000, parseInt(params.get('min'), 10) || 50000));
   if (params.get('rtt')) state.rtt = Math.min(200, Math.max(15, parseInt(params.get('rtt'), 10) || 45));
+
+  function serializeState() {
+    return new URLSearchParams({
+      mode: state.mode, asr: state.asr, llm: state.llm, tts: state.tts,
+      turn: state.turn, e2e: state.e2e, rtc: state.rtc, min: state.minutes, rtt: state.rtt
+    }).toString();
+  }
+
+  var langSwitch = document.getElementById('calc-lang-switch');
+  function syncLangSwitch() {
+    if (!langSwitch) return;
+    var base = langSwitch.getAttribute('href').split('?')[0].split('#')[0];
+    langSwitch.setAttribute('href', base + '?' + serializeState() + window.location.hash);
+  }
+  if (langSwitch) {
+    syncLangSwitch();
+    ['click', 'auxclick', 'contextmenu', 'pointerdown', 'focus'].forEach(function (eventName) {
+      langSwitch.addEventListener(eventName, syncLangSwitch);
+    });
+    window.addEventListener('hashchange', syncLangSwitch);
+    window.addEventListener('pageshow', syncLangSwitch);
+  }
 
   syncInputs();
   render();
@@ -509,11 +536,7 @@
   }
 
   document.getElementById('btn-copy-link').addEventListener('click', function () {
-    var q = new URLSearchParams({
-      mode: state.mode, asr: state.asr, llm: state.llm, tts: state.tts,
-      turn: state.turn, e2e: state.e2e, rtc: state.rtc, min: state.minutes, rtt: state.rtt
-    });
-    var shareUrl = window.location.origin + window.location.pathname + '?' + q.toString();
+    var shareUrl = window.location.origin + window.location.pathname + '?' + serializeState();
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareUrl).then(function () {
         flashBtn(document.getElementById('btn-copy-link'), isEn ? 'Link Copied!' : '已复制链接');
