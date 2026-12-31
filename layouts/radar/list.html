@@ -24,10 +24,11 @@
 
   <section class="rt-band">
     <div class="rt-section-head">
-      <h2>全部动态（{{ len $radar.items }}）</h2>
+      <h2>全部动态（<span id="radar-total-count">{{ len $radar.items }}</span>）</h2>
+      <span id="radar-live-status" class="rt-live-status" style="font-size:12px;color:var(--secondary);margin-left:auto;" aria-live="polite"></span>
     </div>
     <div class="rt-pills" role="tablist">
-      <button class="rt-pill is-active" type="button" data-radar-filter="all">全部 ({{ len $radar.items }})</button>
+      <button class="rt-pill is-active" type="button" data-radar-filter="all" id="radar-filter-all">全部 ({{ len $radar.items }})</button>
       {{- range $radar.categories }}
       <button class="rt-pill" type="button" data-radar-filter="{{ . }}">{{ . }}</button>
       {{- end }}
@@ -90,19 +91,123 @@
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('[data-radar-filter]');
-  var cards = document.querySelectorAll('#radar-list .rt-card');
-  buttons.forEach(function (btn) {
+  var listEl = document.getElementById('radar-list');
+  var totalEl = document.getElementById('radar-total-count');
+  var allBtn = document.getElementById('radar-filter-all');
+  var statusEl = document.getElementById('radar-live-status');
+  var activeCat = 'all';
+
+  function applyFilter(cat) {
+    activeCat = cat || 'all';
+    var buttons = document.querySelectorAll('[data-radar-filter]');
+    var cards = document.querySelectorAll('#radar-list .rt-card');
+    buttons.forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-radar-filter') === activeCat);
+    });
+    cards.forEach(function (card) {
+      var match = activeCat === 'all' || card.getAttribute('data-category') === activeCat;
+      card.style.display = match ? 'block' : 'none';
+    });
+  }
+
+  document.querySelectorAll('[data-radar-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var cat = btn.getAttribute('data-radar-filter');
-      buttons.forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      cards.forEach(function (card) {
-        var match = cat === 'all' || card.getAttribute('data-category') === cat;
-        card.style.display = match ? 'block' : 'none';
-      });
+      applyFilter(btn.getAttribute('data-radar-filter'));
     });
   });
+
+  function normUrl(raw) {
+    try {
+      var u = new URL(raw);
+      return (u.hostname.replace(/^www\./, '').toLowerCase() + u.pathname.replace(/\/+$/, ''));
+    } catch (e) {
+      return String(raw || '').trim().toLowerCase();
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function safeHttpUrl(raw) {
+    try {
+      var u = new URL(raw);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.toString() : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  // Progressively hydrate with live v1/voice-ai.json while preserving static data/voice_radar.json as SSR + fallback
+  if (!listEl || typeof fetch !== 'function') return;
+  var radarHost = 'radar.aimake.cc';
+  var endpoint = 'https://' + radarHost + '/v1/voice-ai.json';
+  var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 3500) : null;
+
+  fetch(endpoint, ctrl ? { signal: ctrl.signal, headers: { Accept: 'application/json' } } : { headers: { Accept: 'application/json' } })
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (payload) {
+      if (timer) clearTimeout(timer);
+      var remoteItems = Array.isArray(payload && payload.items) ? payload.items : [];
+      if (!remoteItems.length) return;
+
+      var existingUrls = new Set();
+      listEl.querySelectorAll('a[href]').forEach(function (a) {
+        existingUrls.add(normUrl(a.getAttribute('href')));
+      });
+
+      var added = 0;
+      var frag = document.createDocumentFragment();
+      remoteItems.slice(0, 12).forEach(function (item) {
+        var href = safeHttpUrl(item && item.url);
+        if (!href || existingUrls.has(normUrl(href))) return;
+        existingUrls.add(normUrl(href));
+
+        var cat = item.voiceCategory || '开源框架';
+        var dateStr = String(item.publishedAt || '').slice(0, 10);
+        var article = document.createElement('article');
+        article.className = 'rt-card rt-card-live';
+        article.setAttribute('data-category', cat);
+        article.setAttribute('data-radar-live', 'true');
+        article.innerHTML =
+          '<div class="rt-card-top">' +
+            '<span class="rt-tag">' + escHtml(cat) + '</span>' +
+            '<span class="rt-chip" style="margin-left:6px;">实时雷达</span>' +
+            (dateStr ? '<time class="rt-date">' + escHtml(dateStr) + '</time>' : '') +
+          '</div>' +
+          '<h2 class="rt-card-title">' +
+            '<a href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escHtml(item.title) + '</a>' +
+          '</h2>' +
+          (item.summary ? '<p class="rt-card-verdict">' + escHtml(item.summary) + '</p>' : '') +
+          '<div class="rt-card-foot">' +
+            (item.hotness ? '<span class="rt-chip">热度 ' + escHtml(item.hotness) + '</span>' : '') +
+            '<a class="rt-source" href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer">来源：' + escHtml(item.source || 'Radar') + ' ↗</a>' +
+          '</div>';
+        frag.appendChild(article);
+        added += 1;
+      });
+
+      if (added > 0) {
+        listEl.appendChild(frag);
+        var total = listEl.querySelectorAll('.rt-card').length;
+        if (totalEl) totalEl.textContent = String(total);
+        if (allBtn) allBtn.textContent = '全部 (' + total + ')';
+        if (statusEl) statusEl.textContent = '已同步实时雷达 +' + added + ' 条';
+        applyFilter(activeCat);
+      }
+    })
+    .catch(function () {
+      if (timer) clearTimeout(timer);
+      // Silent fallback to static SSR data/voice_radar.json
+    });
 })();
 </script>
 {{- end }}
