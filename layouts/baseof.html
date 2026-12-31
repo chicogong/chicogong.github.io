@@ -15,7 +15,14 @@
 {{- end }}
 
 <head>
-    {{- partial "head.html" . }}
+    {{- if eq .Kind "404" }}
+        {{- $head := string (partial "head.html" .) }}
+        {{- $head = replaceRE `(?i)<meta\s+name="robots"\s+content="[^"]*">` `<meta name="robots" content="noindex, nofollow">` $head }}
+        {{- $head = replaceRE `(?i)<link\s+rel="canonical"\s+href="[^"]*">\s*` "" $head }}
+        {{- $head | safeHTML }}
+    {{- else }}
+        {{- partial "head.html" . }}
+    {{- end }}
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
