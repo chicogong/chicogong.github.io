@@ -11,6 +11,8 @@ ShowPostNavLinks: false
 disableShare: true
 comments: false
 robotsNoIndex: true
+sitemap:
+  disable: true
 canonicalURL: "https://chico.aimake.cc/about"
 ---
 
