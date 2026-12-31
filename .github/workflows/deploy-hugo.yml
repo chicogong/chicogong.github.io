@@ -7,6 +7,12 @@ on:
       - 'README.md'
       - 'CLAUDE.md'
       - '.claude/**'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - '.claude/**'
   workflow_dispatch:
 
 permissions:
@@ -15,8 +21,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   HUGO_VERSION: '0.169.0'
@@ -53,12 +59,14 @@ jobs:
           echo "  - Size: $(du -sh public | cut -f1)"
 
       - name: 📤 Upload build artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
     name: 🌐 Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -68,4 +76,3 @@ jobs:
       - name: 🚀 Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
